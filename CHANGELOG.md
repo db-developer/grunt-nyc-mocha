@@ -41,6 +41,11 @@ All notable changes to this project will be documented in this file.
 - Moved the GitLab CI configuration from `.gitlab-ci.yml` to
   `.gitlab/workflows/ci.yml` (requires a GitLab project setting, see #2)
 - GitHub workflows run on Node.js 24
+- Release workflow: runs only for a published GitHub release whose tag
+  matches the version in `package.json` and that is not yet on npm; runs
+  tests (including `check_outdated`), coverage, API documentation, build
+  and `grunt dist`, and publishes the packed `.tgz`. The manual start
+  (`workflow_dispatch`) and the `deploy` step are gone
 - Updated `homepage` in `package.json`
 - Added and corrected JSDoc annotations for the API documentation
 - `README.md` and `CHANGELOG.md` follow the templates of the documentation

@@ -37,7 +37,7 @@
   "bugs": {
     "url": "https://github.com/db-developer/grunt-nyc-mocha/issues"
   },
-  "homepage": "https://www.slashlib.org/?page_id=477",
+  "homepage": "https://www.slashlib.org/",
   "dependencies": {
     "source-map-support": "^0.5.21"
   },

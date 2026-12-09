@@ -13,6 +13,7 @@ module.exports = {
   CHKOUTDATED:  "check_outdated",
   CALL_NPM:     "call_npm",
   CLEAN:        "clean",
+  CONFIG:       "config",
   CONF:         "config",
   COPY:         "copy",
   COVERAGE:     "coverage",

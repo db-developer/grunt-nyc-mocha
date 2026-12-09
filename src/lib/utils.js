@@ -108,6 +108,7 @@ const PATH_BIN_NYC                = "nyc/bin/nyc";
  *  written via `grunt.verbose.ok` indicating that the corresponding option
  *  was intentionally ignored.
  *
+ *  @function module:grunt-nyc-mocha/utils.forEachOption
  *  @param {Object}   grunt    The active Grunt instance. Only
  *                             `grunt.verbose.ok` is used for optional
  *                             diagnostic output.
@@ -163,6 +164,7 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *     consistency with other helper utilities and may be used in the
  *     future for logging or diagnostic output.
  *
+ *  @function module:grunt-nyc-mocha/utils.getMochaPath
  *  @param   {Object} grunt - The active Grunt instance. Currently unused.
  *
  *  @returns {string} The absolute filesystem path to the resolved Mocha
@@ -204,6 +206,7 @@ module.exports.getMochaPath = function getMochaPath( grunt ) {
  *     consistency with other utility helpers and may be used in the
  *     future for logging or diagnostic output.
  *
+ *  @function module:grunt-nyc-mocha/utils.getNYCPath
  *  @param   {Object} grunt - The active Grunt instance. Currently unused.
  *  @returns {string} The absolute filesystem path to the resolved `nyc`
  *                    executable start script.
@@ -230,6 +233,7 @@ module.exports.getNYCPath = function getNYCPath( grunt ) {
  *  Error handling is intentionally delegated to the calling Grunt task
  *  or higher-level control flow.
  *
+ *  @function module:grunt-nyc-mocha/utils.isArray
  *  @param   {*}        value - The value to validate.
  *  @param   {string}   name  - The logical name of the parameter being 
  *                              validated. This value is inserted into
@@ -262,7 +266,7 @@ module.exports.isArray = function isArray( value, name ) {
  *    isPlainObject([])                  // false
  *    isPlainObject(new Date())          // false
  * 
- *  @function module:grunt-jsonfile/utils.isPlainObject
+ *  @function module:grunt-nyc-mocha/utils.isPlainObject
  *  @param    {*} value - The value to test.
  *  @returns  {boolean} Returns `true` if `value` is a non-null object whose
  *                      prototype is exactly `Object.prototype`; otherwise `false`.

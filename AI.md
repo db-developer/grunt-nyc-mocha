@@ -1,6 +1,6 @@
-[BOTTOM](#purpose) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE) [README](README.md)
-
 # AI-assisted Development Report
+
+[\[BOTTOM\]](#purpose) • [\[AGENTS\]](AGENTS.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)
 
 > **Note**: While AI tools were consulted extensively, all final decisions, implementations, and code were reviewed and validated by the developer.
 
@@ -28,4 +28,4 @@ The AI tools supported the following activities:
 - Explaining module-level behaviors and ES module import semantics
 - Maintaining consistency between business logic and runtime behavior
 
-[TOP](#ai-assisted-development-report) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE) [README](README.md)
+[\[TOP\]](#ai-assisted-development-report) • [\[AGENTS\]](AGENTS.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)

@@ -14,17 +14,17 @@ grunt task for running tests and coverage, based on nyc and mocha.
 
 ## content ##
 
-* Usage
-  * [Getting started guide (see 'getting started' below)](#getting-started)
-  * [Reference of all available options](docs/options.md)
-  * [Sourcemap support](docs/sourcemapsupport.md)
+- Usage
+  - [Getting started guide (see 'getting started' below)](#getting-started)
+  - [Reference of all available options](docs/options.md)
+  - [Sourcemap support](docs/sourcemapsupport.md)
 
-* Developers
-  * [Testing grunt-nyc-mocha](docs/grunt.md#testing)
-  * [Code coverage of tests for grunt-nyc-mocha](docs/grunt.md#code-coverage)
-  * [Build grunt-nyc-mocha from scratch](docs/grunt.md#building)
-  * [Frameworks used for building and running grunt-nyc-mocha](docs/frameworks.md)
-  * [API of package grunt-nyc-mocha](docs/api.index.md)
+- Developers
+  - [Testing grunt-nyc-mocha](docs/grunt.md#testing)
+  - [Code coverage of tests for grunt-nyc-mocha](docs/grunt.md#code-coverage)
+  - [Build grunt-nyc-mocha from scratch](docs/grunt.md#building)
+  - [Frameworks used for building and running grunt-nyc-mocha](docs/frameworks.md)
+  - [API of package grunt-nyc-mocha](docs/api.index.md)
 
 [Changelog](CHANGELOG.md)
 
@@ -33,28 +33,30 @@ grunt task for running tests and coverage, based on nyc and mocha.
 This guide assumes, that you are familiar with the use of [npm](https://npmjs.com "Homepage of npm") and [grunt](https://gruntjs.com "Homepage of grunt").  
 The plugin can be installed by the following command:
 
-<code>npm install grunt-nyc-mocha --save-dev</code>
+```bash
+npm install grunt-nyc-mocha --save-dev
+```
 
 Once installed, the plugin may be loaded from within your gruntfile.
 
 ### task nyc_mocha ###
 
-"nyc_mocha" is a grunt multitask provided by <code>grunt-nyc-mocha</code> and
+"nyc_mocha" is a grunt multitask provided by `grunt-nyc-mocha` and
 can hold multiple targets. Each of the targets you may define will spawn
 their very own node process.
 
 Multitask configuration generally splits into the following parts:
 
-* [options (tasklevel, inherited by any target)](docs/options.md)
-* target (0 to n)
-  * any other grunt configuration properties
-  * [options (targetlevel, will be merged into tasklevel options)](docs/options.md)
+- [options (tasklevel, inherited by any target)](docs/options.md)
+- target (0 to n)
+  - any other grunt configuration properties
+  - [options (targetlevel, will be merged into tasklevel options)](docs/options.md)
 
 Any target can extend, repeat or overwrite options previously defined by a task.
 For doing so, each target can specify its own "options" property. Targetlevel
 options will be merged into tasklevel options, overwriting them.
 
-### raw usage of <code>grunt-nyc-mocha</code> ###
+### raw usage of `grunt-nyc-mocha` ###
 
 ```javascript
 // extract from gruntfile.js
@@ -77,11 +79,14 @@ module.exports = function( grunt ) {
 }
 ```
 
-### using <code>grunt-nyc-mocha</code> with <code>load-grunt-config</code> and <code>load-grunt-tasks</code> ###
+### using `grunt-nyc-mocha` with `load-grunt-config` and `load-grunt-tasks` ###
 
-Install the following packages:  
-<code>npm install load-grunt-config --save-dev</code>  
-<code>npm install load-grunt-tasks  --save-dev</code>  
+Install the following packages:
+
+```bash
+npm install load-grunt-config --save-dev
+npm install load-grunt-tasks  --save-dev
+```
 
 Now you can split gruntfile.js in multiple configuration files:
 

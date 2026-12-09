@@ -8,9 +8,26 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- No additions yet
+
+### Changed
+
+- No changes yet
+
+### Fixed
+
+- No fixes yet
+
+## [2.0.0] - \<date\>
+
+### Added
+
 - Obsidian vault configuration (`.obsidian/`) for the project documentation
 - Internal helper `resolveFirst` in `lib/utils` (resolves the first of several
   module paths)
+- `createTaskFunction` in `lib/index.js`: creates the function Grunt calls
+  for the `nyc_mocha` task (#1)
+- `AGENTS.md` with the rules for AI agents working in this repository
 
 ### Changed
 
@@ -26,6 +43,9 @@ All notable changes to this project will be documented in this file.
 - GitHub workflows run on Node.js 24
 - Updated `homepage` in `package.json`
 - Added and corrected JSDoc annotations for the API documentation
+- `README.md` and `CHANGELOG.md` follow the templates of the documentation
+  conventions (order of title, badges and navigation; complete navigation
+  lines)
 
 ### Fixed
 

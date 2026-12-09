@@ -1,40 +1,73 @@
-[BOTTOM](#100---2021-07-26) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
-
 # Changelog
+
+[BOTTOM](#100---2021-07-26) [API](docs/api.index.md) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [Unreleased] - \<date\>
 
 ### Added
 
-- No additions yet
+- Obsidian vault configuration (`.obsidian/`) for the project documentation
+- Internal helper `resolveFirst` in `lib/utils` (resolves the first of several
+  module paths)
+
+### Changed
+
+- **Breaking:** requires Node.js 24 or later (`engines.node` is now `>=24`)
+- Updated all devDependencies to their latest versions, among them
+  `mocha` 12, `grunt-eslint` 27 (ESLint 10) and `@babel/core` 8
+- Added `@eslint/js` and `globals` as devDependencies (required by the ESLint
+  configuration since ESLint 10)
+- Moved the configuration folder from `.conf/` to `.config/`
+- Moved the tests from `src/test/any/` to `src/test/lib/`
+- Moved the GitLab CI configuration from `.gitlab-ci.yml` to
+  `.gitlab/workflows/ci.yml` (requires a GitLab project setting, see #2)
+- GitHub workflows run on Node.js 24
+- Updated `homepage` in `package.json`
+- Added and corrected JSDoc annotations for the API documentation
 
 ### Fixed
 
-- No Fixes yet
+- Mocha 12 is found again: it no longer ships `bin/_mocha`, so
+  `bin/mocha.js` is used as a fallback (#3)
 
 ## [1.3.0] - 2026-03-12
 
-Removed istanbul from buildchain
-Introduced nyc in buildchain
-Added many additional tests
-Completely overhauled code
-Switched build process from istanbul to nyc
+### Added
+
+- Added many additional tests
+
+### Changed
+
+- Removed istanbul from buildchain
+- Introduced nyc in buildchain
+- Completely overhauled code
+- Switched build process from istanbul to nyc
 
 ## [1.2.0] - 2024-07-01
 
-Updated dependencies (versions) in package.json
-Dropped support for nodejs versions prior 18 see: https://nodejs.org/en/about/releases/
-Changed eslint config file to flat
-Added eslint settings for vscode (using older eslint version than grunt)
-Moved 'old' (conflicting) eslint config files for vscode to .conf/vscode
+### Added
+
+- Added eslint settings for vscode (using older eslint version than grunt)
+
+### Changed
+
+- Updated dependencies (versions) in package.json
+- Dropped support for nodejs versions prior 18, see:
+  <https://nodejs.org/en/about/releases/>
+- Changed eslint config file to flat
+- Moved 'old' (conflicting) eslint config files for vscode to .conf/vscode
 
 ## [1.1.0] - 2022-02-09
 
-Updated dependencies (versions) in package.json  
-Dropped support for nodejs versions prior 12 see: https://nodejs.org/en/about/releases/  
-Changed filename gruntfile.js to Gruntfile.js to satisfy build process on gitlabrunner 'image: node:latest' (linux) WTF?! (yes, really)
+### Changed
+
+- Updated dependencies (versions) in package.json
+- Dropped support for nodejs versions prior 12, see:
+  <https://nodejs.org/en/about/releases/>
+- Changed filename gruntfile.js to Gruntfile.js to satisfy build process on
+  gitlabrunner 'image: node:latest' (linux) WTF?! (yes, really)
 
 ## [1.0.0] - 2021-07-26
 
@@ -42,15 +75,17 @@ After using the plugin for more than 8 months in various projects, I think
 the time has come to switch to a stable major release number.
 
 ### Added
+
 - Added CHANGELOG.md
 
 ### Changed
+
 - Switched to "stable" version 1.x
 - README.md set link CHANGELOG.md
-- package.json set to https://www.slashlib.org/?page_id=477
-
-### Updates
+- package.json set to <https://www.slashlib.org/?page_id=477>
 - updated mocha dependency
 - updated various developer dependencies
 
-[TOP](#changelog) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
+[TOP](#changelog) [API](docs/api.index.md) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
+
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->

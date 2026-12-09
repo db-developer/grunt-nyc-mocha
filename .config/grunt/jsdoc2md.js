@@ -7,12 +7,8 @@
 module.exports = function ( grunt, options ) {
   return {
     api: {
-      // src:       `${ options.LIBDIR }/**/*.js`,
-      dest:      `${ options.APIDIR }/`,
-      files: [
-        { src: 'src/lib/**/*.js' },
-        { src: 'src/tasks/**/*.js' }
-      ],
+      src:      `${ options.LIBDIR }/**/*.js`,
+      dest:     `${ options.APIDIR }/`,
       options: {
         index: {
           dest: `${ options.APIDIR }/../api.index.md`

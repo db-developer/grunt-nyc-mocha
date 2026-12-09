@@ -43,7 +43,7 @@ module.exports = function( grunt ) {
   // run rollup (there can be targets for webpack and rollup, but for now just rollup)
   grunt.registerTask( strings.BUILDRO,  [ strings.ROLLUP ]);
 
-  // run coverage (required by travis)
+  // run coverage (used by the CI and release workflows)
   grunt.registerTask( strings.COVERAGE, [ `${ strings.SHELL }:coverage` ]);
 
   // run default

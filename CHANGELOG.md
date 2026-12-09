@@ -46,6 +46,8 @@ All notable changes to this project will be documented in this file.
   tests (including `check_outdated`), coverage, API documentation, build
   and `grunt dist`, and publishes the packed `.tgz`. The manual start
   (`workflow_dispatch`) and the `deploy` step are gone
+- CI workflow: current action versions, an ESLint step and a manual start
+  (`workflow_dispatch`)
 - Updated `homepage` in `package.json`
 - Added and corrected JSDoc annotations for the API documentation
 - `README.md` and `CHANGELOG.md` follow the templates of the documentation

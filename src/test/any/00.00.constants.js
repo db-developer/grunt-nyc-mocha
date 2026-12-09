@@ -6,7 +6,7 @@ const grunt = require( "grunt" );
 const promise = new Promise(( resolve, reject ) => {
   const name     = "nyc_mocha";
 
-  // note: this requires a "nyc_mocha.js" file in .conf/grunt (see gruntfile.js)
+  // note: this requires a "nyc_mocha.js" file in .config/grunt (see gruntfile.js)
   grunt.task.registerMultiTask( name, "Test 'nyc_mocha' stuff", function() {
     const task = this;
     resolve({ name, grunt, task });

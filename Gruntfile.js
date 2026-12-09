@@ -5,7 +5,7 @@
 "use strict";
 
 const path          = require( "path"            );
-const strings       = require( "./.conf/strings" );
+const strings       = require( "./.config/strings" );
 
 const env = {
   APIDIR:       path.join( `${ strings.DOCS }`, `${ strings.API }.md`  ),

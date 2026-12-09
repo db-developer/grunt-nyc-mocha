@@ -5,12 +5,12 @@
 "use strict";
 
 const path          = require( "path"            );
-const strings       = require( "./.conf/strings" );
+const strings       = require( "./.config/strings" );
 
 const env = {
   APIDIR:       path.join( `${ strings.DOCS }`, `${ strings.API }.md`  ),
   BUILDDIR:     `${ strings.BUILD }`,
-  CONFDIR:      `${ strings.DOT   }${ strings.CONF }`,
+  CONFDIR:      `${ strings.DOT   }${ strings.CONFIG }`,
   COVERAGEDIR:  path.join( `${ strings.DIST  }`, `${ strings.COVERAGE }` ),
   DOCSDIR:      `${ strings.DOCS  }`,
   DISTDIR:      `${ strings.DIST  }`,
@@ -20,7 +20,7 @@ const env = {
   STRINGS:      strings,
   TASKSDIR:     path.join( `${ strings.SRC   }`, `${ strings.TASKS }`   ),
   TEMPLATEDIR:  path.join( `${ strings.SRC   }`, `${ strings.TEST  }`, `${ strings.TEMPLATE }` ),
-  TESTDIR:      path.join( `${ strings.SRC   }`, `${ strings.TEST  }`, `${ strings.ANY }` ),
+  TESTDIR:      path.join( `${ strings.SRC   }`, `${ strings.TEST  }`, `${ strings.LIB }` ),
   TMPDIR:       path.join( `${ strings.SRC   }`, `${ strings.TEST  }`, `${ strings.TMP }` )
 };
 
@@ -43,7 +43,7 @@ module.exports = function( grunt ) {
   // run rollup (there can be targets for webpack and rollup, but for now just rollup)
   grunt.registerTask( strings.BUILDRO,  [ strings.ROLLUP ]);
 
-  // run coverage (required by travis)
+  // run coverage (used by the CI and release workflows)
   grunt.registerTask( strings.COVERAGE, [ `${ strings.SHELL }:coverage` ]);
 
   // run default

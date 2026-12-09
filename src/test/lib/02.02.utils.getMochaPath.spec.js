@@ -29,5 +29,14 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         const value = utils.getMochaPath();
         expect( value ).to.be.a( "string" );
     });
+
+    // regression test for issue #3: mocha 12 has no 'bin/_mocha'
+    it( "should return the start script of the installed mocha version", () => {
+        const fs    = require( "node:fs" );
+        const value = utils.getMochaPath();
+        expect( fs.existsSync( value )).to.be( true );
+        expect([ "_mocha", "mocha.js" ]).to.contain( path.basename( value ));
+        expect( path.basename( path.dirname( value ))).to.be( "bin" );
+    });
   });
 });

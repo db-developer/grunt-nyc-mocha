@@ -83,10 +83,19 @@ const MSG_SKIPPING_ARRAY          = "Skipping empty <name> array";
 const MSG_ARRAY_EXPECTED          = "<name> must be an array of strings";
 
 /**
- *  @constant {string} PATH_BIN_MOCHA
+ *  @constant {string} MSG_SPECIFIERS_EXPECTED
  *  @default
  */
-const PATH_BIN_MOCHA              = "mocha/bin/_mocha";
+const MSG_SPECIFIERS_EXPECTED     = "specifiers must be a non-empty array of strings";
+
+/**
+ *  Candidate start scripts of mocha, in the order they are tried:
+ *  `bin/_mocha` (mocha 11 and earlier), `bin/mocha.js` (mocha 12).
+ *
+ *  @constant {Array<string>} PATHS_BIN_MOCHA
+ *  @default
+ */
+const PATHS_BIN_MOCHA             = [ "mocha/bin/_mocha", "mocha/bin/mocha.js" ];
 
 /**
  *  @constant {string} PATH_BIN_NYC
@@ -108,6 +117,7 @@ const PATH_BIN_NYC                = "nyc/bin/nyc";
  *  written via `grunt.verbose.ok` indicating that the corresponding option
  *  was intentionally ignored.
  *
+ *  @function module:grunt-nyc-mocha/utils.forEachOption
  *  @param {Object}   grunt    The active Grunt instance. Only
  *                             `grunt.verbose.ok` is used for optional
  *                             diagnostic output.
@@ -151,6 +161,10 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *  utilities to spawn or execute Mocha programmatically (for example
  *  when running tests as part of a build pipeline).
  *
+ *  The candidates are tried in order: `mocha/bin/_mocha` (mocha 11 and
+ *  earlier) and `mocha/bin/mocha.js` (mocha 12, which no longer ships
+ *  `bin/_mocha`).
+ *
  *  If the `mocha` package cannot be resolved, the function throws a
  *  descriptive Error indicating that the required peer dependency
  *  is missing. The original resolution error is preserved and attached
@@ -163,6 +177,7 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *     consistency with other helper utilities and may be used in the
  *     future for logging or diagnostic output.
  *
+ *  @function module:grunt-nyc-mocha/utils.getMochaPath
  *  @param   {Object} grunt - The active Grunt instance. Currently unused.
  *
  *  @returns {string} The absolute filesystem path to the resolved Mocha
@@ -174,10 +189,46 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *
  *//* eslint-disable-next-line no-unused-vars */
 module.exports.getMochaPath = function getMochaPath( grunt ) {
-  try { return require.resolve( PATH_BIN_MOCHA )}
+  try { return module.exports.resolveFirst( PATHS_BIN_MOCHA )}
   catch( error ) { /* istanbul ignore next */
     throw new Error( ERROR_PEER_DEPENDENCY_MOCHA, { cause: error });
   }
+}
+
+/**
+ *  Resolves a list of module specifiers in order and returns the path of
+ *  the first one that can be resolved.
+ *
+ *  Used to locate start scripts whose location differs between versions
+ *  of a package (e.g. `mocha/bin/_mocha` vs. `mocha/bin/mocha.js`).
+ *
+ *  @example
+ *    resolveFirst([ "mocha/bin/_mocha", "mocha/bin/mocha.js" ])
+ *    // => ".../node_modules/mocha/bin/mocha.js" (mocha 12)
+ *
+ *  @function module:grunt-nyc-mocha/utils.resolveFirst
+ *  @param   {Array<string>} specifiers - Module specifiers, tried in order.
+ *  @param   {Function}      [resolve]  - Resolver with the signature of
+ *                                        `require.resolve`; defaults to
+ *                                        `require.resolve` if `null` or
+ *                                        `undefined`.
+ *  @returns {string} The resolved path of the first resolvable specifier.
+ *  @throws  {TypeError} If `specifiers` is not a non-empty array.
+ *  @throws  {Error}     The resolution error of the last specifier, if no
+ *                       specifier can be resolved.
+ */
+module.exports.resolveFirst = function resolveFirst( specifiers, resolve ) {
+  if (( ! Array.isArray( specifiers )) || ( specifiers.length === 0 )) {
+       throw new TypeError( MSG_SPECIFIERS_EXPECTED );
+  }
+  const resolver = resolve ?? require.resolve;
+
+  let lasterror;
+  for ( const specifier of specifiers ) {
+    try { return resolver( specifier ); }
+    catch( error ) { lasterror = error; }
+  }
+  throw lasterror;
 }
 
 /**
@@ -204,6 +255,7 @@ module.exports.getMochaPath = function getMochaPath( grunt ) {
  *     consistency with other utility helpers and may be used in the
  *     future for logging or diagnostic output.
  *
+ *  @function module:grunt-nyc-mocha/utils.getNYCPath
  *  @param   {Object} grunt - The active Grunt instance. Currently unused.
  *  @returns {string} The absolute filesystem path to the resolved `nyc`
  *                    executable start script.
@@ -230,6 +282,7 @@ module.exports.getNYCPath = function getNYCPath( grunt ) {
  *  Error handling is intentionally delegated to the calling Grunt task
  *  or higher-level control flow.
  *
+ *  @function module:grunt-nyc-mocha/utils.isArray
  *  @param   {*}        value - The value to validate.
  *  @param   {string}   name  - The logical name of the parameter being 
  *                              validated. This value is inserted into
@@ -262,7 +315,7 @@ module.exports.isArray = function isArray( value, name ) {
  *    isPlainObject([])                  // false
  *    isPlainObject(new Date())          // false
  * 
- *  @function module:grunt-jsonfile/utils.isPlainObject
+ *  @function module:grunt-nyc-mocha/utils.isPlainObject
  *  @param    {*} value - The value to test.
  *  @returns  {boolean} Returns `true` if `value` is a non-null object whose
  *                      prototype is exactly `Object.prototype`; otherwise `false`.

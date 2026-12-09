@@ -25,7 +25,7 @@ module.exports = function ( grunt, options ) {
         "--reporter=lcov",
         `--report-dir=${ options.COVERAGEDIR }`,
         "--exclude=Gruntfile.js",
-        "--exclude=.conf/**/*.js",
+        "--exclude=.config/**/*.js",
         "--exclude=src/test/**/*.js",
         "--check-coverage",
         "--lines=100",

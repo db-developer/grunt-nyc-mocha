@@ -1,6 +1,6 @@
 # Changelog
 
-[BOTTOM](#100---2021-07-26) [API](docs/api.index.md) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
+[\[BOTTOM\]](#100---2021-07-26) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)
 
 All notable changes to this project will be documented in this file.
 
@@ -90,6 +90,6 @@ the time has come to switch to a stable major release number.
 - updated mocha dependency
 - updated various developer dependencies
 
-[TOP](#changelog) [API](docs/api.index.md) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
+[\[TOP\]](#changelog) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)
 
 <!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->

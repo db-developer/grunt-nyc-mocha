@@ -18,7 +18,7 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
-## [2.0.0] - \<date\>
+## [2.0.0] - 2026-12-09
 
 ### Added
 
@@ -28,6 +28,8 @@ All notable changes to this project will be documented in this file.
 - `createTaskFunction` in `lib/index.js`: creates the function Grunt calls
   for the `nyc_mocha` task (#1)
 - `AGENTS.md` with the rules for AI agents working in this repository
+- Section "versioning" in `README.md`: the public interface and which
+  changes are major, minor or patch
 
 ### Changed
 

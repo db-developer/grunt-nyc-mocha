@@ -60,13 +60,13 @@ module.exports.getMissingMessage = function getMissingMessage( propertyname ) {
  *  @param  {Object}      obj wrapper for options and arguments.
  */
 module.exports.execute = async function execute( grunt, task, obj ) {
-  let args = undefined;
+  let args;
   if ( ! obj?.args ) {
        throw new Error( module.exports.getMissingMessage( "obj.args" ));
   }
   else args = obj.args;
 
-  let options = undefined;
+  let options;
   if ( ! obj?.opts ) {
        throw new Error( module.exports.getMissingMessage( "obj.opts" ));
   }
@@ -74,7 +74,7 @@ module.exports.execute = async function execute( grunt, task, obj ) {
 
   const env = process.env;
 
-  let   cwd = undefined;
+  let   cwd;
   if ( ! options.cwd ) {
        throw new Error( module.exports.getMissingMessage( "options.cwd" ));
   }
@@ -83,7 +83,7 @@ module.exports.execute = async function execute( grunt, task, obj ) {
   let   stdio = options.quiet ? "ignore" : "inherit";
   const opts  = { env, cwd, stdio };
 
-  let   cmd = undefined;
+  let   cmd;
   if ( ! options.node.exec ) {
        throw new Error( module.exports.getMissingMessage( "options.node.exec" ));
   }

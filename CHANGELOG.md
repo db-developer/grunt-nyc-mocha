@@ -31,6 +31,10 @@ All notable changes to this project will be documented in this file.
 
 - Mocha 12 is found again: it no longer ships `bin/_mocha`, so
   `bin/mocha.js` is used as a fallback (#3)
+- The `nyc_mocha` task no longer reports completion before the test
+  process has finished: it uses `this.async()`, and a failed run fails the
+  task (`done( false )` instead of `grunt.fail.fatal`). The task function
+  is now covered by tests (#1)
 
 ## [1.3.0] - 2026-03-12
 

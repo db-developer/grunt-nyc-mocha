@@ -10,7 +10,7 @@ grunt task for running tests and coverage, based on nyc and mocha.
 [![codecov](https://codecov.io/gh/db-developer/grunt-nyc-mocha/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/grunt-nyc-mocha)
 [![dependencies](https://img.shields.io/librariesio/release/npm/grunt-nyc-mocha)](https://libraries.io/npm/grunt-nyc-mocha)
 
-[\[BOTTOM\]](#using-grunt-nyc-mocha-with-load-grunt-config-and-load-grunt-tasks) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[API\]](docs/api.index.md)
+[\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[API\]](docs/api.index.md)
 
 ## content ##
 
@@ -18,6 +18,7 @@ grunt task for running tests and coverage, based on nyc and mocha.
   - [Getting started guide (see 'getting started' below)](#getting-started)
   - [Reference of all available options](docs/options.md)
   - [Sourcemap support](docs/sourcemapsupport.md)
+  - [Versioning (see 'versioning' below)](#versioning)
 
 - Developers
   - [Testing grunt-nyc-mocha](docs/grunt.md#testing)
@@ -126,5 +127,26 @@ module.exports = function ( grunt, options ) {
   }
 };
 ```
+
+## versioning ##
+
+`grunt-nyc-mocha` follows [Semantic Versioning](https://semver.org/).
+
+Its public interface is:
+
+- the grunt multitask `nyc_mocha` and its [options](docs/options.md)
+- the script `grunt-nyc-mocha/scripts/sourcemapsupport`
+- the supported versions of Node.js (`engines` in `package.json`)
+
+All other modules (`lib/`) are internal, even though the
+[API documentation](docs/api.index.md) describes them.
+
+- **Major:** removing or renaming an option, changing the meaning or the
+  default of an option, removing the script, dropping support for a
+  Node.js version or requiring a newer major version of mocha or nyc
+- **Minor:** new options or features that keep existing configurations
+  working
+- **Patch:** bug fixes that restore documented behavior, documentation,
+  internal and build changes, updates of `devDependencies`
 
 [\[TOP\]](#grunt-nyc-mocha) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[API\]](docs/api.index.md)

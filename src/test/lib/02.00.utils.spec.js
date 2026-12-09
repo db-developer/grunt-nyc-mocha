@@ -39,5 +39,10 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect( utils.isPlainObject ).not.to.be( null       );
         expect( utils.isPlainObject ).to.be.a(   "function" );
     });
+    it( "Function 'resolveFirst' should exist", () => {
+        expect( utils.resolveFirst  ).not.to.be( undefined  );
+        expect( utils.resolveFirst  ).not.to.be( null       );
+        expect( utils.resolveFirst  ).to.be.a(   "function" );
+    });
   });
 });

@@ -18,6 +18,14 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
+## [2.0.2] - \<date\>
+
+### Changed
+
+- Updated the devDependency `grunt-jsdoc2md` to 2.0.0 and regenerated the API
+  documentation with it; version 1.x wrote no files, so `docs/` was out of
+  date (#17)
+
 ## [2.0.1] - 2026-12-10
 
 ### Changed

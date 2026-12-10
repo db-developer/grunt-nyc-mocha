@@ -2,18 +2,35 @@
 <br><a name="module_grunt-nyc-mocha/tasks/nycmocha"></a>
 
 ## grunt-nyc-mocha/tasks/nycmocha
-> tasks/nycmocha.js: grunt-nyc-mocha
+> lib/tasks/nycmocha.js: grunt-nyc-mocha> >  Internal implementation for running the grunt-nyc-mocha>  plugin task.> >  ⚠ This module is NOT part of the public API surface.>  It may change at any time without semver guarantees.> >  External consumers MUST use `grunt-nyc-mocha/tasks` instead.
 
 
 * [grunt-nyc-mocha/tasks/nycmocha](#module_grunt-nyc-mocha/tasks/nycmocha)
-    * [~executeNYCMocha(grunt, task, obj)](#module_grunt-nyc-mocha/tasks/nycmocha..executeNYCMocha)
-    * [~runTaskNYCMocha()](#module_grunt-nyc-mocha/tasks/nycmocha..runTaskNYCMocha) ⇒ <code>Promise</code>
-    * [~registerMultiTaskNYCMocha(grunt)](#module_grunt-nyc-mocha/tasks/nycmocha..registerMultiTaskNYCMocha)
+    * [.getMissingMessage(propertyname)](#module_grunt-nyc-mocha/tasks/nycmocha.getMissingMessage) ⇒ <code>string</code>
+    * [.execute(grunt, task, obj)](#module_grunt-nyc-mocha/tasks/nycmocha.execute)
+    * [.spawn(grunt, task, obj, cmd, args, opts)](#module_grunt-nyc-mocha/tasks/nycmocha.spawn)
+    * [.runTask()](#module_grunt-nyc-mocha/tasks/nycmocha.runTask) ⇒ <code>Promise</code>
 
 
-<br><a name="module_grunt-nyc-mocha/tasks/nycmocha..executeNYCMocha"></a>
+<br><a name="module_grunt-nyc-mocha/tasks/nycmocha.getMissingMessage"></a>
 
-### grunt-nyc-mocha/tasks/nycmocha~executeNYCMocha(grunt, task, obj)
+### grunt-nyc-mocha/tasks/nycmocha.getMissingMessage(propertyname) ⇒ <code>string</code>
+> Returns normalized messages about missing properties.
+
+**Returns**: <code>string</code> - normalized messages about a missing property.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| propertyname | <code>string</code> | Name or description of a property |
+
+**Example**  
+```js
+getMissingMessage( "obj.args" )          // => "execute: Missing property 'obj.args'."   getMissingMessage( "obj.opts" )          // => "execute: Missing property 'obj.opts'."   getMissingMessage( "options.cwd" )       // => "execute: Missing property 'options.cwd'."   getMissingMessage( "options.node.exec" ) // => "execute: Missing property 'options.node.exec'." 
+```
+
+<br><a name="module_grunt-nyc-mocha/tasks/nycmocha.execute"></a>
+
+### grunt-nyc-mocha/tasks/nycmocha.execute(grunt, task, obj)
 > Return a promise for executing>    'node --[node opts] nyc --[nyc opts] mocha --[mocha opts]'
 
 
@@ -24,20 +41,25 @@
 | obj | <code>Object</code> | wrapper for options and arguments. |
 
 
-<br><a name="module_grunt-nyc-mocha/tasks/nycmocha..runTaskNYCMocha"></a>
+<br><a name="module_grunt-nyc-mocha/tasks/nycmocha.spawn"></a>
 
-### grunt-nyc-mocha/tasks/nycmocha~runTaskNYCMocha() ⇒ <code>Promise</code>
+### grunt-nyc-mocha/tasks/nycmocha.spawn(grunt, task, obj, cmd, args, opts)
+> Promisification of grunts spawn functionality.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| grunt | <code>grunt</code> |  |
+| task | <code>grunt.task</code> |  |
+| obj | <code>Object</code> | wrapper for options and arguments. |
+| cmd | <code>string</code> |  |
+| args | <code>string</code> |  |
+| opts | <code>\*</code> |  |
+
+
+<br><a name="module_grunt-nyc-mocha/tasks/nycmocha.runTask"></a>
+
+### grunt-nyc-mocha/tasks/nycmocha.runTask() ⇒ <code>Promise</code>
 > Run the nyc mocha task.
 
 **Returns**: <code>Promise</code> - ... required by callee to terminate async call (on "then")  
-
-<br><a name="module_grunt-nyc-mocha/tasks/nycmocha..registerMultiTaskNYCMocha"></a>
-
-### grunt-nyc-mocha/tasks/nycmocha~registerMultiTaskNYCMocha(grunt)
-> Registers the 'nyc_mocha' multitask.
-
-
-| Param | Type |
-| --- | --- |
-| grunt | <code>grunt</code> | 
-

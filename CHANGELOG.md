@@ -32,6 +32,9 @@ All notable changes to this project will be documented in this file.
 
 - The ESLint target names `Gruntfile.js` instead of `gruntfile.js`, so the
   Gruntfile is linted on case-sensitive file systems (#4)
+- `mocha` and `nyc` are declared as `peerDependencies`, so npm installs them
+  with `grunt-nyc-mocha` unless the project provides its own versions;
+  `build/package.json` keeps the `peerDependencies` (#12)
 
 ## [2.0.0] - 2026-12-09
 

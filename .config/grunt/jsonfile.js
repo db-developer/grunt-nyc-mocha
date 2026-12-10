@@ -18,7 +18,6 @@ module.exports = function ( grunt, options ) {
       merge: {
         "main":             "tasks/tasks.js",
         "scripts":          undefined,
-        "peerDependencies": undefined,
         "devDependencies":  undefined
       }
     }

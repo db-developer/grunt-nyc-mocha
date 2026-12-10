@@ -33,6 +33,9 @@ All notable changes to this project will be documented in this file.
   (mocha globals) and tool configuration; `ignores` is a global ignore now.
   Fixed the findings: an octal literal and an unused variable in
   `.config/grunt/`, unused bindings in the tests (#5)
+- `copy:test` copies optional test input files from `src/test/templates/`
+  instead of `src/test/template/`, as in the project structure conventions
+  (#23)
 
 ### Fixed
 

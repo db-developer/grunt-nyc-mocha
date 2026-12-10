@@ -27,6 +27,7 @@ All notable changes to this project will be documented in this file.
 - `README.md` uses `<code>` elements again, as before 2.0.0; a markdownlint
   directive in the file allows them
 - `AI.md` describes the CommonJS code base instead of TypeScript
+- Updated the devDependency `@rollup/plugin-node-resolve` to 16.1
 
 ### Fixed
 

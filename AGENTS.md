@@ -36,7 +36,7 @@ coverage with nyc.
   - `src/scripts/`: scripts that the task passes to the test process
     (e.g. `sourcemapsupport.js`).
 - Tests live in `src/test/lib/`. Optional templates live in
-  `src/test/template/`; `grunt test` copies them into `src/test/tmp/`,
+  `src/test/templates/`; `grunt test` copies them into `src/test/tmp/`,
   the folder for temporary working files.
 - Every tool builds into `build/`: Rollup bundles `src/lib/index.js` into
   `build/lib/index.js` (CommonJS, minified, inline source map).

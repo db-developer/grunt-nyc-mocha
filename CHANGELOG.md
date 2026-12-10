@@ -20,6 +20,14 @@ All notable changes to this project will be documented in this file.
 
 ## [2.0.1] - \<date\>
 
+### Changed
+
+- Removed the dependencies badge: its data source, Libraries.io, was shut
+  down (#11)
+- `README.md` uses `<code>` elements again, as before 2.0.0; a markdownlint
+  directive in the file allows them
+- `AI.md` describes the CommonJS code base instead of TypeScript
+
 ### Fixed
 
 - The ESLint target names `Gruntfile.js` instead of `gruntfile.js`, so the

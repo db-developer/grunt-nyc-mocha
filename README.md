@@ -8,7 +8,6 @@ grunt task for running tests and coverage, based on nyc and mocha.
 [![Built with Grunt](https://cdn.gruntjs.com/builtwith.svg)](https://gruntjs.com/)
 ![Build & Test](https://github.com/db-developer/grunt-nyc-mocha/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/grunt-nyc-mocha/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/grunt-nyc-mocha)
-[![dependencies](https://img.shields.io/librariesio/release/npm/grunt-nyc-mocha)](https://libraries.io/npm/grunt-nyc-mocha)
 
 [\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[API\]](docs/api.index.md)
 
@@ -34,15 +33,13 @@ grunt task for running tests and coverage, based on nyc and mocha.
 This guide assumes, that you are familiar with the use of [npm](https://npmjs.com "Homepage of npm") and [grunt](https://gruntjs.com "Homepage of grunt").  
 The plugin can be installed by the following command:
 
-```bash
-npm install grunt-nyc-mocha --save-dev
-```
+<code>npm install grunt-nyc-mocha --save-dev</code>
 
 Once installed, the plugin may be loaded from within your gruntfile.
 
 ### task nyc_mocha ###
 
-"nyc_mocha" is a grunt multitask provided by `grunt-nyc-mocha` and
+"nyc_mocha" is a grunt multitask provided by <code>grunt-nyc-mocha</code> and
 can hold multiple targets. Each of the targets you may define will spawn
 their very own node process.
 
@@ -57,7 +54,7 @@ Any target can extend, repeat or overwrite options previously defined by a task.
 For doing so, each target can specify its own "options" property. Targetlevel
 options will be merged into tasklevel options, overwriting them.
 
-### raw usage of `grunt-nyc-mocha` ###
+### raw usage of <code>grunt-nyc-mocha</code> ###
 
 ```javascript
 // extract from Gruntfile.js
@@ -80,14 +77,11 @@ module.exports = function( grunt ) {
 }
 ```
 
-### using `grunt-nyc-mocha` with `load-grunt-config` and `load-grunt-tasks` ###
+### using <code>grunt-nyc-mocha</code> with <code>load-grunt-config</code> and <code>load-grunt-tasks</code> ###
 
-Install the following packages:
-
-```bash
-npm install load-grunt-config --save-dev
-npm install load-grunt-tasks  --save-dev
-```
+Install the following packages:  
+<code>npm install load-grunt-config --save-dev</code>  
+<code>npm install load-grunt-tasks  --save-dev</code>
 
 Now you can split Gruntfile.js in multiple configuration files:
 
@@ -150,3 +144,5 @@ All other modules (`lib/`) are internal, even though the
   internal and build changes, updates of `devDependencies`
 
 [\[TOP\]](#grunt-nyc-mocha) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[API\]](docs/api.index.md)
+
+<!-- markdownlint-configure-file { "MD033": { "allowed_elements": [ "code" ] } } -->

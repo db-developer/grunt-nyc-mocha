@@ -18,6 +18,13 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
+## [2.0.1] - \<date\>
+
+### Fixed
+
+- The ESLint target names `Gruntfile.js` instead of `gruntfile.js`, so the
+  Gruntfile is linted on case-sensitive file systems (#4)
+
 ## [2.0.0] - 2026-12-09
 
 ### Added

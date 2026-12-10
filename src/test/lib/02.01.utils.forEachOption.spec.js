@@ -8,9 +8,8 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const utils     = require( "../../lib/utils" );
   const constants = require( "./00.00.constants" );
 
-  let env;
   before( async function () {
-    env = await constants.env;
+    await constants.env;
   });
 
   describe( "Testing exports of module 'lib/utils'", () => {
@@ -60,11 +59,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
 
 
     it( "should throw TypeError when callback is missing", () => {
-        let called = false;
-
         const grunt = {
           verbose: {
-            ok: () => { called = true; }
+            ok: () => { }
           }
         };
 

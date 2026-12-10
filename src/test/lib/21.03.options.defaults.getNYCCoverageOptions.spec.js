@@ -9,9 +9,8 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const defaults  = require( "../../lib/options/defaults" );
   const constants = require( "./00.00.constants" );
 
-  let env;
   before( async function () {
-    env = await constants.env;
+    await constants.env;
   });
 
   describe( "Testing exports of module 'lib/options/defaults'", () => {

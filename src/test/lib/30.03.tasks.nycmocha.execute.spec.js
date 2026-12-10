@@ -98,7 +98,6 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
     });
     it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and 'obj' {object} and otions.dryrun = {true}", ( done ) => {
         const obj    = options.toArgs( env.grunt, env.task );
-        const errmsg = "execute: Missing property 'options.node.exec'.";
         expect(() => { obj.opts.dryrun = true;
                        nycmocha.execute( env.grunt, env.task, obj )
                                .then(( value ) => {

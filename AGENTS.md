@@ -207,9 +207,8 @@ task chains are defined in `Gruntfile.js`, their configuration in
   Read it before any planning, issue, branch, commit or move work.
 - Issues live in the GitHub repository (remote `github`); use `gh` for them.
   There are no simulated issues and no `docs/agents/issues/` folder.
-- The remotes are `github` (main remote: push to it by default; its release
-  workflow publishes to npm), `gitlab` (backup) and `all` (pushes to both).
-  Before a release is created, every push must also be complete on `gitlab`.
+- The only remote is `github`. Push to it; its release workflow publishes to
+  npm.
 - Never commit to `main` or `master`.
 - Write commit messages in English, following Conventional Commits
   (`feat: ...`, `fix: ...`, `chore: ...`).

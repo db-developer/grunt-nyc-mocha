@@ -1,0 +1,187 @@
+
+<br><a name="module_grunt-nyc-mocha/utils"></a>
+
+## grunt-nyc-mocha/utils
+> lib/utils.js: grunt-nyc-mocha/utils> >  Shared internal helper utilities.> >  This module intentionally groups a few small helper functions that>  are used across the plugin. Splitting them into separate modules>  would add unnecessary structure for a codebase of this size, so>  they are consolidated here to keep the implementation simple.> >  This module is **internal implementation detail** and is **not part>  of the public API surface**. Its structure and exported helpers may>  change without notice.
+
+
+* [grunt-nyc-mocha/utils](#module_grunt-nyc-mocha/utils)
+    * _static_
+        * [.forEachOption(grunt, options, name, callback)](#module_grunt-nyc-mocha/utils.forEachOption)
+        * [.getMochaPath(grunt)](#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
+        * [.resolveFirst(specifiers, [resolve])](#module_grunt-nyc-mocha/utils.resolveFirst) ⇒ <code>string</code>
+        * [.getNYCPath(grunt)](#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
+        * [.isArray(value, name)](#module_grunt-nyc-mocha/utils.isArray) ⇒ <code>boolean</code>
+        * [.isPlainObject(value)](#module_grunt-nyc-mocha/utils.isPlainObject) ⇒ <code>boolean</code>
+    * _inner_
+        * [~FUNCTION](#module_grunt-nyc-mocha/utils..FUNCTION) : <code>string</code>
+        * [~TAG_NAME](#module_grunt-nyc-mocha/utils..TAG_NAME) : <code>string</code>
+        * [~ERROR_PEER_DEPENDENCY_MOCHA](#module_grunt-nyc-mocha/utils..ERROR_PEER_DEPENDENCY_MOCHA) : <code>string</code>
+        * [~ERROR_PEER_DEPENDENCY_NYC](#module_grunt-nyc-mocha/utils..ERROR_PEER_DEPENDENCY_NYC) : <code>string</code>
+        * [~ERROR_MISSING_CALLBACK](#module_grunt-nyc-mocha/utils..ERROR_MISSING_CALLBACK) : <code>string</code>
+        * [~MSG_SKIPPING_ARRAY](#module_grunt-nyc-mocha/utils..MSG_SKIPPING_ARRAY) : <code>string</code>
+        * [~MSG_ARRAY_EXPECTED](#module_grunt-nyc-mocha/utils..MSG_ARRAY_EXPECTED) : <code>string</code>
+        * [~MSG_SPECIFIERS_EXPECTED](#module_grunt-nyc-mocha/utils..MSG_SPECIFIERS_EXPECTED) : <code>string</code>
+        * [~PATHS_BIN_MOCHA](#module_grunt-nyc-mocha/utils..PATHS_BIN_MOCHA) : <code>Array.&lt;string&gt;</code>
+        * [~PATH_BIN_NYC](#module_grunt-nyc-mocha/utils..PATH_BIN_NYC) : <code>string</code>
+
+
+<br><a name="module_grunt-nyc-mocha/utils.forEachOption"></a>
+
+### grunt-nyc-mocha/utils.forEachOption(grunt, options, name, callback)
+> Iterates over an option array and invokes a callback for each element.> >  This helper is intended for Grunt task implementations where configuration>  properties may optionally contain arrays of items that should be processed>  sequentially.> >  The function validates that `options` is an Array using the internal>  `isArray` utility. If validation fails, a `TypeError` is thrown.> >  If the array is empty, iteration is skipped and a diagnostic message is>  written via `grunt.verbose.ok` indicating that the corresponding option>  was intentionally ignored.
+
+**Throws**:
+
+- <code>TypeError</code> If `options` is not an Array.
+- <code>TypeError</code> If `callback` is not a function.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| grunt | <code>Object</code> | The active Grunt instance. Only                             `grunt.verbose.ok` is used for optional                             diagnostic output. |
+| options | <code>\*</code> | The value expected to contain the option array.                             Must be an Array. |
+| name | <code>string</code> | Logical name of the configuration property                             represented by `options`. Used for diagnostics                             and validation messages. |
+| callback | <code>function</code> | Function invoked for each element of `options`.                             Receives the standard `Array.prototype.forEach`                             arguments (`element`, `index`, `array`). |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.getMochaPath"></a>
+
+### grunt-nyc-mocha/utils.getMochaPath(grunt) ⇒ <code>string</code>
+> Resolves and returns the filesystem path to the `mocha` executable.> >  This utility attempts to locate the Mocha test runner using Node.js>  module resolution via `require.resolve`. The resolved path typically>  points to the start script located in the `bin` directory of the>  installed `mocha` package within the current project's dependency>  tree.> >  The returned path can be used by Grunt tasks or other automation>  utilities to spawn or execute Mocha programmatically (for example>  when running tests as part of a build pipeline).> >  The candidates are tried in order: `mocha/bin/_mocha` (mocha 11 and>  earlier) and `mocha/bin/mocha.js` (mocha 12, which no longer ships>  `bin/_mocha`).> >  If the `mocha` package cannot be resolved, the function throws a>  descriptive Error indicating that the required peer dependency>  is missing. The original resolution error is preserved and attached>  as the `cause` property to aid debugging.> >  Notes:>   - Error handling is intentionally delegated to the calling Grunt>     task or higher-level orchestration logic.>   - The `grunt` parameter is currently unused but retained for API>     consistency with other helper utilities and may be used in the>     future for logging or diagnostic output.
+
+**Returns**: <code>string</code> - The absolute filesystem path to the resolved Mocha                   executable start script.  
+**Throws**:
+
+- <code>Error</code> Thrown if the `mocha` executable cannot be resolved.                   This usually indicates that the `mocha` package is                    not installed or not available in the current module                   resolution context.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| grunt | <code>Object</code> | The active Grunt instance. Currently unused. |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.resolveFirst"></a>
+
+### grunt-nyc-mocha/utils.resolveFirst(specifiers, [resolve]) ⇒ <code>string</code>
+> Resolves a list of module specifiers in order and returns the path of>  the first one that can be resolved.> >  Used to locate start scripts whose location differs between versions>  of a package (e.g. `mocha/bin/_mocha` vs. `mocha/bin/mocha.js`).
+
+**Returns**: <code>string</code> - The resolved path of the first resolvable specifier.  
+**Throws**:
+
+- <code>TypeError</code> If `specifiers` is not a non-empty array.
+- <code>Error</code> The resolution error of the last specifier, if no                      specifier can be resolved.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| specifiers | <code>Array.&lt;string&gt;</code> | Module specifiers, tried in order. |
+| [resolve] | <code>function</code> | Resolver with the signature of                                        `require.resolve`; defaults to                                        `require.resolve` if `null` or                                        `undefined`. |
+
+**Example**  
+```js
+resolveFirst([ "mocha/bin/_mocha", "mocha/bin/mocha.js" ])   // => ".../node_modules/mocha/bin/mocha.js" (mocha 12) 
+```
+
+<br><a name="module_grunt-nyc-mocha/utils.getNYCPath"></a>
+
+### grunt-nyc-mocha/utils.getNYCPath(grunt) ⇒ <code>string</code>
+> Resolves and returns the filesystem path to the `nyc` executable.> >  This helper attempts to locate the `nyc` binary using Node.js module>  resolution (`require.resolve`). The resolved path typically points to>  the start script located in the `nyc` package's `bin` directory within>  the current project's dependency tree.> >  The function is intended for use by Grunt tasks or internal utilities>  that need to programmatically invoke `nyc` (for example, when spawning>  coverage processes or delegating test execution with instrumentation).> >  If the `nyc` package cannot be resolved, the function throws an Error>  indicating that the required peer dependency is missing. The original>  resolution error is attached as the `cause` property to preserve the>  underlying diagnostic information.> >  Note:>   - Error handling is intentionally delegated to the calling Grunt>     task or higher-level orchestration logic.>   - The `grunt` parameter is currently unused but kept for interface>     consistency with other utility helpers and may be used in the>     future for logging or diagnostic output.
+
+**Returns**: <code>string</code> - The absolute filesystem path to the resolved `nyc`                   executable start script.  
+**Throws**:
+
+- <code>Error</code> Thrown if the `nyc` executable cannot be resolved.                   This typically indicates that the `nyc` package is                    not installed or not accessible from the current                    module resolution context.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| grunt | <code>Object</code> | The active Grunt instance. Currently unused. |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.isArray"></a>
+
+### grunt-nyc-mocha/utils.isArray(value, name) ⇒ <code>boolean</code>
+> Validates that the provided value is an Array.> >  If the value is an Array, the function returns `true`. Otherwise, a>  `TypeError` is thrown with a descriptive message indicating which>  parameter failed validation.> >  Error handling is intentionally delegated to the calling Grunt task>  or higher-level control flow.
+
+**Returns**: <code>boolean</code> - Returns `true` if `value` is an Array.  
+**Throws**:
+
+- <code>TypeError</code> Thrown if `value` is not an Array.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| value | <code>\*</code> | The value to validate. |
+| name | <code>string</code> | The logical name of the parameter being                               validated. This value is inserted into                              the error message to improve diagnostics. |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.isPlainObject"></a>
+
+### grunt-nyc-mocha/utils.isPlainObject(value) ⇒ <code>boolean</code>
+> Determines whether the given value is a plain object literal.> >  This function strictly detects plain object literals (e.g. `{ ... }`).>  It excludes arrays, dates, maps, sets, class instances, buffers,>  and all other non-plain object types.> >  ⚠ Objects created via `Object.create(null)` are NOT considered plain>  objects by this implementation because their prototype is `null`.> >  Note: >   - Because the code relies on constructs like 'a || {}',>     handling objects created with 'Object.create(null)' is not required.
+
+**Returns**: <code>boolean</code> - Returns `true` if `value` is a non-null object whose                     prototype is exactly `Object.prototype`; otherwise `false`.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| value | <code>\*</code> | The value to test. |
+
+**Example**  
+```js
+isPlainObject({})                  // true   isPlainObject(Object.create(null)) // false   isPlainObject([])                  // false   isPlainObject(new Date())          // false 
+```
+
+<br><a name="module_grunt-nyc-mocha/utils..FUNCTION"></a>
+
+### grunt-nyc-mocha/utils~FUNCTION : <code>string</code>
+
+<br><a name="module_grunt-nyc-mocha/utils..TAG_NAME"></a>
+
+### grunt-nyc-mocha/utils~TAG\_NAME : <code>string</code>
+> A 'tag' that should be replaced by a function or parameter name.
+
+
+<br><a name="module_grunt-nyc-mocha/utils..ERROR_PEER_DEPENDENCY_MOCHA"></a>
+
+### grunt-nyc-mocha/utils~ERROR\_PEER\_DEPENDENCY\_MOCHA : <code>string</code>
+> A human-readable error message indicating that the `mocha`>  package is required but not installed.
+
+
+<br><a name="module_grunt-nyc-mocha/utils..ERROR_PEER_DEPENDENCY_NYC"></a>
+
+### grunt-nyc-mocha/utils~ERROR\_PEER\_DEPENDENCY\_NYC : <code>string</code>
+> A human-readable error message indicating that the `nyc`>  package is required but not installed.
+
+
+<br><a name="module_grunt-nyc-mocha/utils..ERROR_MISSING_CALLBACK"></a>
+
+### grunt-nyc-mocha/utils~ERROR\_MISSING\_CALLBACK : <code>string</code>
+> Error message used when a required callback parameter is missing>  or not of type `Function`.> >  The placeholder [TAG_NAME](TAG_NAME) is replaced with the logical name>  of the option array for which the callback was expected.
+
+
+<br><a name="module_grunt-nyc-mocha/utils..MSG_SKIPPING_ARRAY"></a>
+
+### grunt-nyc-mocha/utils~MSG\_SKIPPING\_ARRAY : <code>string</code>
+> A human-readable log message indicating that the iteration>  of an array was skipped.
+
+
+<br><a name="module_grunt-nyc-mocha/utils..MSG_ARRAY_EXPECTED"></a>
+
+### grunt-nyc-mocha/utils~MSG\_ARRAY\_EXPECTED : <code>string</code>
+> Human-readable error message used when a function argument is expected>  to be an Array but a different type was provided.
+
+
+<br><a name="module_grunt-nyc-mocha/utils..MSG_SPECIFIERS_EXPECTED"></a>
+
+### grunt-nyc-mocha/utils~MSG\_SPECIFIERS\_EXPECTED : <code>string</code>
+
+<br><a name="module_grunt-nyc-mocha/utils..PATHS_BIN_MOCHA"></a>
+
+### grunt-nyc-mocha/utils~PATHS\_BIN\_MOCHA : <code>Array.&lt;string&gt;</code>
+> Candidate start scripts of mocha, in the order they are tried:>  `bin/_mocha` (mocha 11 and earlier), `bin/mocha.js` (mocha 12).
+
+
+<br><a name="module_grunt-nyc-mocha/utils..PATH_BIN_NYC"></a>
+
+### grunt-nyc-mocha/utils~PATH\_BIN\_NYC : <code>string</code>

@@ -1,6 +1,6 @@
 # Changelog
 
-[\[BOTTOM\]](#100---2021-07-26) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)
+[\[BOTTOM\]](#100---2021-07-26) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 All notable changes to this project will be documented in this file.
 
@@ -25,6 +25,8 @@ All notable changes to this project will be documented in this file.
 - Updated the devDependency `grunt-jsdoc2md` to 2.0.0 and regenerated the API
   documentation with it; version 1.x wrote no files, so `docs/` was out of
   date (#17)
+- Sorted the main navigation lines in `README.md`, `CHANGELOG.md` and
+  `AI.md` alphabetically, `[API]` included (#19)
 
 ## [2.0.1] - 2026-12-10
 
@@ -146,6 +148,6 @@ the time has come to switch to a stable major release number.
 - updated mocha dependency
 - updated various developer dependencies
 
-[\[TOP\]](#changelog) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)
+[\[TOP\]](#changelog) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 <!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->

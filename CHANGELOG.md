@@ -28,6 +28,12 @@ All notable changes to this project will be documented in this file.
 - Sorted the main navigation lines in `README.md`, `CHANGELOG.md` and
   `AI.md` alphabetically, `[API]` included (#19)
 
+### Fixed
+
+- ESLint parses the CommonJS sources as `commonjs` instead of `module`:
+  `ecmaVersion` and `sourceType` moved from `parserOptions` to
+  `languageOptions`, where ESLint's flat config reads them (#6)
+
 ## [2.0.1] - 2026-12-10
 
 ### Changed

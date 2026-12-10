@@ -2,7 +2,7 @@
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
  */
-const GRUNTFILE   = "gruntfile.js";
+const GRUNTFILE   = "Gruntfile.js";
 
 module.exports = function ( grunt, options ) {
  

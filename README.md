@@ -60,7 +60,7 @@ options will be merged into tasklevel options, overwriting them.
 ### raw usage of `grunt-nyc-mocha` ###
 
 ```javascript
-// extract from gruntfile.js
+// extract from Gruntfile.js
 
 module.exports = function( grunt ) {
   grunt.initConfig({
@@ -89,10 +89,10 @@ npm install load-grunt-config --save-dev
 npm install load-grunt-tasks  --save-dev
 ```
 
-Now you can split gruntfile.js in multiple configuration files:
+Now you can split Gruntfile.js in multiple configuration files:
 
 ```javascript
-// extract from (a much cleaner) gruntfile.js
+// extract from (a much cleaner) Gruntfile.js
 const configPath = ...? // this is where your config files reside
 const data       = { /* some properties, that can be passed on */ };
 

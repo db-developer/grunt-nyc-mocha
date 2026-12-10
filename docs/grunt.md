@@ -1,6 +1,6 @@
 [Back to README.md](../README.md)
 
-## make targets of gruntfile.js and package.json ##
+## make targets of Gruntfile.js and package.json ##
 
 This guide assumes, that you are familiar with the use of [git](https://git-scm.com/ "Homepage of GIT"), [npm](https://npmjs.com "Homepage of npm") and [grunt](https://gruntjs.com "Homepage of grunt").  
 

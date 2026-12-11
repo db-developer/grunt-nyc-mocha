@@ -46,6 +46,9 @@ All notable changes to this project will be documented in this file.
   2.1.0 (#32)
 - Removed the unused `.config/grunt/move.js`, a leftover of the old packing
   chain; `grunt dist` packs `build/` with `call_npm:pack` (#25)
+- `grunt docs` removes the generated API documentation (`docs/api.md/`,
+  `docs/api.index.md`) before jsdoc2md writes it again, so pages of removed
+  sources disappear and the package always gets current documentation (#7)
 
 ### Fixed
 

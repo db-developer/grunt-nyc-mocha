@@ -56,10 +56,13 @@ module.exports = function( grunt ) {
   grunt.registerTask( strings.DIST,     [ `${ strings.CLEAN }:dist`,  `${ strings.CALL_NPM }:pack` ]);
 
   // run docs
-  grunt.registerTask( strings.DOCS,     [ strings.ESLINT, strings.JSDOC2MD ]);
+  grunt.registerTask( strings.DOCS,     [ strings.ESLINT, `${ strings.CLEAN }:docs`, strings.JSDOC2MD ]);
 
   // run test
-  grunt.registerTask( strings.TEST,     [ strings.CHKOUTDATED,        strings.ESLINT, strings.CLEAN,
+  // clean: named targets only; clean:docs belongs to the docs task
+  grunt.registerTask( strings.TEST,     [ strings.CHKOUTDATED,        strings.ESLINT,
+                                          `${ strings.CLEAN }:build`, `${ strings.CLEAN }:coverage`,
+                                          `${ strings.CLEAN }:dist`,
                                           strings.MKDIR,              `${ strings.COPY }:test`,
                                           `${ strings.SHELL }:test` ]);
 

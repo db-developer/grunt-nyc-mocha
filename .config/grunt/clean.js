@@ -13,6 +13,9 @@ module.exports = function ( grunt, options ) {
     },
     dist: {
       src: [ `${ options.DISTDIR }/*.tgz` ]
+    },
+    docs: {   // generated API documentation only; hand-written files in docs/ stay
+      src: [ `${ options.APIDIR }/`, `${ options.DOCSDIR }/api.index.md` ]
     }
   };
 };

@@ -95,7 +95,8 @@ task chains are defined in `Gruntfile.js`, their configuration in
   `test`, `build` and `docs` run it as well. There is no automatic fix task.
 - Build: `npx grunt build` (ESLint, cleans `build/`, copies, writes
   `build/package.json`, Rollup; see section 1).
-- API documentation: `npx grunt docs` (ESLint, then jsdoc2md from `src/lib/`
+- API documentation: `npx grunt docs` (ESLint, `clean:docs` removes
+  `docs/api.md/` and `docs/api.index.md`, then jsdoc2md from `src/lib/`
   and `src/tasks/` to `docs/api.md/` and `docs/api.index.md`). Run it
   whenever JSDoc comments change, and commit `docs/` together with the code
   change.

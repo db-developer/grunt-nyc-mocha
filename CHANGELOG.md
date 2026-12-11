@@ -41,6 +41,7 @@ All notable changes to this project will be documented in this file.
 - Updated the devDependency `grunt-jsdoc2md` to ^2.1.1 and regenerated the API
   documentation: every page ends with a markdownlint directive and has LF
   line endings (#28)
+- Removed stale API pages in `docs/api.md/` whose sources no longer exist: `lib.md`, `options/nycmocha.md` (#30)
 
 ### Fixed
 

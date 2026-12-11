@@ -13,13 +13,21 @@
 <br><a name="module_grunt-nyc-mocha/constants.TASKNAME"></a>
 
 ### grunt-nyc-mocha/constants.TASKNAME : <code>string</code>
-> Name of the Grunt task as registered via `grunt.registerTask`.> >  This constant defines the public task identifier that users invoke>  in the Grunt CLI or within their Grunt configuration.
+> Name of the Grunt task as registered via `grunt.registerTask`.
+> 
+>  This constant defines the public task identifier that users invoke
+>  in the Grunt CLI or within their Grunt configuration.
 
 **Default**: <code>&quot;nyc_mocha&quot;</code>  
 
 <br><a name="module_grunt-nyc-mocha/constants.TASKDESCRIPTION"></a>
 
 ### grunt-nyc-mocha/constants.TASKDESCRIPTION : <code>string</code>
-> Human-readable description of the Grunt task.> >  Used for CLI help output and documentation to summarize the>  functional responsibility of the task.
+> Human-readable description of the Grunt task.
+> 
+>  Used for CLI help output and documentation to summarize the
+>  functional responsibility of the task.
 
 **Default**: <code>&quot;Generate coverage reports with nyc from mocha testruns&quot;</code>  
+
+<!-- markdownlint-disable-file -->

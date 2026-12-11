@@ -94,3 +94,5 @@
         * [~MSG_SPECIFIERS_EXPECTED](api.md/utils.md#module_grunt-nyc-mocha/utils..MSG_SPECIFIERS_EXPECTED) : <code>string</code>
         * [~PATHS_BIN_MOCHA](api.md/utils.md#module_grunt-nyc-mocha/utils..PATHS_BIN_MOCHA) : <code>Array.&lt;string&gt;</code>
         * [~PATH_BIN_NYC](api.md/utils.md#module_grunt-nyc-mocha/utils..PATH_BIN_NYC) : <code>string</code>
+
+<!-- markdownlint-disable-file -->

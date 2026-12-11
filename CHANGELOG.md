@@ -44,6 +44,8 @@ All notable changes to this project will be documented in this file.
 - Removed stale API pages in `docs/api.md/` whose sources no longer exist: `lib.md`, `options/nycmocha.md` (#30)
 - Updated the devDependencies `grunt-call-npm` 2.0.1 and `grunt-check-outdated`
   2.1.0 (#32)
+- Removed the unused `.config/grunt/move.js`, a leftover of the old packing
+  chain; `grunt dist` packs `build/` with `call_npm:pack` (#25)
 
 ### Fixed
 

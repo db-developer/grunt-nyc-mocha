@@ -46,7 +46,7 @@
     "nyc": "*"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.5",
+    "@babel/core": "^8.1.7",
     "@eslint/js": "^10.0.1",
     "@rollup/plugin-commonjs": "^29.1.0",
     "@rollup/plugin-json": "^6.2.0",
@@ -57,7 +57,7 @@
     "globals": "^17.15.0",
     "grunt": "^1.6.3",
     "grunt-call-npm": "^2.0.1",
-    "grunt-check-outdated": "^2.1.0",
+    "grunt-check-outdated": "^2.1.1",
     "grunt-contrib-clean": "^2.0.1",
     "grunt-contrib-copy": "^1.0.0",
     "grunt-eslint": "^27.0.0",

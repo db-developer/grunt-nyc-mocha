@@ -36,6 +36,8 @@ All notable changes to this project will be documented in this file.
 - `copy:test` copies optional test input files from `src/test/templates/`
   instead of `src/test/template/`, as in the project structure conventions
   (#23)
+- Updated the devDependencies `grunt-call-npm` 2, `grunt-check-outdated` 2
+  and `grunt-jsonfile` 2 (#26)
 
 ### Fixed
 

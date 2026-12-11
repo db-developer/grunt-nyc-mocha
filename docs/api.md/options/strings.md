@@ -2,7 +2,15 @@
 <br><a name="module_grunt-nyc-mocha/options/strings"></a>
 
 ## grunt-nyc-mocha/options/strings
-> lib/options/strings.js: grunt-nyc-mocha/options/strings> >  Internal implementation of constants used by the option>  handling logic for grunt-nyc-mocha.> >  ⚠ This module is NOT part of the public API surface.>  It may change at any time without semver guarantees.> >  External consumers MUST use `grunt-nyc-mocha/options` instead.
+> lib/options/strings.js: grunt-nyc-mocha/options/strings
+> 
+>  Internal implementation of constants used by the option
+>  handling logic for grunt-nyc-mocha.
+> 
+>  ⚠ This module is NOT part of the public API surface.
+>  It may change at any time without semver guarantees.
+> 
+>  External consumers MUST use `grunt-nyc-mocha/options` instead.
 
 
 * [grunt-nyc-mocha/options/strings](#module_grunt-nyc-mocha/options/strings)
@@ -251,3 +259,5 @@
 <br><a name="module_grunt-nyc-mocha/options/strings.TRUE"></a>
 
 ### grunt-nyc-mocha/options/strings.TRUE : <code>string</code>
+
+<!-- markdownlint-disable-file -->

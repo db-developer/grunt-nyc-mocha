@@ -2,7 +2,15 @@
 <br><a name="module_grunt-nyc-mocha/tasks/nycmocha"></a>
 
 ## grunt-nyc-mocha/tasks/nycmocha
-> lib/tasks/nycmocha.js: grunt-nyc-mocha> >  Internal implementation for running the grunt-nyc-mocha>  plugin task.> >  ⚠ This module is NOT part of the public API surface.>  It may change at any time without semver guarantees.> >  External consumers MUST use `grunt-nyc-mocha/tasks` instead.
+> lib/tasks/nycmocha.js: grunt-nyc-mocha
+> 
+>  Internal implementation for running the grunt-nyc-mocha
+>  plugin task.
+> 
+>  ⚠ This module is NOT part of the public API surface.
+>  It may change at any time without semver guarantees.
+> 
+>  External consumers MUST use `grunt-nyc-mocha/tasks` instead.
 
 
 * [grunt-nyc-mocha/tasks/nycmocha](#module_grunt-nyc-mocha/tasks/nycmocha)
@@ -25,13 +33,19 @@
 
 **Example**  
 ```js
-getMissingMessage( "obj.args" )          // => "execute: Missing property 'obj.args'."   getMissingMessage( "obj.opts" )          // => "execute: Missing property 'obj.opts'."   getMissingMessage( "options.cwd" )       // => "execute: Missing property 'options.cwd'."   getMissingMessage( "options.node.exec" ) // => "execute: Missing property 'options.node.exec'." 
+getMissingMessage( "obj.args" )          // => "execute: Missing property 'obj.args'."
+   getMissingMessage( "obj.opts" )          // => "execute: Missing property 'obj.opts'."
+   getMissingMessage( "options.cwd" )       // => "execute: Missing property 'options.cwd'."
+   getMissingMessage( "options.node.exec" ) // => "execute: Missing property 'options.node.exec'."
+
+ 
 ```
 
 <br><a name="module_grunt-nyc-mocha/tasks/nycmocha.execute"></a>
 
 ### grunt-nyc-mocha/tasks/nycmocha.execute(grunt, task, obj)
-> Return a promise for executing>    'node --[node opts] nyc --[nyc opts] mocha --[mocha opts]'
+> Return a promise for executing
+>    'node --[node opts] nyc --[nyc opts] mocha --[mocha opts]'
 
 
 | Param | Type | Description |
@@ -63,3 +77,5 @@ getMissingMessage( "obj.args" )          // => "execute: Missing property 'obj.a
 > Run the nyc mocha task.
 
 **Returns**: <code>Promise</code> - ... required by callee to terminate async call (on "then")  
+
+<!-- markdownlint-disable-file -->

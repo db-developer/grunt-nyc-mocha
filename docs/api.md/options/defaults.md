@@ -2,7 +2,15 @@
 <br><a name="module_grunt-nyc-mocha/options/defaults"></a>
 
 ## grunt-nyc-mocha/options/defaults
-> lib/options/defaults.js: grunt-nyc-mocha/options/defaults> >  Internal implementation of the default options logic >  for grunt-nyc-mocha.> >  ⚠ This module is NOT part of the public API surface.>  It may change at any time without semver guarantees.> >  External consumers MUST use `grunt-nyc-mocha/options` instead.
+> lib/options/defaults.js: grunt-nyc-mocha/options/defaults
+> 
+>  Internal implementation of the default options logic 
+>  for grunt-nyc-mocha.
+> 
+>  ⚠ This module is NOT part of the public API surface.
+>  It may change at any time without semver guarantees.
+> 
+>  External consumers MUST use `grunt-nyc-mocha/options` instead.
 
 
 * [grunt-nyc-mocha/options/defaults](#module_grunt-nyc-mocha/options/defaults)
@@ -16,7 +24,9 @@
 <br><a name="module_grunt-nyc-mocha/options/defaults.getMochaOptions"></a>
 
 ### grunt-nyc-mocha/options/defaults.getMochaOptions() ⇒ <code>object</code>
-> Returns default settings for basic mocha options.>  TODO: Add supported mocha version to this comment, so developers>        can decide which options must be passed directly.
+> Returns default settings for basic mocha options.
+>  TODO: Add supported mocha version to this comment, so developers
+>        can decide which options must be passed directly.
 
 **Returns**: <code>object</code> - default settings for basic mocha options.  
 
@@ -44,6 +54,10 @@
 <br><a name="module_grunt-nyc-mocha/options/defaults.getNYCOptions"></a>
 
 ### grunt-nyc-mocha/options/defaults.getNYCOptions() ⇒ <code>object</code>
-> Returns default settings for basic nyc options.>  TODO: Add supported nyc version to this comment, so developers>        can decide which options must be passed directly.
+> Returns default settings for basic nyc options.
+>  TODO: Add supported nyc version to this comment, so developers
+>        can decide which options must be passed directly.
 
 **Returns**: <code>object</code> - default settings for basic nyc options.  
+
+<!-- markdownlint-disable-file -->

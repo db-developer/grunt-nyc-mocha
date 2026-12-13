@@ -24,6 +24,9 @@ All notable changes to this project will be documented in this file.
 
 - Updated the devDependencies `@babel/core` to ^8.1.7 and
   `grunt-check-outdated` to ^2.1.1 (#37)
+- Removed the Grunt task `deploy`, which copied the tgz to a directory
+  outside the repository; `all` now runs `test`, `docs`, `build` and
+  `dist` (#44)
 
 ## [2.0.2] - 2026-12-11
 

@@ -27,7 +27,7 @@ const nycmocha = require( "./nycmocha" );
 /**
  *  Register a multitask for nyc_mocha.
  *
- *  @see Function [runTask]{@link nycmocha.md#.runTask}
+ *  @see Function [runTask]{@link module:grunt-nyc-mocha/tasks/nycmocha.runTask}
  *       published by module nycmocha for a detailed function description.
  *
  *  @function module:grunt-nyc-mocha/tasks.runTask

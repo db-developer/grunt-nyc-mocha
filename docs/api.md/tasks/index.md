@@ -21,7 +21,7 @@
 ### grunt-nyc-mocha/tasks.runTask(grunt)
 > Register a multitask for nyc_mocha.
 
-**See**: Function [runTask](nycmocha.md#.runTask)
+**See**: Function [runTask](nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.runTask)
       published by module nycmocha for a detailed function description.  
 
 | Param | Type |

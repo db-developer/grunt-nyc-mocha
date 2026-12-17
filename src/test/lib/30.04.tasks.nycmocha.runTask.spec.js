@@ -33,7 +33,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                      }).not.to.throwException(( error ) => { console.log( error )});
+                      }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable with parameter 'task' {task} and get rejected", ( done ) => {
         const errmsg = "Function 'toArgsImpl': missing parameter 'grunt'.";
@@ -46,7 +46,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                      }).not.to.throwException(( error ) => { console.log( error )});
+                      }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable with parameters 'grunt' {grunt} and 'task' {task} and resolve", ( done ) => {
         const val = "success";
@@ -61,7 +61,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(( error ) => { console.log( error )});
+                     }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
   });
 });

@@ -59,7 +59,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value );
             expect( value ).to.be.an( "object" );
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.node.options = [ 'fun' ])", () => {
           const opts = options.getTaskOptions( env.task );
@@ -68,7 +68,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts )
             // console.log( value );
             expect( value ).to.be.an( "object" );
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.node.exec = process.execPath)", () => {
           const opts = options.getTaskOptions( env.task );
@@ -77,7 +77,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts )
             // console.log( value );
             expect( value ).to.be.an( "object" );
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.cwd = undefined)", () => {
           const  opts = options.getTaskOptions( env.task );
@@ -86,7 +86,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value );
             expect( value ).to.be.an( "object" );
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.dryrun = true)", () => {
           const opts        = options.getTaskOptions( env.task );
@@ -96,7 +96,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--dryrun" )).not.to.be.ok(); // gibt's net! :)
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.exec set)", () => {
           const opts          = options.getTaskOptions( env.task );
@@ -105,7 +105,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value );
             expect( value ).to.be.an( "object" );
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.requires = [ ])", () => {
           const opts              = options.getTaskOptions( env.task );
@@ -116,7 +116,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--require"    )).to.be.ok();
             expect( value.args.includes( "require-test" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.excludes = [ ])", () => {
           const opts              = options.getTaskOptions( env.task );
@@ -127,7 +127,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--exclude"    )).to.be.ok();
             expect( value.args.includes( "exclude-test" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.includes = [ ])", () => {
           const opts              = options.getTaskOptions( env.task );
@@ -138,7 +138,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--include"    )).to.be.ok();
             expect( value.args.includes( "include-test" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.extensions = [ ])", () => {
           const opts                = options.getTaskOptions( env.task );
@@ -149,7 +149,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--extension"    )).to.be.ok();
             expect( value.args.includes( "extension-test" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.dir = false)", () => {
           const opts                  = options.getTaskOptions( env.task );
@@ -160,7 +160,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--report-dir" )).not.to.be.ok();
             expect( value.args.includes( path.join( process.cwd(), "coverage" ))).not.to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.dir = 'relative/path' )", () => {
           const spath                 = "relative/path";
@@ -172,7 +172,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--report-dir"    )).to.be.ok();
             expect( value.args.includes( path.join( process.cwd(), spath ))).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.dir = 'C:/absolute/path' )", () => {
           const spath                 = "/absolute/path";
@@ -184,7 +184,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--report-dir"    )).to.be.ok();
             // TODO: make test work on windws and *ix
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.reporter = false)", () => {
           const opts                       = options.getTaskOptions( env.task );
@@ -194,7 +194,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--reporter" )).not.to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.reporter = [ 'text' ])", () => {
           const reporter                   = "text";
@@ -206,7 +206,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--reporter" )).to.be.ok();
             expect( value.args.includes( "text"       )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.check = true)", () => {
           const opts                    = options.getTaskOptions( env.task );
@@ -216,7 +216,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--check-coverage" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.perfile = true)", () => {
           const opts                      = options.getTaskOptions( env.task );
@@ -228,7 +228,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--check-coverage" )).to.be.ok();
             expect( value.args.includes( "--per-file" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.branches = 90)", () => {
           const opts                       = options.getTaskOptions( env.task );
@@ -240,7 +240,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--check-coverage" )).to.be.ok();
             expect( value.args.includes( "--branches" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.functions = 90)", () => {
           const opts                        = options.getTaskOptions( env.task );
@@ -252,7 +252,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--check-coverage" )).to.be.ok();
             expect( value.args.includes( "--functions" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.lines = 90)", () => {
           const opts                    = options.getTaskOptions( env.task );
@@ -264,7 +264,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--check-coverage" )).to.be.ok();
             expect( value.args.includes( "--lines" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.statements = 90)", () => {
           const opts                         = options.getTaskOptions( env.task );
@@ -276,7 +276,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--check-coverage" )).to.be.ok();
             expect( value.args.includes( "--statements" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.clean = undefined)", () => {
           const clean          = undefined;
@@ -287,7 +287,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--clean" )).not.to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.clean = true)", () => {
           const clean          = true;
@@ -298,7 +298,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--clean" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.clean = false)", () => {
           const clean          = false;
@@ -309,7 +309,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--clean" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.sourcemap.create = undefined)", () => {
           const  opts = options.getTaskOptions( env.task );
@@ -319,7 +319,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--produce-source-map" )).not.to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.sourcemap.create = true)", () => {
           const opts                      = options.getTaskOptions( env.task );
@@ -329,7 +329,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--produce-source-map" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.sourcemap.create = false)", () => {
           const opts                      = options.getTaskOptions( env.task );
@@ -339,7 +339,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--produce-source-map" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.sourcemap.use = undefined)", () => {
           const  opts = options.getTaskOptions( env.task );
@@ -349,7 +349,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--source-map" )).not.to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.sourcemap.use = true)", () => {
           const opts                   = options.getTaskOptions( env.task );
@@ -359,7 +359,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--source-map" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.sourcemap.use = false)", () => {
           const opts                   = options.getTaskOptions( env.task );
@@ -369,7 +369,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--source-map" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.opts = [ ... ])", () => {
           const opt           = "--just-another-nyc-opt";
@@ -380,7 +380,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( opt )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.tmp = 'some/dir')", () => {
           const spath         = "some/dir"
@@ -392,7 +392,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--temp-dir" )).to.be.ok();
             expect( value.args.includes( path.join( process.cwd(), spath ))).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.tmp = 'C:/absolute/dir')", () => {
           const spath         = "/absolute/dir";
@@ -405,7 +405,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value.args.includes( "--temp-dir" )).to.be.ok();
             // TODO: make test work on windws and *ix
             // expect( value.args.includes( path.join( spath ))).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       /** / ########################################
        *
@@ -419,7 +419,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value );
             expect( value ).to.be.an( "object" );
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.bail = false)", () => {
           const bail            = false;
@@ -430,7 +430,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--bail" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.bail = true)", () => {
           const bail            = true;
@@ -441,7 +441,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--bail" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.exit = false)", () => {
           const exit            = false;
@@ -452,7 +452,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--exit" )).not.to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.exit = true)", () => {
           const exit            = true;
@@ -463,7 +463,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--exit" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.timeout = 30000)", () => {
           const timeout            = 30000;
@@ -475,7 +475,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--timeout" )).to.be.ok();
             expect( value.args.includes( timeout )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.ui = 'blubb')", () => {
           const ui            = "blubb";
@@ -487,7 +487,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--ui" )).to.be.ok();
             expect( value.args.includes( ui )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.color = true)", () => {
           const opts             = options.getTaskOptions( env.task );
@@ -497,7 +497,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--color" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.recursive = true)", () => {
           const opts                 = options.getTaskOptions( env.task );
@@ -507,7 +507,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--recursive" )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.opts = [ ])", () => {
           const option          = "--some-mocha-option";
@@ -518,7 +518,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( option )).to.be.ok();
-          }).not.to.throwException(( error ) => { console.log( error )});
+          }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
     });
   });

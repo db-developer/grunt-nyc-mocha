@@ -23,12 +23,11 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   
   describe( "Testing function 'getTaskOptions' of module 'lib/options/options'", () => {
     it( "should not be callable without parameters", () => {
-        const errmsg      = "Cannot read property 'options' of undefined";
-        const errmsg_v_16 = "Cannot read properties of undefined (reading 'options')"
+        const errmsg = "Cannot read properties of undefined (reading 'options')";
         expect(() => { options.getTaskOptions(); }).to.throwException(( error ) => {
           // console.log( error );
           expect( error ).to.be.a( TypeError );
-          expect(( error.message === errmsg ) || ( error.message === errmsg_v_16 )).to.be.ok();
+          expect( error.message ).to.be( errmsg );
         });
     });
 

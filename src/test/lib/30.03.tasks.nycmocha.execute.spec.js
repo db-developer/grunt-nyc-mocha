@@ -34,7 +34,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                      }).not.to.throwException(( error ) => { console.log( error )});
+                      }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable without parameter 'obj' {object} but get rejected", ( done ) => {
         const args    = [ ];
@@ -48,7 +48,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                      }).not.to.throwException(( error ) => { console.log( error )});
+                      }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and 'obj' {object} but get rejected (missing options.cwd)", ( done ) => {
         const obj    = options.toArgs( env.grunt, env.task );
@@ -63,7 +63,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(( error ) => { console.log( error )});
+                     }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and 'obj' {object} but get rejected (missing options.node.exec and options.quiet = 'inherit'))", ( done ) => {
         const obj    = options.toArgs( env.grunt, env.task );
@@ -78,7 +78,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(( error ) => { console.log( error )});
+                     }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and 'obj' {object} but get rejected (missing options.node.exec and options.quiet = 'ignore')", ( done ) => {
         const obj    = options.toArgs( env.grunt, env.task );
@@ -94,7 +94,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(( error ) => { console.log( error )});
+                     }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and 'obj' {object} and otions.dryrun = {true}", ( done ) => {
         const obj    = options.toArgs( env.grunt, env.task );
@@ -105,7 +105,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(( error ) => { console.log( error )});
+                     }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
     it( "should be callable without parameters 'grunt' {grunt}, 'task' {task} and 'obj' {object} and resolve (options.quiet === true, dryrun)", ( done ) => {
         const obj      = options.toArgs( env.grunt, env.task );
@@ -121,7 +121,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(( error ) => { console.log( error )});
+                     }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
   });
 });

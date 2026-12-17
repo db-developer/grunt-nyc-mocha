@@ -30,9 +30,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           index.registerMultiTask( grunt );
           expect( taskname        ).to.be( "nyc_mocha" );
           expect( taskdescription ).to.be( "Generate coverage reports with nyc from mocha testruns" );
-        }).not.to.throwException(( error ) => {
-          console.log( error );
-        });
+        }).not.to.throwException(/* ( error ) => { console.log( error )} */);
     });
   });
 });

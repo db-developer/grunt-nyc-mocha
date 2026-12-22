@@ -13,7 +13,9 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- No changes yet
+- Updated the devDependencies `@babel/core` 8.1.9, `globals` 17.15.1,
+  `grunt-call-npm` 3, `grunt-check-outdated` 3, `grunt-jsdoc2md` 4 and
+  `grunt-jsonfile` 3 (#82)
 
 ### Fixed
 

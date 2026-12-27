@@ -22,6 +22,8 @@
  */
 "use strict";
 
+const nodeutil = require( "node:util" );
+
 /**
  *  @constant {string} FUNCTION
  *  @default
@@ -102,6 +104,104 @@ const PATHS_BIN_MOCHA             = [ "mocha/bin/_mocha", "mocha/bin/mocha.js" ]
  *  @default
  */
 const PATH_BIN_NYC                = "nyc/bin/nyc";
+
+/**
+ *  The kinds of option values (#111): for each kind the valid values, as the
+ *  error message names them, and the test for them. `null` and `undefined`
+ *  pass no test. `false`, which means "not set" for every kind but
+ *  `boolean`, is handled by `take`.
+ *
+ *  @constant module:grunt-nyc-mocha/utils.KINDS
+ *  @type {Object<string, {expected: string, test: Function}>}
+ */
+module.exports.KINDS = {
+  boolean:      { expected: "true or false",
+                  test:     ( value ) => typeof value === "boolean" },
+  string:       { expected: "a non-empty string or false",
+                  test:     ( value ) => ( typeof value === "string" ) && ( value.length > 0 )},
+  strings:      { expected: "an array of strings or false",
+                  test:     ( value ) => Array.isArray( value ) && value.every(( item ) => typeof item === "string" )},
+  percent:      { expected: "a number from 0 to 100 or false",
+                  test:     ( value ) => Number.isFinite( value ) && ( value >= 0 ) && ( value <= 100 )},
+  milliseconds: { expected: "a number of at least 0 or false",
+                  test:     ( value ) => Number.isFinite( value ) && ( value >= 0 )}
+};
+
+/**
+ *  Returns the error for an invalid option value.
+ *
+ *  @function module:grunt-nyc-mocha/utils.invalid
+ *  @param   {string}    path     The path of the option, e.g. `mocha.color`
+ *  @param   {string}    expected The valid values, e.g. `true or false`
+ *  @param   {*}         value    The invalid value
+ *  @returns {TypeError}          The error with the message
+ *                                `Invalid value for option '<path>': expected <expected>, got <value>`;
+ *                                `value` is shown as `util.inspect` shows it,
+ *                                `null` and `undefined` in `path` and
+ *                                `expected` as text
+ */
+module.exports.invalid = function invalid( path, expected, value ) {
+  return new TypeError( `Invalid value for option '${ path }': expected ${ expected }, got ${ nodeutil.inspect( value )}` );
+}
+
+/**
+ *  Returns whether `value` means "not set" for every kind of option.
+ *
+ *  @function module:grunt-nyc-mocha/utils.isUnset
+ *  @param   {*}       value The value to test
+ *  @returns {boolean}       `true` for `undefined` and `null`, `false` for
+ *                           anything else
+ */
+module.exports.isUnset = function isUnset( value ) {
+  return ( value === undefined ) || ( value === null );
+}
+
+/**
+ *  Returns the option object `value`, e.g. the section `nyc`.
+ *
+ *  @function module:grunt-nyc-mocha/utils.object
+ *  @param   {Object|false} [value] The value of the option
+ *  @param   {string}       path    The path of the option, named in the error
+ *  @returns {Object}               `value` itself if it is a plain object; a new
+ *                                  `{ }` if it is `null`, `undefined` or `false`
+ *  @throws  {TypeError}            If `value` is anything else (see `invalid`)
+ */
+module.exports.object = function object( value, path ) {
+  if ( module.exports.isUnset( value ) || ( value === false )) { return { }; }
+  if ( ! module.exports.isPlainObject( value )) { throw module.exports.invalid( path, "an object or false", value ); }
+  return value;
+}
+
+/**
+ *  Copies the known keys of `schema` from `source` into `defaults`, after
+ *  checking their values. `undefined` and `null` keep the default, as does
+ *  `false` for every kind but `boolean`. Unknown keys of `source` are
+ *  ignored, arrays are copied.
+ *
+ *  @function module:grunt-nyc-mocha/utils.take
+ *  @param   {Object}    source   The options to take the values from
+ *  @param   {string}    prefix   Put in front of a key in the error message,
+ *                                e.g. `mocha.`; `null` and `undefined` as text
+ *  @param   {Object}    defaults The defaults; changed and returned
+ *  @param   {Object<string, string>} schema The known keys and their kinds
+ *                                (see `KINDS`)
+ *  @returns {Object}             `defaults` with the set values of `source`
+ *  @throws  {TypeError}          If a value of `source` is invalid for its
+ *                                kind (see `invalid`); also if `source` or
+ *                                `schema` is `null` or `undefined`, or if
+ *                                `defaults` is and a value is set
+ */
+module.exports.take = function take( source, prefix, defaults, schema ) {
+  for ( const [ key, kind ] of Object.entries( schema )) {
+    const value = source[ key ];
+    if ( module.exports.isUnset( value ) || (( value === false ) && ( kind !== "boolean" ))) { continue; }
+    if ( ! module.exports.KINDS[ kind ].test( value )) {
+         throw module.exports.invalid( `${ prefix }${ key }`, module.exports.KINDS[ kind ].expected, value );
+    }
+    defaults[ key ] = Array.isArray( value ) ? [ ...value ] : value;
+  }
+  return defaults;
+}
 
 /**
  *  Iterates over an option array and invokes a callback for each element.

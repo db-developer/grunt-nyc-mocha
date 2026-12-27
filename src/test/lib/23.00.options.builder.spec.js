@@ -278,6 +278,21 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value.args.includes( "--statements" )).to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
+      [ "branches", "functions", "lines", "statements" ].forEach(( name ) => {
+        it( `should pass 0 for options.nyc.coverage.${ name } to nyc`, () => {
+            const opts                        = options.getTaskOptions( env.task );
+                  opts.nyc.coverage.check     = true;
+                  opts.nyc.coverage[ name ]   = 0;
+            const { args }                    = builder.toArgsImpl( env.grunt, env.task, opts );
+            expect( args[ args.indexOf( `--${ name }` ) + 1 ]).to.be( 0 );
+        });
+      });
+      it( "should pass 0 for options.mocha.timeout to mocha", () => {
+          const opts               = options.getTaskOptions( env.task );
+                opts.mocha.timeout = 0;
+          const { args }           = builder.toArgsImpl( env.grunt, env.task, opts );
+          expect( args[ args.indexOf( "--timeout" ) + 1 ]).to.be( 0 );
+      });
       it( "should pass '--all' to nyc, before the path of mocha, if options.nyc.all is true", () => {
           const opts         = options.getTaskOptions( env.task );
                 opts.nyc.all = true;

@@ -31,9 +31,24 @@
 <br><a name="module_grunt-nyc-mocha/options/options.getTaskOptions"></a>
 
 ### grunt-nyc-mocha/options/options.getTaskOptions(task) ⇒ <code>Object</code>
-> Returns grunt task specific options for 'nyc_mocha'.
+> Returns the effective options of the current target of 'nyc_mocha':
+>  the defaults, overridden by the valid values of the task.
+> 
+>  - The options are copied with `structuredClone` first, so neither the
+>    configuration of the task nor the defaults are changed. A function
+>    anywhere in the options makes the copy fail.
+>  - Not set, `undefined` and `null` apply the default. `false` does so too,
+>    except for an option that is switched on and off (`true`, `false`).
+>  - Unknown keys are dropped.
 
 **Returns**: <code>Object</code> - 'nyc_mocha' options for grunt task  
+**Throws**:
+
+- <code>TypeError</code> If an option has an invalid value, with the message
+                         `Invalid value for option '<path>': expected <valid values>, got <value>`,
+                         or if `task.options()` returns no plain object
+- <code>DOMException</code> `DataCloneError`, if the options hold a function
+
 
 | Param | Type |
 | --- | --- |

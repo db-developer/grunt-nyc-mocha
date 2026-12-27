@@ -289,7 +289,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect(() => { options.getTaskOptions( fakeTask )}).not.to.throwException();
     });
 
-    it( "should ignore invalid mocha option types", () => {
+    it( "should throw for invalid mocha option types", () => {
         const fakeTask = {
           options() {
             return {
@@ -298,7 +298,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           }
         };
 
-        expect(() => { options.getTaskOptions( fakeTask )}).not.to.throwException();
+        expect(() => { options.getTaskOptions( fakeTask )}).to.throwException( /option 'mocha'/ );
     });
 
     it( "should not throw if nyc options are false", () => {
@@ -313,7 +313,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect(() => { options.getTaskOptions( fakeTask )}).not.to.throwException();
     });
 
-    it( "should ignore invalid nyc option types", () => {
+    it( "should throw for invalid nyc option types", () => {
         const fakeTask = {
           options() {
             return {
@@ -322,10 +322,10 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           }
         };
 
-        expect(() => { options.getTaskOptions( fakeTask )}).not.to.throwException();
+        expect(() => { options.getTaskOptions( fakeTask )}).to.throwException( /option 'nyc'/ );
     });
 
-    it( "should ignore invalid nyc.coverage option types", () => {
+    it( "should not throw if nyc.coverage is false", () => {
         const fakeTask = {
           options() {
             return {
@@ -385,7 +385,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect( result2.mocha.timeout ).not.to.be( 9999 );
     });
 
-    it( "should preserve unknown custom options", () => {
+    it( "should drop unknown custom options", () => {
         const fakeTask = {
           options() {
             return {
@@ -395,7 +395,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         };
 
         const result = options.getTaskOptions( fakeTask );
-        expect( result.customOption ).to.be( "test" );
+        expect( result ).not.to.have.key( "customOption" );
     });
 
     it( "should keep nyc configuration when adding coverage options", () => {

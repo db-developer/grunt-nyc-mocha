@@ -157,16 +157,16 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
        if ( options.nyc.coverage.perfile ) {
             args.push( STRINGS.OPTIONS_PER_FILE, STRINGS.TRUE );
        }
-       if ( options.nyc.coverage.branches ) {
+       if ( typeof options.nyc.coverage.branches === "number" ) {
             args.push( STRINGS.OPTIONS_BRANCHES, options.nyc.coverage.branches );
        }
-       if ( options.nyc.coverage.functions ) {
+       if ( typeof options.nyc.coverage.functions === "number" ) {
             args.push( STRINGS.OPTIONS_FUNCTIONS, options.nyc.coverage.functions );
        }
-       if ( options.nyc.coverage.lines ) {
+       if ( typeof options.nyc.coverage.lines === "number" ) {
             args.push( STRINGS.OPTIONS_LINES, options.nyc.coverage.lines );
        }
-       if ( options.nyc.coverage.statements ) {
+       if ( typeof options.nyc.coverage.statements === "number" ) {
             args.push( STRINGS.OPTIONS_STATEMENTS, options.nyc.coverage.statements );
        }
   }
@@ -272,7 +272,7 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
   /*
    *  mocha:  test timeout threshold (in milliseconds) --timeout
    */
-  if ( options.mocha.timeout ) {
+  if ( typeof options.mocha.timeout === "number" ) {
        args.push( STRINGS.OPTIONS_TIMEOUT, options.mocha.timeout );
   }
 

@@ -27,5 +27,17 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         const value = utils.getNYCPath();
         expect( value ).to.be.a( "string" );
     });
+    it( "should use 'require.resolve' if 'resolve' is null (#124)", () => {
+        expect( utils.getNYCPath( null )).to.be( utils.getNYCPath());
+    });
+    it( "should throw an error that names the missing peer dependency (#124)", () => {
+        const cause   = new Error( "Cannot find module" );
+        const resolve = () => { throw cause; };
+        expect(() => { utils.getNYCPath( resolve ); }).to.throwException(( error ) => {
+          expect( error         ).to.be.an( Error );
+          expect( error.message ).to.be( "NYC peer dependency missing.  Please \"npm install nyc\"" );
+          expect( error.cause   ).to.be( cause );
+        });
+    });
   });
 });

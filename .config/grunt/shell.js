@@ -19,6 +19,7 @@ module.exports = function ( grunt, options ) {
         "--exclude=.config/**/*.cjs",
         "--exclude=src/test/**/*.js",
         "--check-coverage",
+        "--per-file",
         "--lines=100",
         "--statements=100",
         "--functions=100",

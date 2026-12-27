@@ -24,9 +24,9 @@
         * [.object([value], path)](#module_grunt-nyc-mocha/utils.object) ⇒ <code>Object</code>
         * [.take(source, prefix, defaults, schema)](#module_grunt-nyc-mocha/utils.take) ⇒ <code>Object</code>
         * [.forEachOption(grunt, options, name, callback)](#module_grunt-nyc-mocha/utils.forEachOption)
-        * [.getMochaPath(grunt)](#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
+        * [.getMochaPath([resolve])](#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
         * [.resolveFirst(specifiers, [resolve])](#module_grunt-nyc-mocha/utils.resolveFirst) ⇒ <code>string</code>
-        * [.getNYCPath(grunt)](#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
+        * [.getNYCPath([resolve])](#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
         * [.isArray(value, name)](#module_grunt-nyc-mocha/utils.isArray) ⇒ <code>boolean</code>
         * [.isPlainObject(value)](#module_grunt-nyc-mocha/utils.isPlainObject) ⇒ <code>boolean</code>
     * _inner_
@@ -157,7 +157,7 @@
 
 <br><a name="module_grunt-nyc-mocha/utils.getMochaPath"></a>
 
-### grunt-nyc-mocha/utils.getMochaPath(grunt) ⇒ <code>string</code>
+### grunt-nyc-mocha/utils.getMochaPath([resolve]) ⇒ <code>string</code>
 > Resolves and returns the filesystem path to the `mocha` executable.
 > 
 >  This utility attempts to locate the Mocha test runner using Node.js
@@ -182,9 +182,6 @@
 >  Notes:
 >   - Error handling is intentionally delegated to the calling Grunt
 >     task or higher-level orchestration logic.
->   - The `grunt` parameter is currently unused but retained for API
->     consistency with other helper utilities and may be used in the
->     future for logging or diagnostic output.
 
 **Returns**: <code>string</code> - The absolute filesystem path to the resolved Mocha
                    executable start script.  
@@ -198,7 +195,7 @@
 
 | Param | Type | Description |
 | --- | --- | --- |
-| grunt | <code>Object</code> | The active Grunt instance. Currently unused. |
+| [resolve] | <code>function</code> | Resolves a module specifier;                    defaults to `require.resolve`. |
 
 
 <br><a name="module_grunt-nyc-mocha/utils.resolveFirst"></a>
@@ -233,7 +230,7 @@ resolveFirst([ "mocha/bin/_mocha", "mocha/bin/mocha.js" ])
 
 <br><a name="module_grunt-nyc-mocha/utils.getNYCPath"></a>
 
-### grunt-nyc-mocha/utils.getNYCPath(grunt) ⇒ <code>string</code>
+### grunt-nyc-mocha/utils.getNYCPath([resolve]) ⇒ <code>string</code>
 > Resolves and returns the filesystem path to the `nyc` executable.
 > 
 >  This helper attempts to locate the `nyc` binary using Node.js module
@@ -253,9 +250,6 @@ resolveFirst([ "mocha/bin/_mocha", "mocha/bin/mocha.js" ])
 >  Note:
 >   - Error handling is intentionally delegated to the calling Grunt
 >     task or higher-level orchestration logic.
->   - The `grunt` parameter is currently unused but kept for interface
->     consistency with other utility helpers and may be used in the
->     future for logging or diagnostic output.
 
 **Returns**: <code>string</code> - The absolute filesystem path to the resolved `nyc`
                    executable start script.  
@@ -269,7 +263,7 @@ resolveFirst([ "mocha/bin/_mocha", "mocha/bin/mocha.js" ])
 
 | Param | Type | Description |
 | --- | --- | --- |
-| grunt | <code>Object</code> | The active Grunt instance. Currently unused. |
+| [resolve] | <code>function</code> | Resolves a module specifier;                    defaults to `require.resolve`. |
 
 
 <br><a name="module_grunt-nyc-mocha/utils.isArray"></a>

@@ -61,7 +61,7 @@ Node.js 24 or later is required.
 - `npx grunt test`: `check_outdated`, ESLint, `clean` (removes `build/`,
   `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz`), `mkdir`, `copy:test`,
   then nyc with mocha on `src/test/lib/**/*.spec.js` (`shell:coverage`); the
-  thresholds of 100 % apply to all files together. It is the one test run,
+  thresholds of 100 % apply to every single file. It is the one test run,
   with lint and coverage.
 - The test run starts nyc and mocha through grunt-shell, because the plugin
   does not test itself with its own task.

@@ -40,7 +40,7 @@ The code is tested with [mocha](https://mochajs.org/),
 The tests are located in `src/test/lib/`. Run them with `npx grunt test`.
 They need network access, because `check_outdated` asks the npm registry
 for the latest versions. The coverage thresholds are 100 % for lines,
-statements, functions and branches, for all files together. The report is
+statements, functions and branches, for every single file. The report is
 written to `dist/coverage/`.
 
 The test run starts nyc and mocha with `grunt-shell` (`shell:coverage`),

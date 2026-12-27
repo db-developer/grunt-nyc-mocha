@@ -30,7 +30,14 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
-## [3.0.1] - \<date\>
+## [3.1.0] - \<date\>
+
+### Deprecated
+
+- Patterns in `src` that match no file: mocha gets no test file and decides
+  itself which tests run, e.g. those in `./test`, and the task succeeds. The
+  task now logs a warning that names the patterns; from version 4.0.0 on, it
+  fails. A target without `src` is not affected (#140)
 
 ### Fixed
 

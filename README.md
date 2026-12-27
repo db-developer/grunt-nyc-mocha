@@ -196,6 +196,13 @@ part of the public interface, a minor release marks it as deprecated, in this
 README and in the section "Deprecated" of the [CHANGELOG](CHANGELOG.md).
 Issues for a breaking change carry the label `breaking`.
 
+Deprecated at the moment:
+
+- the option `node.options`: use `node.opts`
+- patterns in `src` that match no file: the task logs a warning, and mocha
+  decides which tests run. From version 4.0.0 on, the task fails (see
+  [patterns without a file](docs/options.md#patterns-without-a-file))
+
 [\[TOP\]](#grunt-nyc-mocha) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
 <!-- markdownlint-configure-file { "MD033": { "allowed_elements": [ "code" ] } } -->

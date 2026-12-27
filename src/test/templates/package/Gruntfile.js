@@ -11,6 +11,7 @@
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
+ *  - #140 feat: src without a matching file runs the default tests of mocha
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -45,6 +46,8 @@ module.exports = function( grunt ) {
       nocwd:    { src: "src/test/**/*.spec.js", options: { cwd: "does-not-exist" }},
       subtests: { src: subtests,                options: { cwd: subcwd, nyc: { includes, coverage: { reporter }}}},
       subcheck: { src: absolute,                options: { cwd: subcwd, nyc: { includes, coverage: subcheck }}},
+      nomatch:  { src: "nomatch/*.spec.js",     options: { nyc: { coverage: { reporter }}}},
+      nosrc:    {                               options: { nyc: { coverage: { reporter }}}},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}
     }
   });

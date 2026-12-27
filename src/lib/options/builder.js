@@ -17,6 +17,7 @@
  *  - #117 fix: mocha.bail false stops after the first failed test with mocha 12
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
+ *  - #140 feat: src without a matching file runs the default tests of mocha
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -31,6 +32,14 @@
 const nodepath = require( "node:path" );
 const STRINGS  = require( "./strings" );
 const utils    = require( "../utils"  );
+
+/**
+ *  The end of the message for patterns that match no file (#140).
+ *
+ *  @ignore
+ */
+const _MSG_NO_TEST_FILES = "so mocha decides which tests run. "
+                         + "This is deprecated: from version 4.0.0 on, the task fails.";
 
 /**
  *  Converts a set of Node.js options into a flat array of CLI arguments.
@@ -317,6 +326,31 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
 }
 
 /**
+ *  Returns the patterns that a target names for its test files, in all ways to
+ *  write the files of a Grunt target. They are read from the configuration of
+ *  the target: `task.files` is empty if a pattern with `expand` matches no file.
+ *
+ *  @param   {grunt.task} task - The current Grunt task object.
+ *  @returns {string[]} The patterns; empty if the target names none.
+ */
+module.exports.getPatterns = function getPatterns( task ) {
+  const data    = task?.data;
+  const isEntry = ( value ) => "src" in value || "dest" in value;
+
+  let   sources;
+  if ( ! utils.isPlainObject( data )) {
+       sources = [ data ];
+  }
+  else {
+       const entries = isEntry( data ) ? [ data ] : [ data.files ].flat( Infinity );
+       sources = entries.filter(( entry ) => utils.isPlainObject( entry ))
+                        .map((    entry ) => isEntry( entry ) ? entry.src : Object.values( entry ));
+  }
+
+  return sources.flat( Infinity ).filter(( pattern ) => typeof pattern === "string" );
+}
+
+/**
  *  Converts grunt task-specific options for 'nyc_mocha' into a structured
  *  set of CLI arguments for Node, NYC, and Mocha.
  *
@@ -326,6 +360,9 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
  *
  *  Grunt finds the test files relative to its own working directory. If
  *  `options.cwd` is another directory, they are passed with absolute paths.
+ *
+ *  If the patterns of the target match no file, mocha gets no test file and
+ *  decides itself which tests run. This is deprecated and logged (#140).
  *
  *  @param   {grunt}      grunt   - The active Grunt instance, used for optional logging.
  *  @param   {grunt.task} task    - The current Grunt task object containing file info.
@@ -351,6 +388,13 @@ module.exports.toArgsImpl = function toArgsImpl( grunt, task, options ) {
 
   const args     = [ ...nodeargs, ...nycargs, ...mochargs ];
   const retval   = { args, opts: options };
+
+  if ( task.filesSrc.length === 0 ) {
+       const patterns = module.exports.getPatterns( task ).map(( pattern ) => `'${ pattern }'` );
+       if ( patterns.length > 0 ) {
+            grunt.log.writeln( `Warning: no file matches ${ patterns.join( ", " )} in 'src', ${ _MSG_NO_TEST_FILES }` );
+       }
+  }
 
   /*
    *  mocha:  append test files

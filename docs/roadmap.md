@@ -100,7 +100,9 @@ announced. One is announced for 4.0.0 so far:
 ## Known limits
 
 - nyc accepts a run without a measured file: every threshold counts as met.
-  The task warns, but succeeds. It cannot warn if the thresholds or the
+  The task warns, but succeeds, and this is meant to stay so (see
+  [runs that measure no file](options.md#runs-that-measure-no-file)).
+  It cannot warn if the thresholds or the
   folder for the raw data are set only in the configuration file of nyc or
   in `nyc.opts`.
 - With `quiet: true`, the output of nyc and mocha is lost. If the run

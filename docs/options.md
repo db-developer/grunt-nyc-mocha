@@ -73,7 +73,9 @@ a single pattern without a file can be intended, e.g. for a test folder that doe
 
 If nyc measures no file, it counts every threshold as met, and the task succeeds. This happens e.g. with a
 typing error in `nyc.includes`, or if the tests load none of the files and `nyc.all` is not set. If
-`nyc.coverage.check` is `true`, the task then logs a warning; it still succeeds.
+`nyc.coverage.check` is `true`, the task then logs a warning; it still succeeds. **This stays a warning, also in
+later major versions:** nyc accepts such a run itself, and tests that load none of the files to measure can be
+intended.
 
 The task reads the raw data of nyc for this, in `nyc.temp` or in the default folder `.nyc_output`. It logs no
 warning if thresholds or another folder are set elsewhere, i.e. in the configuration file of nyc or in

@@ -26,6 +26,8 @@ option has turned out to be irrelevant. You can pass it with the option
 `node.opts` (before version 3.0.0, this option had no effect). But only the
 node process that runs nyc gets it: nyc starts the tests in another process,
 without the flag. So it does not change sourcemap usage for your tests.
+Options of node for the tests belong in `mocha.opts`, see
+[options of node](options.md#options-of-node).
 
 ```javascript
 // extract of nyc_mocha.js for package load-grunt-config

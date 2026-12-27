@@ -11,7 +11,7 @@
 <br><a name="module_grunt-nyc-mocha/tasks.runTask"></a>
 
 ### grunt-nyc-mocha/tasks.runTask(grunt)
-> Register a multitask for nyc_mocha.
+> Runs the task `nyc_mocha` for the current target.
 
 **See**: Function [runTask](nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.runTask)
       published by module nycmocha for a detailed function description.  

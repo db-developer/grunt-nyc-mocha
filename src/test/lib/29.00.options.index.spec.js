@@ -16,6 +16,7 @@
  *  - #80 test: use explicit Promise chains instead of async tests
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #135 test: check the exports of the index modules completely and correct a comment and a title
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -41,6 +42,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   });
 
   describe( "Testing exports of module 'lib/options'", () => {
+    it( "Module should export exactly 'toArgs' (#135)", () => {
+        expect( Object.keys( options ).sort()).to.eql([ "toArgs" ]);
+    });
     it( "Function 'toArgs' should exist", () => {
         expect( options.toArgs ).not.to.be( undefined  );
         expect( options.toArgs ).not.to.be( null       );

@@ -9,8 +9,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const options   = require( "../../lib/options/options" );
   const constants = require( "./00.00.constants" );
 
-  before( async function () {
-    await constants.env;
+  before( function ( done ) {
+    constants.env.then(() => { done(); })
+                 .catch(( error ) => { done( error ); });
   });
   // the known options and the kind of their values
   const KINDS = {

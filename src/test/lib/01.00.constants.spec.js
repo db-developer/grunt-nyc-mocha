@@ -7,9 +7,10 @@ const path   = require( "node:path" );
 describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/constants.js'`, () => {
   const constants = require( "../../lib/constants" );
 
-  before( async function () {
+  before( function ( done ) {
     const constants = require( "./00.00.constants" );
-    await constants.env;
+    constants.env.then(() => { done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
   describe( "Testing exports of module 'lib/constants'", () => {

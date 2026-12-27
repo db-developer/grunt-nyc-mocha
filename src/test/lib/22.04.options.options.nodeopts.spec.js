@@ -18,8 +18,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   };
   const taskstub  = ( node ) => ({ options: () => ({ node }), filesSrc: [ "a.spec.js" ]});
 
-  before( async function () {
-    await constants.env;
+  before( function ( done ) {
+    constants.env.then(() => { done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
   describe( "Testing the options 'node.opts' and 'node.options' (deprecated)", () => {

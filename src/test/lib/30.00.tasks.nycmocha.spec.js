@@ -4,15 +4,16 @@
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 
-describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/task/nycmocha.js'`, () => {
+describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/tasks/nycmocha.js'`, () => {
   const tasks     = require( "../../lib/tasks/nycmocha" );
   const constants = require( "./00.00.constants" );
 
-  before( async function () {
-    await constants.env;
+  before( function ( done ) {
+    constants.env.then(() => { done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
-  describe( "Testing exports of module 'lib/task/nycmocha'", () => {
+  describe( "Testing exports of module 'lib/tasks/nycmocha'", () => {
     it( "Function 'getMissingMessage' should exist", () => {
         expect( tasks.getMissingMessage ).not.to.be( undefined  );
         expect( tasks.getMissingMessage ).not.to.be( null       );

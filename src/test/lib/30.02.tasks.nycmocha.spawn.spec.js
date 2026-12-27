@@ -6,16 +6,17 @@ const path   = require( "node:path" );
 
 const { EventEmitter } = require( "node:events" );
 
-describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/task/nycmocha.js'`, () => {
+describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/tasks/nycmocha.js'`, () => {
   const nycmocha  = require( "../../lib/tasks/nycmocha" );
   const constants = require( "./00.00.constants" );
 
   let env;
-  before( async function () {
-    env = await constants.env;
+  before( function ( done ) {
+    constants.env.then(( value ) => { env = value; done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
-  describe( "Testing exports of module 'lib/task/nycmocha'", () => {
+  describe( "Testing exports of module 'lib/tasks/nycmocha'", () => {
     it( "Function 'spawn' should exist", () => {
         expect( nycmocha.spawn ).not.to.be( undefined  );
         expect( nycmocha.spawn ).not.to.be( null       );
@@ -23,7 +24,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
     });
   });
 
-  describe( "Testing function 'spawn' of module 'lib/task/nycmocha'", () => {
+  describe( "Testing function 'spawn' of module 'lib/tasks/nycmocha'", () => {
     it( "should get rejected", ( done ) => {
         const errmsg = "successfully rejected";
         const grunt  = {

@@ -86,7 +86,7 @@ empty project and runs the tests in `src/test/package/` there:
 
 The tests check the files of the installed plugin, and that `grunt`, `mocha`
 and `nyc` resolve in the expected versions. Then they run the plugin through
-Grunt, with real runs of nyc and mocha: the example of the README, coverage
+Grunt, with real runs of nyc and mocha: the examples of the README, coverage
 thresholds with and without `nyc.all`, a failing test, a missing working
 directory, `DRYRUN`, an invalid option value and a target that does not exist. mocha runs these tests through
 `shell:package`, without coverage. The task needs network access.

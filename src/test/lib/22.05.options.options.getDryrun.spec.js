@@ -10,9 +10,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const constants = require( "./00.00.constants" );
 
   let saved;
-  before( async function () {
-    await constants.env;
-    saved = process.env.DRYRUN;
+  before( function ( done ) {
+    constants.env.then(() => { saved = process.env.DRYRUN; done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
   const setenv = ( value ) => {

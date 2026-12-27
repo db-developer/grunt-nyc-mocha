@@ -52,6 +52,9 @@ This file records every change that affects users of the package, including chan
 - The README, section "versioning", classifies bug fixes that restore
   documented behavior but can make a run fail that succeeded by mistake
   before as a minor change (#156)
+- `docs/options.md`, section "Many test files on Windows", describes the limit
+  for the length of the command line (`spawn ENAMETOOLONG`) and how to avoid
+  it (#172)
 
 ### Deprecated
 

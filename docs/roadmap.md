@@ -49,7 +49,9 @@ planned: they follow when a bug is fixed.
   once, so nyc measures the files of this directory and the coverage
   thresholds apply. mocha finds the test files of `src`, also if `cwd` is
   another directory than that of the Gruntfile
-  ([#137](https://github.com/db-developer/grunt-nyc-mocha/issues/137)).
+  ([#137](https://github.com/db-developer/grunt-nyc-mocha/issues/137)),
+  and its ignore patterns refer to `cwd`
+  ([#169](https://github.com/db-developer/grunt-nyc-mocha/issues/169)).
 - **A warning for patterns without a file.** If the patterns in `src` match
   no file, mocha decides which tests run. The task names the patterns and
   announces that it fails from 4.0.0 on
@@ -67,6 +69,14 @@ planned: they follow when a bug is fixed.
   not know, e.g. `nyc.include` instead of `nyc.includes`. Before, it
   ignored them without a message. The run itself does not change
   ([#147](https://github.com/db-developer/grunt-nyc-mocha/issues/147)).
+- **Options of Node.js reach the tests.** Options of Node.js in
+  `mocha.opts` and in the configuration file of mocha, e.g.
+  `--expose-gc`, take effect with every supported version of mocha, not
+  only from mocha 12 on
+  ([#168](https://github.com/db-developer/grunt-nyc-mocha/issues/168)).
+- **`nyc.all` works together with options of mocha.** nyc no longer reads
+  the options in `mocha.opts` as its own
+  ([#171](https://github.com/db-developer/grunt-nyc-mocha/issues/171)).
 - **A corrected example.** The example in [the options](options.md#example)
   meets its own thresholds
   ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).

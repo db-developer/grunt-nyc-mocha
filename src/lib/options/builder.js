@@ -19,6 +19,8 @@
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #140 feat: src without a matching file runs the default tests of mocha
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
+ *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -55,6 +57,20 @@ const _MSG_OTHER_PATTERNS = "The tests of the other patterns run.";
  *  @ignore
  */
 const _quote = ( patterns ) => patterns.map(( pattern ) => `'${ pattern }'` ).join( ", " );
+
+/**
+ *  Returns the path of a test file as seen from another directory, with "/" as
+ *  Grunt writes it. mocha compares its ignore patterns with this path (#169).
+ *  An absolute path stays as it is. "./" in front of a "-" keeps mocha from
+ *  reading the path as an option.
+ *
+ *  @ignore
+ */
+function _seenFrom( cwd, file ) {
+  if ( nodepath.isAbsolute( file )) { return file; }
+  const path = nodepath.relative( cwd, file ).replaceAll( nodepath.sep, "/" );
+  return path.startsWith( "-" ) ? `./${ path }` : path;
+}
 
 /**
  *  Returns the entries of a target that name test files, in all ways to write
@@ -127,8 +143,8 @@ module.exports.nodeOptionsToArgs = function nodeOptionsToArgs( grunt, options ) 
  *  parameters; additional validation of the parameter content may be performed
  *  here in some cases.
  *
- *  Switches are passed with their value, e.g. `--check-coverage true`; only
- *  `--all` is passed without one.
+ *  Switches are passed with their value, e.g. `--all true`: nyc would take the
+ *  path of mocha for a missing value, and read the options of mocha as its own.
  *
  *  @param   {grunt}    grunt   - The active Grunt instance, used for optional logging.
  *  @param   {object}   options - An object containing NYC CLI options to convert.
@@ -238,9 +254,10 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
 
   /*
    *  NYC:  Set if nyc should instrument all files --all
+   *        Note: the value is required (#171)
    */
   if ( options.nyc.all === true ) {
-       args.push( STRINGS.OPTIONS_ALL );
+       args.push( STRINGS.OPTIONS_ALL, STRINGS.TRUE );
   }
 
   /*
@@ -415,7 +432,9 @@ module.exports.getUnmatchedPatterns = function getUnmatchedPatterns( grunt, task
  *  at the end, as required by Mocha.
  *
  *  Grunt finds the test files relative to its own working directory. If
- *  `options.cwd` is another directory, they are passed with absolute paths.
+ *  `options.cwd` is another directory, they are passed relative to it, because
+ *  the ignore patterns of mocha refer to it as well (#169). Absolute paths stay
+ *  absolute.
  *
  *  If the patterns of the target match no file, mocha gets no test file and
  *  decides itself which tests run. This is deprecated and logged (#140). If
@@ -465,7 +484,7 @@ module.exports.toArgsImpl = function toArgsImpl( grunt, task, options ) {
    *  That's why this is done here and not within 'mochaOptionsToArgs'
    */
   const incwd = nodepath.relative( process.cwd(), options.cwd ) === "";
-  const files = incwd ? task.filesSrc : task.filesSrc.map(( file ) => nodepath.resolve( file ));
+  const files = incwd ? task.filesSrc : task.filesSrc.map(( file ) => _seenFrom( options.cwd, file ));
   retval.args = args.concat( files );
 
   return retval;

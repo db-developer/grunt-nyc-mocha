@@ -17,11 +17,14 @@
  *  - the example of docs/options.md, read from the repository: it meets its own
  *    thresholds, also if a report already exists, and measures only the sources
  *  - coverage thresholds, with and without the option nyc.all
- *  - a relative working directory: the test files and the coverage
+ *  - options of mocha that nyc knows as well, with the option nyc.all
+ *  - a relative working directory: the test files, the coverage, the ignore
+ *    patterns of mocha and a test file whose name starts with '-'
  *  - patterns in 'src' without a file, and a target without 'src'
  *  - a run that measures no file, with and without a check of the coverage, and
  *    because the test imports an ES module
  *  - unknown options, also in the examples of the documentation
+ *  - an option of Node.js in 'mocha.opts' reaches the tests
  *  - a failing test, a missing working directory, an invalid option and a
  *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests;
@@ -41,6 +44,9 @@
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *  - #166 docs: whether a dry run fails for patterns without a file is not defined
+ *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
+ *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
@@ -293,6 +299,20 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.output ).to.contain( "ERROR: Coverage for lines (50%) does not meet global threshold (100%)" );
     });
 
+    it( "Target 'alldot' with 'nyc.all' should succeed: nyc does not read the reporter of mocha (#171)", () => {
+      const result = runGrunt( cwd, "alldot" );
+      expect( result.output ).not.to.contain( "Cannot find module" );
+      expect( result.output ).to.contain( "1 passing" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'allexcl' with 'nyc.all' should fail: nyc measures the file that mocha excludes (#171)", () => {
+      const result = runGrunt( cwd, "allexcl" );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.output ).to.contain( "ERROR: Coverage for lines (50%) does not meet global threshold (100%)" );
+      expect( result.status ).not.to.be( 0 );
+    });
+
     it( "Target 'failing' should fail with the failed test", () => {
       const result = runGrunt( cwd, "failing" );
       expect( result.status ).not.to.be( 0 );
@@ -319,6 +339,29 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.output ).to.contain( "run in the sub-project" );
       expect( result.output ).to.contain( "ERROR: Coverage for functions (50%) does not meet global threshold (100%)" );
       expect( result.status ).not.to.be( 0 );
+    });
+
+    it( "Target 'subignore' should not run the test that '--ignore' excludes, relative to 'cwd' (#169)", () => {
+      const result = runGrunt( cwd, "subignore" );
+      expect( result.output ).to.contain( "run in the sub-project" );
+      expect( result.output ).to.contain( "1 passing" );
+      expect( result.output ).not.to.contain( "must be ignored" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'subconfig' should not run the test that '.mocharc.json' of the sub-project excludes (#169)", () => {
+      const result = runGrunt( cwd, "subconfig" );
+      expect( result.output ).to.contain( "run with the configuration of the sub-project" );
+      expect( result.output ).to.contain( "1 passing" );
+      expect( result.output ).not.to.contain( "must be ignored" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'subdash' should run a test file whose name starts with '-' (#169)", () => {
+      const result = runGrunt( cwd, "subdash" );
+      expect( result.output ).to.contain( "run although its name starts with a dash" );
+      expect( result.output ).to.contain( "1 passing" );
+      expect( result.status ).to.be( 0 );
     });
 
     it( "Target 'nomatch' should name its pattern and run the default test of mocha (#140)", () => {
@@ -370,6 +413,13 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.output.split( UNKNOWN )).to.have.length( 2 );
       expect( result.output ).to.contain( `${ UNKNOWN } 'nyc.include', 'nyc.coverage.line'. Check their spelling and their section.` );
       expect( result.output ).to.contain( TESTTITLE );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'nodeflag' should run the test with the option of Node.js in 'mocha.opts' (#168)", () => {
+      const result = runGrunt( cwd, "nodeflag" );
+      expect( result.output ).to.contain( "run with --expose-gc" );
+      expect( result.output ).to.match( /Lines\s*: 100% \( 2\/2 \)/ ); // measured in the second process of mocha
       expect( result.status ).to.be( 0 );
     });
 

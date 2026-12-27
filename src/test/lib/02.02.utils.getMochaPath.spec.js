@@ -15,6 +15,7 @@
  *  - #124 test: check the coverage per file and test the messages for a missing mocha or nyc
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -60,8 +61,21 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         const fs    = require( "node:fs" );
         const value = utils.getMochaPath();
         expect( fs.existsSync( value )).to.be( true );
-        expect([ "_mocha", "mocha.js" ]).to.contain( path.basename( value ));
+        expect([ "mocha.js", "mocha" ]).to.contain( path.basename( value ));
         expect( path.basename( path.dirname( value ))).to.be( "bin" );
+    });
+    // 'bin/_mocha' ignores options of Node.js
+    [{ versions: "7 to 9",   scripts: [ "mocha/bin/_mocha", "mocha/bin/mocha"    ], expected: "mocha/bin/mocha"    },
+     { versions: "10 and 11", scripts: [ "mocha/bin/_mocha", "mocha/bin/mocha.js" ], expected: "mocha/bin/mocha.js" },
+     { versions: "12",       scripts: [ "mocha/bin/mocha.js" ],                     expected: "mocha/bin/mocha.js" }
+    ].forEach(({ versions, scripts, expected }) => {
+      it( `should return '${ expected }' for mocha ${ versions } (#168)`, () => {
+          const resolve = ( specifier ) => {
+            if ( scripts.includes( specifier )) { return specifier; }
+            throw new Error( `Cannot find module '${ specifier }'` );
+          };
+          expect( utils.getMochaPath( resolve )).to.be( expected );
+      });
     });
     it( "should use 'require.resolve' if 'resolve' is null (#124)", () => {
         expect( utils.getMochaPath( null )).to.be( utils.getMochaPath());

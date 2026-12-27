@@ -47,8 +47,8 @@
 >  parameters; additional validation of the parameter content may be performed
 >  here in some cases.
 > 
->  Switches are passed with their value, e.g. `--check-coverage true`; only
->  `--all` is passed without one.
+>  Switches are passed with their value, e.g. `--all true`: nyc would take the
+>  path of mocha for a missing value, and read the options of mocha as its own.
 
 **Returns**: <code>Array.&lt;string&gt;</code> - A flat array of CLI arguments suitable for spawning NYC.  
 
@@ -118,7 +118,9 @@
 >  at the end, as required by Mocha.
 > 
 >  Grunt finds the test files relative to its own working directory. If
->  `options.cwd` is another directory, they are passed with absolute paths.
+>  `options.cwd` is another directory, they are passed relative to it, because
+>  the ignore patterns of mocha refer to it as well (#169). Absolute paths stay
+>  absolute.
 > 
 >  If the patterns of the target match no file, mocha gets no test file and
 >  decides itself which tests run. This is deprecated and logged (#140). If

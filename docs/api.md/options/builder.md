@@ -118,7 +118,9 @@
 >  at the end, as required by Mocha.
 > 
 >  Grunt finds the test files relative to its own working directory. If
->  `options.cwd` is another directory, they are passed with absolute paths.
+>  `options.cwd` is another directory, they are passed relative to it, because
+>  the ignore patterns of mocha refer to it as well (#169). Absolute paths stay
+>  absolute.
 > 
 >  If the patterns of the target match no file, mocha gets no test file and
 >  decides itself which tests run. This is deprecated and logged (#140). If

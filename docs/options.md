@@ -58,6 +58,11 @@ sub: {
 }
 ```
 
+The ignore patterns of mocha, in `mocha.opts` or in its configuration file, refer to `cwd` as well. mocha
+compares them with the path of a test file as seen from `cwd`, e.g. `test/slow/a.spec.js`: write
+`[ "--ignore", "test/slow/**" ]`, without `./` in front. Absolute paths in `src` stay absolute; only absolute
+patterns or patterns that start with `**/` match them.
+
 ### Patterns without a file
 
 If the patterns in `src` match no file, the task logs a warning that names them. mocha then gets no test file

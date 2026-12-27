@@ -182,15 +182,18 @@ All other modules (`lib/`) are internal, even though the
 
 - **Major:** removing or renaming an option, changing the meaning or the
   default of an option, making the task fail where it succeeded before, or
-  the other way round, except for a shared environment variable (see Minor),
-  removing the script, dropping support for a Node.js version or raising
-  the lowest supported version of mocha, nyc or grunt
+  the other way round, except for a shared environment variable or a bug
+  fix (see Minor), removing the script, dropping support for a Node.js
+  version or raising the lowest supported version of mocha, nyc or grunt
 - **Minor:** new options or features that keep existing configurations
   working; reading an environment variable that all db-developer Grunt
-  plugins share, such as `DRYRUN`, although an environment that already sets
-  it for another purpose has to change it
-- **Patch:** bug fixes that restore documented behavior, documentation,
-  internal and build changes, updates of `devDependencies`
+  plugins share, such as `DRYRUN`, although an environment that already
+  sets it for another purpose has to change it; bug fixes that restore
+  documented behavior but can make a run fail that succeeded by mistake
+  before; the CHANGELOG names them
+- **Patch:** bug fixes that restore documented behavior, unless they can
+  make a passing run fail (see Minor), documentation, internal and build
+  changes, updates of `devDependencies`
 
 Breaking changes are announced: before a major release removes or changes a
 part of the public interface, a minor release marks it as deprecated, in this

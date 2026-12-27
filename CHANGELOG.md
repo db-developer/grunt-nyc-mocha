@@ -32,6 +32,12 @@ This file records every change that affects users of the package, including chan
 
 ## [3.1.0] - \<date\>
 
+### Changed
+
+- The README, section "versioning", classifies bug fixes that restore
+  documented behavior but can make a run fail that succeeded by mistake
+  before as a minor change (#156)
+
 ### Deprecated
 
 - Patterns in `src` that match no file: mocha gets no test file and decides

@@ -83,6 +83,9 @@
 >  This internal function combines the outputs of `nodeOptionsToArgs`,
 >  `nycOptionsToArgs`, and `mochaOptionsToArgs`, then appends the test files
 >  at the end, as required by Mocha.
+> 
+>  Grunt finds the test files relative to its own working directory. If
+>  `options.cwd` is another directory, they are passed with absolute paths.
 
 **Returns**: <code>Object</code> - An object with a flat array of CLI arguments
                                               and the original options object.  

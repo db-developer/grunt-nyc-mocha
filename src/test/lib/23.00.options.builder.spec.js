@@ -21,6 +21,7 @@
  *  - #117 fix: mocha.bail false stops after the first failed test with mocha 12
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -119,6 +120,48 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value );
             expect( value ).to.be.an( "object" );
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
+      });
+      describe( "Testing option 'cwd' (#137)", () => {
+        const PROJECT  = process.cwd();
+        const FILES    = [ "packages/a/test/one.spec.js", "packages/a/test/two.spec.js" ];
+        const ABSOLUTE = FILES.map(( file ) => path.join( PROJECT, file ));
+
+        // returns the value of '--cwd', the test files and the option after the call
+        const argsFor  = ( cwd, filesSrc = FILES ) => {
+          const opts     = options.getTaskOptions( env.task );
+                opts.cwd = cwd;
+          const { args } = builder.toArgsImpl( env.grunt, { filesSrc }, opts );
+          expect( args.filter(( arg ) => arg === "--cwd" )).to.have.length( 1 );
+          return { nyccwd: args[ args.indexOf( "--cwd" ) + 1 ],
+                   files:  args.slice( args.indexOf( opts.mocha.exec ) + 1 ).slice( - filesSrc.length ),
+                   cwd:    opts.cwd };
+        };
+
+        [ "packages/a", "./packages/a/", path.join( PROJECT, "packages", "a" ), ".." ].forEach(( cwd ) => {
+          const name = path.isAbsolute( cwd ) ? "an absolute path" : `'${ cwd }'`;
+          it( `should pass absolute paths to nyc and mocha if options.cwd is ${ name }`, () => {
+              const result = argsFor( cwd );
+              expect( result.nyccwd ).to.be( path.resolve( PROJECT, cwd ));
+              expect( result.files  ).to.eql( ABSOLUTE );
+          });
+        });
+
+        it( "should not change test files with an absolute path if options.cwd is another directory", () => {
+            expect( argsFor( "packages/a", ABSOLUTE ).files ).to.eql( ABSOLUTE );
+        });
+
+        it( "should not change options.cwd, which the messages of the task name", () => {
+            expect( argsFor( "packages/a" ).cwd ).to.be( "packages/a" );
+        });
+
+        [ ".", "./", PROJECT, undefined, null ].forEach(( cwd ) => {
+          const name = cwd === PROJECT ? "the project directory" : `${ cwd }`;
+          it( `should pass the test files unchanged if options.cwd is ${ name }`, () => {
+              const result = argsFor( cwd );
+              expect( result.nyccwd ).to.be( PROJECT );
+              expect( result.files  ).to.eql( FILES );
+          });
+        });
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.dryrun = true)", () => {
           const opts        = options.getTaskOptions( env.task );

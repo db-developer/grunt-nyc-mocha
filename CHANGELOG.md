@@ -30,6 +30,17 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [3.0.1] - \<date\>
+
+### Fixed
+
+- With a relative path in the option `cwd`, nyc measures the files of this
+  directory. Before, it found none, and the thresholds in `nyc.coverage` were
+  met without a measured file: a run that passed until now can miss them (#137)
+- If `cwd` is another directory than that of the Gruntfile, mocha finds the
+  test files of `src`. `docs/options.md`, section "Working directory", says
+  which directory the paths refer to (#137)
+
 ## [3.0.0] - 2026-12-27
 
 This release contains breaking changes. The first section of

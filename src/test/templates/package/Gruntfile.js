@@ -15,6 +15,7 @@
  *  - #147 feat: options that the task does not know are ignored without a message
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
+ *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -43,6 +44,11 @@ const subtests = `${ subcwd }/test/*.spec.js`;
 const absolute = `${ __dirname.replaceAll( "\\", "/" ) }/${ subtests }`;
 const subcheck = { check: true, functions: 100, reporter };
 
+// tests in test/slow/ of the sub-projects fail; mocha has to leave them out,
+// by '--ignore' for packages/a, by .mocharc.json for packages/b
+const otherwd  = "packages/b";
+const ignore   = [ "--ignore", "test/slow/**" ];
+
 module.exports = function( grunt ) {
   grunt.initConfig({
     nyc_mocha: {
@@ -52,6 +58,9 @@ module.exports = function( grunt ) {
       nocwd:    { src: "src/test/**/*.spec.js", options: { cwd: "does-not-exist" }},
       subtests: { src: subtests,                options: { cwd: subcwd, nyc: { includes, coverage: { reporter }}}},
       subcheck: { src: absolute,                options: { cwd: subcwd, nyc: { includes, coverage: subcheck }}},
+      subignore: { src: `${ subcwd }/test/**/*.spec.js`,  options: { cwd: subcwd,  nyc: { coverage: { reporter }}, mocha: { opts: ignore }}},
+      subconfig: { src: `${ otherwd }/test/**/*.spec.js`, options: { cwd: otherwd, nyc: { coverage: { reporter }}}},
+      subdash:  { src: `${ otherwd }/*.spec.js`, options: { cwd: otherwd, nyc: { coverage: { reporter }}}},
       nomatch:  { src: "nomatch/*.spec.js",     options: { nyc: { coverage: { reporter }}}},
       partly:   { src: [ "src/test/**/*.spec.js", "nomatch/*.spec.js" ], options: { nyc: { coverage: { reporter }}}},
       nosrc:    {                               options: { nyc: { coverage: { reporter }}}},

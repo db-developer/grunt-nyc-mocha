@@ -23,6 +23,7 @@
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #139 test: some tests check the presence of an option, but not its value
+ *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -138,13 +139,27 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                    cwd:    opts.cwd };
         };
 
-        [ "packages/a", "./packages/a/", path.join( PROJECT, "packages", "a" ), ".." ].forEach(( cwd ) => {
+        const INSIDE   = [ "test/one.spec.js", "test/two.spec.js" ];
+        const OUTSIDE  = FILES.map(( file ) => `${ path.basename( PROJECT )}/${ file }` );
+        [
+          [ "packages/a",                            INSIDE  ],
+          [ "./packages/a/",                         INSIDE  ],
+          [ path.join( PROJECT, "packages", "a" ),   INSIDE  ],
+          [ "..",                                    OUTSIDE ],
+          [ "packages/b",                            INSIDE.map(( file ) => `../a/${ file }` )]
+        ].forEach(([ cwd, expected ]) => {
           const name = path.isAbsolute( cwd ) ? "an absolute path" : `'${ cwd }'`;
-          it( `should pass absolute paths to nyc and mocha if options.cwd is ${ name }`, () => {
+          it( `should pass an absolute path to nyc and the test files relative to it if options.cwd is ${ name } (#169)`, () => {
               const result = argsFor( cwd );
               expect( result.nyccwd ).to.be( path.resolve( PROJECT, cwd ));
-              expect( result.files  ).to.eql( ABSOLUTE );
+              expect( result.files  ).to.eql( expected );
           });
+        });
+
+        it( "should put './' in front of a test file that starts with '-', which mocha would read as an option (#169)", () => {
+            const files = [ "packages/a/-one.spec.js", "packages/a/--two.spec.js", "packages/a/-dir/three.spec.js", "packages/a/a-b.spec.js" ];
+            expect( argsFor( "packages/a", files ).files ).to.eql(
+              [ "./-one.spec.js", "./--two.spec.js", "./-dir/three.spec.js", "a-b.spec.js" ]);
         });
 
         it( "should not change test files with an absolute path if options.cwd is another directory", () => {

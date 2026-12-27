@@ -42,12 +42,10 @@ through `grunt.util.spawn`. The options are described in
   `grunt-call-rollup` runs it with this file; the input and output file come
   from `.config/grunt/call_rollup.js`.
 - `src/tasks/*.js` and `src/scripts/*.js` are copied into `build/tasks/` and
-  `build/scripts/`, together with the root Markdown files, `LICENSE`,
-  `docs/` and a `build/package.json` without `devDependencies` and
-  `scripts`; it keeps `peerDependencies`. `files` in `package.json` decides
-  what `npm pack` takes from `build/`.
-- Instead of the base rule: the package still contains `docs/` (see `files`
-  in `package.json`).
+  `build/scripts/`; `AI.md`, `CHANGELOG.md`, `LICENSE` and `README.md` are
+  copied into `build/`, which also gets a `build/package.json` without
+  `devDependencies` and `scripts`; it keeps `peerDependencies`. The copy
+  step copies only what `files` in `package.json` lists (a test checks it).
 - `source-map-support` is the only runtime dependency; only
   `sourcemapsupport.js` uses it. `mocha` and `nyc` are peer dependencies,
   and also devDependencies.

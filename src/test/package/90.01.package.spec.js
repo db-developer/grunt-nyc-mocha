@@ -19,6 +19,7 @@
  *  - coverage thresholds, with and without the option nyc.all
  *  - a relative working directory: the test files and the coverage
  *  - patterns in 'src' without a file, and a target without 'src'
+ *  - a run that measures no file, with and without a check of the coverage
  *  - a failing test, a missing working directory, an invalid option and a
  *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests
@@ -33,6 +34,7 @@
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #138 docs: the example in docs/options.md misses its own coverage thresholds
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -260,6 +262,7 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
     it( "Target 'covered' should meet the thresholds: without 'nyc.all' the untested file does not count", () => {
       const result = runGrunt( cwd, "covered" );
       expect( result.output ).to.contain( TESTTITLE );
+      expect( result.output ).not.to.contain( "measured no file" );
       expect( result.status ).to.be( 0 );
     });
 
@@ -311,6 +314,20 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "nosrc" );
       expect( result.output ).not.to.contain( "no file matches" );
       expect( result.output ).to.contain( "run by the default of mocha" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'nofile' should warn that no file was measured, and succeed (#155)", () => {
+      const result = runGrunt( cwd, "nofile" );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.output ).to.contain( "Warning: nyc measured no file" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'nocheck' should not warn, as it checks no threshold (#155)", () => {
+      const result = runGrunt( cwd, "nocheck" );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.output ).not.to.contain( "measured no file" );
       expect( result.status ).to.be( 0 );
     });
 

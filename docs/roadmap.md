@@ -54,6 +54,11 @@ planned: they follow when a bug is fixed.
   no file, mocha decides which tests run. The task names the patterns and
   announces that it fails from 4.0.0 on
   ([#140](https://github.com/db-developer/grunt-nyc-mocha/issues/140)).
+- **A warning if no file was measured.** nyc counts every threshold as met
+  if it measures no file, e.g. because of a typing error in `nyc.includes`.
+  The task now says so (see
+  [runs that measure no file](options.md#runs-that-measure-no-file);
+  [#155](https://github.com/db-developer/grunt-nyc-mocha/issues/155)).
 - **A corrected example.** The example in [the options](options.md#example)
   meets its own thresholds
   ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).
@@ -86,7 +91,9 @@ release has announced. Two are announced so far:
 ## Known limits
 
 - nyc accepts a run without a measured file: every threshold counts as met.
-  If `nyc.includes` matches no file, the task therefore succeeds.
+  The task warns, but succeeds. It cannot warn if the thresholds or the
+  folder for the raw data are set only in the configuration file of nyc or
+  in `nyc.opts`.
 - With `quiet: true`, the output of nyc and mocha is lost. If the run
   fails, the task can name only the exit code, not the failed test.
 - Newer versions of Grunt, mocha and nyc are allowed without an upper
@@ -96,9 +103,7 @@ release has announced. Two are announced so far:
 
 ## Ideas and open questions
 
-- Make a run visible that checks thresholds but measures no file. The task
-  does not read the output of nyc today, so it would need another source,
-  e.g. a report.
+None yet.
 
 ## Feedback
 

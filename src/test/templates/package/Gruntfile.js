@@ -12,6 +12,7 @@
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -28,6 +29,9 @@
 const includes = [ "src/lib/**/*.js" ];
 const reporter = [ "text-summary" ];
 const check    = { check: true, lines: 100, reporter };
+
+// a typing error: no file matches, so nyc measures none
+const mistyped = [ "scr/lib/**/*.js" ];
 
 // the sub-project, whose test covers one of two functions; its directory is
 // given relative to this one. 'subcheck' finds the test with an absolute
@@ -48,6 +52,8 @@ module.exports = function( grunt ) {
       subcheck: { src: absolute,                options: { cwd: subcwd, nyc: { includes, coverage: subcheck }}},
       nomatch:  { src: "nomatch/*.spec.js",     options: { nyc: { coverage: { reporter }}}},
       nosrc:    {                               options: { nyc: { coverage: { reporter }}}},
+      nofile:   { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: check }}},
+      nocheck:  { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: { reporter }}}},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}
     }
   });

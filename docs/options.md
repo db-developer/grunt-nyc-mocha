@@ -65,6 +65,16 @@ and decides itself which tests run: those of its configuration file, else those 
 This is **deprecated: from version 4.0.0 on, the task fails.** It does not apply to a target that names no
 patterns: leave `src` out if you want mocha to choose the tests.
 
+### Runs that measure no file
+
+If nyc measures no file, it counts every threshold as met, and the task succeeds. This happens e.g. with a
+typing error in `nyc.includes`, or if the tests load none of the files and `nyc.all` is not set. If
+`nyc.coverage.check` is `true`, the task then logs a warning; it still succeeds.
+
+The task reads the raw data of nyc for this, in `nyc.temp` or in the default folder `.nyc_output`. It logs no
+warning if thresholds or another folder are set elsewhere, i.e. in the configuration file of nyc or in
+`nyc.opts`.
+
 ### Options of node
 
 | Option | Valid values | Default | Result |
@@ -95,7 +105,7 @@ If an option is not set, nyc uses its configuration file or its own default. See
 | --- | --- | --- | --- |
 | `nyc.coverage.dir` | a non-empty string | `--report-dir` | folder for the reports |
 | `nyc.coverage.reporter` | an array of strings | `--reporter` | the reporters, e.g. `[ "html", "text-summary" ]` |
-| `nyc.coverage.check` | `true`, `false` | `--check-coverage` | `true`: the task fails if the coverage is below a threshold. `false`: not passed on, and the options below have no effect |
+| `nyc.coverage.check` | `true`, `false` | `--check-coverage` | `true`: the task fails if the coverage is below a threshold. `false`: not passed on, and the options below have no effect. See [Runs that measure no file](#runs-that-measure-no-file) |
 | `nyc.coverage.perfile` | `true`, `false` | `--per-file` | `true`: check the thresholds for every file |
 | `nyc.coverage.branches` | a number from 0 to 100 | `--branches` | threshold in % |
 | `nyc.coverage.functions` | a number from 0 to 100 | `--functions` | threshold in % |

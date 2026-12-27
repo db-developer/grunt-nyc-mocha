@@ -11,6 +11,7 @@
  *  - initial implementation (before issues were tracked)
  *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -22,8 +23,9 @@
  */
 "use strict";
 
-const options = require( "../options" );
-const utils   = require( "../utils"   );
+const nodepath = require( "node:path"  );
+const options  = require( "../options" );
+const utils    = require( "../utils"   );
 
 /**
  *  @constant {string}
@@ -38,6 +40,21 @@ const FNCTNAME = "execute";
  *  @ignore
  */
 const MISSINGPROPERTY = "Missing property";
+
+/**
+ *  The folder for the raw data of nyc if `nyc.temp` is not set (#155).
+ *
+ *  @ignore
+ */
+const _DEFAULT_TEMP_DIR = ".nyc_output";
+
+/**
+ *  The message for a run that measured no file (#155).
+ *
+ *  @ignore
+ */
+const _MSG_UNMEASURED = "Warning: nyc measured no file, so every threshold in 'nyc.coverage' counts as met. "
+                      + "Check 'nyc.includes', 'nyc.excludes' and 'cwd', and whether the tests load the files to measure.";
 
 /**
  *  Returns normalized messages about missing properties.
@@ -139,12 +156,39 @@ module.exports.spawn = function spawn( grunt, task, obj, cmd, args, opts ) {
     catch( error ) { fail( error ); }
   });
 }
+
 /**
- *  Run the nyc mocha task.
+ *  Logs a warning if the coverage is checked but nyc measured no file: it then
+ *  counts every threshold as met (#155). Call it after a successful run. The
+ *  result of the task does not change.
+ *
+ *  It logs nothing without `nyc.coverage.check`, in a dry run, if the raw data
+ *  of nyc cannot be found, and if a parameter is missing.
+ *
+ *  @param   {grunt}  grunt - The Grunt runtime
+ *  @param   {Object} opts  - The options of the run (`cwd`, `dryrun`, `nyc`)
+ *  @param   {number} since - The start of the run, see `Date.now()`
+ *  @returns {void}
+ */
+module.exports.warnUnmeasured = function warnUnmeasured( grunt, opts, since ) {
+  if ( ! opts?.nyc.coverage.check || opts.dryrun ) { return; }
+
+  const dir = nodepath.resolve( opts.cwd, opts.nyc.temp || _DEFAULT_TEMP_DIR );
+  if ( utils.isUnmeasured( dir, since )) {
+       grunt?.log.writeln( _MSG_UNMEASURED );
+  }
+}
+
+/**
+ *  Run the nyc mocha task. After a successful run it checks whether nyc
+ *  measured a file, see `warnUnmeasured` (#155).
  *
  *  @return {Promise} ... required by callee to terminate async call (on "then")
  */
 module.exports.runTask = async function runTask( grunt, task ) {
-  const obj = options.toArgs( grunt, task ); // prepare args for test runs ...
-  return module.exports.execute( grunt, task, obj );
+  const obj    = options.toArgs( grunt, task ); // prepare args for test runs ...
+  const since  = Date.now();
+  const result = await module.exports.execute( grunt, task, obj );
+  module.exports.warnUnmeasured( grunt, obj.opts, since );
+  return result;
 }

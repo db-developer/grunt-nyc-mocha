@@ -32,6 +32,13 @@ This file records every change that affects users of the package, including chan
 
 ## [3.1.0] - \<date\>
 
+### Added
+
+- A warning if nyc measured no file although `nyc.coverage.check` is `true`,
+  e.g. because of a typing error in `nyc.includes`. nyc counts every threshold
+  as met then, and the task still succeeds. See `docs/options.md`, section
+  "Runs that measure no file" (#155)
+
 ### Deprecated
 
 - Patterns in `src` that match no file: mocha gets no test file and decides

@@ -29,6 +29,8 @@
         * [.getNYCPath(grunt)](#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
         * [.isArray(value, name)](#module_grunt-nyc-mocha/utils.isArray) ⇒ <code>boolean</code>
         * [.isPlainObject(value)](#module_grunt-nyc-mocha/utils.isPlainObject) ⇒ <code>boolean</code>
+        * [.toSpawnError(error, [cwd])](#module_grunt-nyc-mocha/utils.toSpawnError) ⇒ <code>Error</code>
+        * [.toExitError(error, [child])](#module_grunt-nyc-mocha/utils.toExitError) ⇒ <code>Error</code>
     * _inner_
         * [~FUNCTION](#module_grunt-nyc-mocha/utils..FUNCTION) : <code>string</code>
         * [~TAG_NAME](#module_grunt-nyc-mocha/utils..TAG_NAME) : <code>string</code>
@@ -328,6 +330,49 @@ isPlainObject({})                  // true
 
  
 ```
+
+<br><a name="module_grunt-nyc-mocha/utils.toSpawnError"></a>
+
+### grunt-nyc-mocha/utils.toSpawnError(error, [cwd]) ⇒ <code>Error</code>
+> Returns the error to report if the start of a process failed (#123).
+> 
+>  Node.js reports a missing working directory as ENOENT of the command, not
+>  of the directory. If `cwd` is the reason, the returned error names it and
+>  keeps the original error in `cause`; any other error is returned unchanged.
+
+**Returns**: <code>Error</code> - A new error if `error` comes from the operating
+                         system (`syscall`) and `cwd` does not exist or is
+                         no directory; otherwise `error`  
+**Throws**:
+
+- <code>TypeError</code> If `error` is `null` or `undefined`
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| error | <code>Error</code> | The error of the start |
+| [cwd] | <code>string</code> | The working directory of the process |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.toExitError"></a>
+
+### grunt-nyc-mocha/utils.toExitError(error, [child]) ⇒ <code>Error</code>
+> Returns the error to report if nyc and mocha were started, but failed (#123).
+> 
+>  The message of Grunt is the captured output of stderr, which is always
+>  empty here: the task runs with `stdio: "inherit"` or `"ignore"`. The
+>  returned error names the command and the exit code or the signal that
+>  ended the process, and keeps the original error in `cause`. The arguments
+>  of the command are left out on purpose; `grunt --verbose` prints them.
+
+**Returns**: <code>Error</code> - A new error; `error` unchanged without `child`
+                           (Grunt did not find the command)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| error | <code>Error</code> | The error of Grunt |
+| [child] | <code>Object</code> | The child process that `grunt.util.spawn` returned |
+
 
 <br><a name="module_grunt-nyc-mocha/utils..FUNCTION"></a>
 

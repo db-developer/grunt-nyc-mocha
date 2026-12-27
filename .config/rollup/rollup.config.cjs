@@ -8,7 +8,7 @@
 const commonjs  = require( "@rollup/plugin-commonjs" );
 
 module.exports  = {
-  external:   [ "node:path", "node:util" ],   // the Node.js modules used in src/lib/
+  external:   [ "node:fs", "node:path", "node:util" ],   // the Node.js modules used in src/lib/
   plugins:    [ commonjs()],
   output: {
     format:     "cjs"

@@ -14,14 +14,15 @@
  *    version of the stage
  *  - the README example, with its coverage report
  *  - coverage thresholds, with and without the option nyc.all
- *  - a failing test, an invalid option and a missing target, with their
- *    messages
+ *  - a failing test, a missing working directory, an invalid option and a
+ *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests
  *
  *//*
  *  Issues:
  *  - #74 ci: test the packed plugin with the current and the lowest peer dependencies (test_package)
  *  - #76 build: the npm package contains docs/
+ *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -171,6 +172,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "failing" );
       expect( result.status ).not.to.be( 0 );
       expect( result.output ).to.contain( "failed on purpose" );
+      expect( result.output ).to.contain( "'nyc mocha' failed with exit code 1" );
+    });
+
+    it( "Target 'nocwd' should fail with the message for the missing working directory (#123)", () => {
+      const result = runGrunt( cwd, "nocwd" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "cwd: 'does-not-exist' does not exist" );
+      expect( result.output ).to.contain( "Task \"nyc_mocha:nocwd\" failed" );
     });
 
     it( "Target 'failing' with DRYRUN=true should succeed without running the test", () => {

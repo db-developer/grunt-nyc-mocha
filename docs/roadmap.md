@@ -118,6 +118,9 @@ announced. One is announced for 4.0.0 so far:
   [ES modules](options.md#es-modules)).
 - With `quiet: true`, the output of nyc and mocha is lost. If the run
   fails, the task can name only the exit code, not the failed test.
+- Windows limits the length of the command line, and with it the number of
+  test files of a target (see
+  [many test files on Windows](options.md#many-test-files-on-windows)).
 - Newer versions of Grunt, mocha and nyc are allowed without an upper
   bound. Only the current and the lowest supported versions are tested.
 - Functions in the options are not supported (see

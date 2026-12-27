@@ -76,6 +76,22 @@ If only some of the patterns match no file, the task logs a warning that names t
 of the others. Patterns that exclude files (`!…`) are not named. **This stays a warning, also from version 4.0.0 on:**
 a single pattern without a file can be intended, e.g. for a test folder that does not exist yet.
 
+### Many test files on Windows
+
+The task passes every test file on the command line, and Windows limits its length to 32,767 characters. With more,
+the task fails with `spawn ENAMETOOLONG`. About 600 files with paths of 50 characters fit; with `cwd`, the path as
+seen from `cwd` counts, and with an absolute pattern in `src` the absolute path.
+
+To avoid the limit, leave `src` out and let mocha find the files. It gets only the pattern, which refers to `cwd`:
+
+```javascript
+many: { options: { mocha: { opts: [ "test/**/*.spec.js" ]}}}   // no src: mocha finds the test files
+```
+
+Instead of `mocha.opts`, `spec` in the configuration file of mocha works as well. Without `src`, the task cannot
+warn of [patterns without a file](#patterns-without-a-file). The other way is to split the tests into several
+targets, each with its own `src`.
+
 ### Runs that measure no file
 
 If nyc measures no file, it counts every threshold as met, and the task succeeds. This happens e.g. with a

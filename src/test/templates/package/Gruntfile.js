@@ -15,6 +15,7 @@
  *  - #147 feat: options that the task does not know are ignored without a message
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
+ *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
@@ -65,6 +66,7 @@ module.exports = function( grunt ) {
       nofile:   { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: check }}},
       nocheck:  { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: { reporter }}}},
       unknown:  { src: "src/test/**/*.spec.js", options: { nyc: { include: includes, coverage: { reporter, line: 100 }}}},
+      nodeflag: { src: "nodeflag/*.spec.js",    options: { nyc: { includes, coverage: { reporter }}, mocha: { opts: [ "--expose-gc" ]}}},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}
     }
   });

@@ -72,6 +72,11 @@ This file records every change that affects users of the package, including chan
   also measured configuration files and the coverage report. It now measures only
   the source files, with `nyc.includes`. The description of `nyc.excludes` says
   that the option replaces the default excludes of nyc (#138)
+- Options of Node.js in `mocha.opts` and in the configuration file of mocha, e.g.
+  `--expose-gc`, take effect with mocha 11 and earlier as well. Before, they were
+  ignored without a message: a run with an invalid option of Node.js that passed
+  until now can fail. `docs/options.md` says that `node.opts` applies only to the
+  process of nyc, not to the tests (#168)
 - With `nyc.all: true`, nyc read options in `mocha.opts` as its own: with
   `[ "--reporter", "dot" ]`, the task failed although all tests passed, and
   files named with `--exclude` were not measured. nyc now ignores the options

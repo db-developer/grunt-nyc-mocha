@@ -20,6 +20,7 @@
  *  - #124 test: check the coverage per file and test the messages for a missing mocha or nyc
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
+ *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -103,12 +104,15 @@ const MSG_SPECIFIERS_EXPECTED     = "specifiers must be a non-empty array of str
 
 /**
  *  Candidate start scripts of mocha, in the order they are tried:
- *  `bin/_mocha` (mocha 11 and earlier), `bin/mocha.js` (mocha 12).
+ *  `bin/mocha.js` (mocha 10 and later), `bin/mocha` (mocha 7 to 9).
+ *
+ *  `bin/_mocha` (mocha 11 and earlier) is left out on purpose: it ignores
+ *  options of Node.js, e.g. `--expose-gc` (#168).
  *
  *  @constant {Array<string>} PATHS_BIN_MOCHA
  *  @default
  */
-const PATHS_BIN_MOCHA             = [ "mocha/bin/_mocha", "mocha/bin/mocha.js" ];
+const PATHS_BIN_MOCHA             = [ "mocha/bin/mocha.js", "mocha/bin/mocha" ];
 
 /**
  *  @constant {string} PATH_BIN_NYC
@@ -272,9 +276,8 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *  utilities to spawn or execute Mocha programmatically (for example
  *  when running tests as part of a build pipeline).
  *
- *  The candidates are tried in order: `mocha/bin/_mocha` (mocha 11 and
- *  earlier) and `mocha/bin/mocha.js` (mocha 12, which no longer ships
- *  `bin/_mocha`).
+ *  The candidates are tried in order: `mocha/bin/mocha.js` (mocha 10 and
+ *  later) and `mocha/bin/mocha` (mocha 7 to 9).
  *
  *  If the `mocha` package cannot be resolved, the function throws a
  *  descriptive Error indicating that the required peer dependency
@@ -309,11 +312,11 @@ module.exports.getMochaPath = function getMochaPath( resolve ) {
  *  the first one that can be resolved.
  *
  *  Used to locate start scripts whose location differs between versions
- *  of a package (e.g. `mocha/bin/_mocha` vs. `mocha/bin/mocha.js`).
+ *  of a package (e.g. `mocha/bin/mocha.js` vs. `mocha/bin/mocha`).
  *
  *  @example
- *    resolveFirst([ "mocha/bin/_mocha", "mocha/bin/mocha.js" ])
- *    // => ".../node_modules/mocha/bin/mocha.js" (mocha 12)
+ *    resolveFirst([ "mocha/bin/mocha.js", "mocha/bin/mocha" ])
+ *    // => ".../node_modules/mocha/bin/mocha" (mocha 7 to 9)
  *
  *  @function module:grunt-nyc-mocha/utils.resolveFirst
  *  @param   {Array<string>} specifiers - Module specifiers, tried in order.

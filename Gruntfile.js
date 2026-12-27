@@ -43,9 +43,6 @@ module.exports = function( grunt ) {
   // run rollup (there can be targets for webpack and rollup, but for now just rollup)
   grunt.registerTask( strings.BUILDRO,  [ strings.ROLLUP ]);
 
-  // run coverage (used by the CI and release workflows)
-  grunt.registerTask( strings.COVERAGE, [ `${ strings.SHELL }:coverage` ]);
-
   // run default
   grunt.registerTask( strings.DEFAULT,  [ strings.ALL ]);
 
@@ -55,12 +52,12 @@ module.exports = function( grunt ) {
   // run docs
   grunt.registerTask( strings.DOCS,     [ strings.ESLINT, `${ strings.CLEAN }:docs`, strings.JSDOC2MD ]);
 
-  // run test
+  // run test: the one test run, with check_outdated, lint and coverage
   // clean: named targets only; clean:docs belongs to the docs task
   grunt.registerTask( strings.TEST,     [ strings.CHKOUTDATED,        strings.ESLINT,
                                           `${ strings.CLEAN }:build`, `${ strings.CLEAN }:coverage`,
                                           `${ strings.CLEAN }:dist`,
                                           strings.MKDIR,              `${ strings.COPY }:test`,
-                                          `${ strings.SHELL }:test` ]);
+                                          `${ strings.SHELL }:coverage` ]);
 
 };

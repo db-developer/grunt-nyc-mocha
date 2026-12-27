@@ -5,15 +5,13 @@
 // Rollup configuration of the build (task call_rollup, #61). The input and
 // the output file are set by the task configuration (.config/grunt/call_rollup.js,
 // option "override"), which takes them from the directories of the Gruntfile.
-const terser    = require( "@rollup/plugin-terser"   );
 const commonjs  = require( "@rollup/plugin-commonjs" );
 
 module.exports  = {
   external:   [ "fs",      "path",     /* node packages */
                 "node:fs", "node:path" /* node packages */ ],
-  plugins:    [ commonjs(), terser()],
+  plugins:    [ commonjs()],
   output: {
-    format:     "cjs",
-    sourcemap:  "inline"
+    format:     "cjs"
   }
 };

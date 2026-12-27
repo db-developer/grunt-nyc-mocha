@@ -42,6 +42,9 @@ All notable changes to this project will be documented in this file.
   later. The ranges of these peer dependencies are open upwards: newer
   versions, also new major versions, are allowed without a release of this
   plugin (#70)
+- `lib/index.js` is no longer minified and no longer contains an inline source
+  map: the code in `node_modules` is readable, with its doc comments, and the
+  file is smaller (#78)
 - The README, section "versioning", classifies reading an environment variable
   that all db-developer Grunt plugins share as minor, and making the task fail
   where it succeeded before as major (#86)

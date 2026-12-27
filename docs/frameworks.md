@@ -32,6 +32,11 @@ Code coverage. [See code coverage for mocha](https://istanbul.js.org/docs/tutori
 ### [rollup.js](https://rollupjs.org/) ###
 Part of the plugins build process, used for code bundling.
 
+### [grunt-call-rollup](https://github.com/db-developer/grunt-call-rollup) ###
+
+Runs Rollup from Grunt (task `call_rollup`) with the configuration file
+`.config/rollup/rollup.config.cjs`.
+
 ### [webpack.js](https://webpack.js.org/) ###
 Alternative code bundler. Feel free to switcg the build process, if you prefer webpack.  
 Be aware, this might need adjustments or fixes. It has not been tested for a while :)

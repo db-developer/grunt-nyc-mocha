@@ -36,9 +36,11 @@ through `grunt.util.spawn`. The options are described in
   runs it with this configuration to get a real Grunt task object. Do not
   change it.
 - Rollup bundles `src/lib/index.js` into `build/lib/index.js` (CommonJS,
-  minified, inline source map; `fs` and `path`, also with the `node:`
-  prefix, stay external: a new Node.js built-in in `src/lib/` needs an entry
-  under `external` in `.config/grunt/rollup.js`).
+  not minified, no source map; `node:path` and `node:util` stay external: a
+  new Node.js built-in in `src/lib/` needs an entry under `external` in
+  `.config/rollup/rollup.config.cjs`). The task `call_rollup` of
+  `grunt-call-rollup` runs it with this file; the input and output file come
+  from `.config/grunt/call_rollup.js`.
 - `src/tasks/*.js` and `src/scripts/*.js` are copied into `build/tasks/` and
   `build/scripts/`, together with the root Markdown files, `LICENSE`,
   `docs/` and a `build/package.json` without `devDependencies` and

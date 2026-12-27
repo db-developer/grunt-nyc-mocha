@@ -41,7 +41,7 @@ module.exports = function( grunt ) {
                                           strings.JSONFILE, strings.BUILDRO ]);
 
   // run rollup (there can be targets for webpack and rollup, but for now just rollup)
-  grunt.registerTask( strings.BUILDRO,  [ strings.ROLLUP ]);
+  grunt.registerTask( strings.BUILDRO,  [ strings.CALL_ROLLUP ]);
 
   // run default
   grunt.registerTask( strings.DEFAULT,  [ strings.ALL ]);

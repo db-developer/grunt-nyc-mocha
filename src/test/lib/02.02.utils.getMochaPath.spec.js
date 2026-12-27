@@ -37,5 +37,17 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect([ "_mocha", "mocha.js" ]).to.contain( path.basename( value ));
         expect( path.basename( path.dirname( value ))).to.be( "bin" );
     });
+    it( "should use 'require.resolve' if 'resolve' is null (#124)", () => {
+        expect( utils.getMochaPath( null )).to.be( utils.getMochaPath());
+    });
+    it( "should throw an error that names the missing peer dependency (#124)", () => {
+        const cause   = new Error( "Cannot find module" );
+        const resolve = () => { throw cause; };
+        expect(() => { utils.getMochaPath( resolve ); }).to.throwException(( error ) => {
+          expect( error         ).to.be.an( Error );
+          expect( error.message ).to.be( "Mocha peer dependency missing.  Please \"npm install mocha\"" );
+          expect( error.cause   ).to.be( cause );
+        });
+    });
   });
 });

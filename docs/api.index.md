@@ -87,9 +87,9 @@
         * [.object([value], path)](api.md/utils.md#module_grunt-nyc-mocha/utils.object) ⇒ <code>Object</code>
         * [.take(source, prefix, defaults, schema)](api.md/utils.md#module_grunt-nyc-mocha/utils.take) ⇒ <code>Object</code>
         * [.forEachOption(grunt, options, name, callback)](api.md/utils.md#module_grunt-nyc-mocha/utils.forEachOption)
-        * [.getMochaPath(grunt)](api.md/utils.md#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
+        * [.getMochaPath([resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
         * [.resolveFirst(specifiers, [resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.resolveFirst) ⇒ <code>string</code>
-        * [.getNYCPath(grunt)](api.md/utils.md#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
+        * [.getNYCPath([resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
         * [.isArray(value, name)](api.md/utils.md#module_grunt-nyc-mocha/utils.isArray) ⇒ <code>boolean</code>
         * [.isPlainObject(value)](api.md/utils.md#module_grunt-nyc-mocha/utils.isPlainObject) ⇒ <code>boolean</code>
         * [.toSpawnError(error, [cwd])](api.md/utils.md#module_grunt-nyc-mocha/utils.toSpawnError) ⇒ <code>Error</code>

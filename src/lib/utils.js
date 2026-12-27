@@ -274,12 +274,10 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *  Notes:
  *   - Error handling is intentionally delegated to the calling Grunt
  *     task or higher-level orchestration logic.
- *   - The `grunt` parameter is currently unused but retained for API
- *     consistency with other helper utilities and may be used in the
- *     future for logging or diagnostic output.
  *
  *  @function module:grunt-nyc-mocha/utils.getMochaPath
- *  @param   {Object} grunt - The active Grunt instance. Currently unused.
+ *  @param   {function(string): string} [resolve] - Resolves a module specifier;
+ *                    defaults to `require.resolve`.
  *
  *  @returns {string} The absolute filesystem path to the resolved Mocha
  *                    executable start script.
@@ -288,10 +286,10 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *                    not installed or not available in the current module
  *                    resolution context.
  *
- *//* eslint-disable-next-line no-unused-vars */
-module.exports.getMochaPath = function getMochaPath( grunt ) {
-  try { return module.exports.resolveFirst( PATHS_BIN_MOCHA )}
-  catch( error ) { /* istanbul ignore next */
+ */
+module.exports.getMochaPath = function getMochaPath( resolve ) {
+  try { return module.exports.resolveFirst( PATHS_BIN_MOCHA, resolve )}
+  catch( error ) {
     throw new Error( ERROR_PEER_DEPENDENCY_MOCHA, { cause: error });
   }
 }
@@ -352,12 +350,10 @@ module.exports.resolveFirst = function resolveFirst( specifiers, resolve ) {
  *  Note:
  *   - Error handling is intentionally delegated to the calling Grunt
  *     task or higher-level orchestration logic.
- *   - The `grunt` parameter is currently unused but kept for interface
- *     consistency with other utility helpers and may be used in the
- *     future for logging or diagnostic output.
  *
  *  @function module:grunt-nyc-mocha/utils.getNYCPath
- *  @param   {Object} grunt - The active Grunt instance. Currently unused.
+ *  @param   {function(string): string} [resolve] - Resolves a module specifier;
+ *                    defaults to `require.resolve`.
  *  @returns {string} The absolute filesystem path to the resolved `nyc`
  *                    executable start script.
  *  @throws  {Error}  Thrown if the `nyc` executable cannot be resolved.
@@ -365,10 +361,10 @@ module.exports.resolveFirst = function resolveFirst( specifiers, resolve ) {
  *                    not installed or not accessible from the current 
  *                    module resolution context.
  * 
- *//* eslint-disable-next-line no-unused-vars */
-module.exports.getNYCPath = function getNYCPath( grunt ) {
-  try { return require.resolve( PATH_BIN_NYC )}
-  catch( error ) { /* istanbul ignore next */
+ */
+module.exports.getNYCPath = function getNYCPath( resolve ) {
+  try { return module.exports.resolveFirst([ PATH_BIN_NYC ], resolve )}
+  catch( error ) {
     throw new Error( ERROR_PEER_DEPENDENCY_NYC, { cause: error });
   }
 }

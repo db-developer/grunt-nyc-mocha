@@ -18,7 +18,7 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
-## [2.1.0] - \<date\>
+## [2.1.0] - 2026-12-27
 
 This release announces the breaking changes of 3.0.0 and does not change the
 behavior of the task. See the first section of [README.md](README.md).

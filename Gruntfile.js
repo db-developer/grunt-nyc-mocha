@@ -18,6 +18,8 @@ const env = {
   DOCSDIR:      `${ strings.DOCS  }`,
   DISTDIR:      `${ strings.DIST  }`,
   LIBDIR:       path.posix.join( `${ strings.SRC   }`, `${ strings.LIB }`     ),
+  PACKAGEDIR:   path.posix.join( `${ strings.SRC   }`, `${ strings.TEST  }`, `${ strings.TMP }`, `${ strings.PACKAGE }` ),
+  PKGTESTDIR:   path.posix.join( `${ strings.SRC   }`, `${ strings.TEST  }`, `${ strings.PACKAGE }` ),
   SCRITPSDIR:   path.posix.join( `${ strings.SRC   }`, `${ strings.SCRIPTS }` ),
   SRCDIR:       `${ strings.SRC   }`,
   STRINGS:      strings,
@@ -34,9 +36,9 @@ module.exports = function( grunt ) {
   require( "load-grunt-config" )( grunt, { configPath: GRUNTCONFDIR, data: env });
   require( "load-grunt-tasks"  )( grunt );
 
-  // run lint and all tests by default before packaging
+  // run all: tests, API documentation, build and the test of the packed plugin
   grunt.registerTask( strings.ALL,      [ strings.TEST, strings.DOCS, strings.BUILD,
-                                          strings.DIST ]);
+                                          strings.TESTPACKAGE ]);
 
   // run lint and all tests by default before packaging
   grunt.registerTask( strings.BUILD,    [ strings.ESLINT,   `${ strings.CLEAN }:build`,
@@ -62,5 +64,15 @@ module.exports = function( grunt ) {
                                           `${ strings.CLEAN }:dist`,
                                           strings.MKDIR,              `${ strings.COPY }:test`,
                                           `${ strings.SHELL }:coverage` ]);
+
+  // run test_package: pack build/ into dist/, install the tgz into an empty
+  // project twice (the current and the lowest supported versions of the peer
+  // dependencies) and run the plugin there; run build first. mocha starts with
+  // shell, not nyc_mocha: this plugin does not test itself with its own task
+  grunt.registerTask( strings.TESTPACKAGE, [ strings.DIST,
+                                             `${ strings.CLEAN    }:${ strings.PACKAGE }`,
+                                             `${ strings.CALL_NPM }:${ strings.CURRENT }`,
+                                             `${ strings.CALL_NPM }:${ strings.LOWEST  }`,
+                                             `${ strings.SHELL    }:${ strings.PACKAGE }` ]);
 
 };

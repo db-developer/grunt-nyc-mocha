@@ -29,8 +29,9 @@ through `grunt.util.spawn`. The options are described in
   - `src/scripts/sourcemapsupport.js`: public script that consuming projects
     load into the test process with the option `nyc.requires`. It is not
     bundled.
-- Tests live in `src/test/lib/`. `src/test/templates/` does not exist yet;
-  create it for the first test input file.
+- Tests live in `src/test/lib/`. The tests of the packed plugin live in
+  `src/test/package/`, the files of the empty project they use in
+  `src/test/templates/package/` (see `test_package` under "Commands").
 - `.config/grunt/nyc_mocha.js` is a test configuration: the test helper
   `src/test/lib/00.00.constants.js` registers its own `nyc_mocha` task and
   runs it with this configuration to get a real Grunt task object. Do not
@@ -71,12 +72,19 @@ Node.js 24 or later is required.
 - `npx grunt dist`: removes `dist/*.tgz`, then `call_npm:pack` runs
   `npm pack ./build --pack-destination ./dist`. Run `build` first: it
   creates `dist/`, which `npm pack` does not create.
+- `npx grunt test_package`: runs `dist`, installs the `.tgz` with the
+  current and with the lowest supported `grunt`, `mocha` and `nyc` into
+  `src/test/tmp/package/current/` and `.../lowest/`, and runs the tests in
+  `src/test/package/` there with mocha (`shell:package`), without coverage.
+  Run `build` first. It needs network access. The CI and the release
+  workflow run it.
 
 ## Testing Guidelines
 
-- The tests replace `grunt.util.spawn` and the run of the task with stubs, so
-  they never start nyc or mocha for real. A passing test run does not show
-  that the built command line works.
+- The tests in `src/test/lib/` replace `grunt.util.spawn` and the run of the
+  task with stubs, so they never start nyc or mocha for real. A passing
+  `npx grunt test` does not show that the built command line works; the
+  tests of `npx grunt test_package` start nyc and mocha for real.
 - Tests also use proxyquire (`90.01.index.createTaskFunction.spec.js`). Use
   mocks or stubs (proxyquire) only at system boundaries.
 

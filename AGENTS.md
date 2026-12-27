@@ -102,4 +102,3 @@ base rules are missing.
 - Never commit to `main` or `master`.
 - Instead of the base rule: ignore vulnerabilities in the runtime dependency
   `source-map-support` as well. Do not report them.
-- Do not modify `.gitlab/` unless I explicitly ask.

@@ -67,8 +67,12 @@ This file records every change that affects users of the package, including chan
   met without a measured file: a run that passed until now can miss them (#137)
 - If `cwd` is another directory than that of the Gruntfile, mocha finds the
   test files of `src`. It gets them relative to `cwd`, so its ignore patterns
-  refer to `cwd` as well. `docs/options.md`, section "Working directory", says
-  which directory the paths refer to (#137, #169)
+  refer to `cwd` as well. If `src` was written as seen from `cwd` and a file
+  with the same path exists in both directories, the task now runs the one in
+  the directory of the Gruntfile; before, it ran the one in `cwd`. Put the
+  directory in front, e.g. `packages/a/test/*.spec.js`. `docs/options.md`,
+  section "Working directory", says which directory the paths refer to
+  (#137, #169, #173)
 - The example in `docs/options.md` failed its own coverage thresholds, because it
   also measured configuration files and the coverage report. It now measures only
   the source files, with `nyc.includes`. The description of `nyc.excludes` says

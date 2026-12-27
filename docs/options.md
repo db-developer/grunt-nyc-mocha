@@ -17,7 +17,9 @@ All options are optional. The task checks them before it starts a process:
 - **Any other value than the valid ones:** the task fails with
   `Invalid value for option '<option>': expected <valid values>, got <value>`. Values are not converted:
   `"false"` is not `false`, and `"90"` is not a number.
-- **Unknown options** are ignored.
+- **Unknown options** are ignored, and the task logs a warning that names them, e.g. `nyc.include` instead of
+  `nyc.includes`, or `nyc.lines` instead of `nyc.coverage.lines`. An unknown option that is not set (`undefined`,
+  `null`) is not named.
 - **Functions are not supported.** A function anywhere in the options, also under a key the task does not
   know, makes the task fail before it does any work: the task copies its options with `structuredClone`,
   which rejects a function with a `DataCloneError`.

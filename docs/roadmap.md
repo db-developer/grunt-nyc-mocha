@@ -21,9 +21,9 @@ were measured: a mistake in the configuration should be visible.
 
 - The multi-task `nyc_mocha` starts one process per target, with the mocha
   and nyc of the project that uses the plugin (peer dependencies).
-- Every known option is validated before the process starts. Options of
-  node, nyc and mocha that the plugin does not know are passed on with
-  `node.opts`, `nyc.opts` and `mocha.opts`.
+- Every known option is validated before the process starts, and unknown
+  options are named in a warning. Other options of node, nyc and mocha are
+  passed on with `node.opts`, `nyc.opts` and `mocha.opts`.
 - `dryrun` and the environment variable `DRYRUN` only print the command
   line.
 - If a run fails, the task names the exit code or the signal; if it cannot
@@ -39,12 +39,11 @@ planned: they follow when a bug is fixed.
 
 | Version | Kind | Topic | State |
 | --- | --- | --- | --- |
-| 3.1.0 | minor | Working directory and patterns without a file | implemented, not released |
-| 3.2.0 | minor | Make unknown options visible | planned |
+| 3.1.0 | minor | Working directory and warnings for mistakes in the configuration | implemented, not released |
 | 4.0.0 | major | Fail for patterns without a file | announced |
 | 5.0.0 | major | Remove `node.options` | announced |
 
-### 3.1.0: working directory and patterns without a file
+### 3.1.0: working directory and warnings for mistakes in the configuration
 
 - **`cwd` works for sub-projects.** A relative path in `cwd` is applied
   once, so nyc measures the files of this directory and the coverage
@@ -64,20 +63,13 @@ planned: they follow when a bug is fixed.
   The task now says so (see
   [runs that measure no file](options.md#runs-that-measure-no-file);
   [#155](https://github.com/db-developer/grunt-nyc-mocha/issues/155)).
+- **A warning for unknown options.** The task names the options it does
+  not know, e.g. `nyc.include` instead of `nyc.includes`. Before, it
+  ignored them without a message. The run itself does not change
+  ([#147](https://github.com/db-developer/grunt-nyc-mocha/issues/147)).
 - **A corrected example.** The example in [the options](options.md#example)
   meets its own thresholds
   ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).
-
-### 3.2.0: make unknown options visible
-
-- **The task names options it does not know.** Today it ignores them, so a
-  typing error such as `nyc.include` instead of `nyc.includes` has no
-  effect and no message. The task is to log the names of such options. The
-  run itself does not change, so existing configurations keep working
-  ([#147](https://github.com/db-developer/grunt-nyc-mocha/issues/147)).
-
-This release is meant to come before 5.0.0: once `node.options` is removed,
-it is an unknown option, and its name shows up in the log.
 
 ### 4.0.0: fail for patterns without a file
 
@@ -94,7 +86,9 @@ announced. One is announced for 4.0.0 so far:
 ### 5.0.0: remove `node.options`
 
 - **The option `node.options` is removed.** Deprecated since 3.0.0. To
-  prepare, rename it to `node.opts`; the values stay the same
+  prepare, rename it to `node.opts`; the values stay the same. After the
+  removal it is an unknown option: it has no effect, and the task names it
+  in a warning
   ([#149](https://github.com/db-developer/grunt-nyc-mocha/issues/149)).
 
 ## Known limits

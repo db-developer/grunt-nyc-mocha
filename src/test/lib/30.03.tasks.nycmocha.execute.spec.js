@@ -14,6 +14,7 @@
  *  - #59 test: drop the pre-Node-16 error message and comment out console output in the tests
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #139 test: some tests check the presence of an option, but not its value
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -147,6 +148,22 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                 })
                                .catch(( error ) => { done( error ); });
                      }).not.to.throwException(/* ( error ) => { console.log( error )} */);
+    });
+    [[ true, "ignore" ], [ false, "inherit" ], [ undefined, "inherit" ]].forEach(([ quiet, stdio ]) => {
+      it( `should start the process with stdio '${ stdio }' if options.quiet is ${ quiet }`, ( done ) => {
+          const obj      = options.toArgs( env.grunt, env.task );
+          const fn       = nycmocha.spawn;
+          let   opts;
+          nycmocha.spawn = ( ...params ) => { opts = params[ 5 ]; return Promise.resolve( obj ); };
+          obj.opts.quiet = quiet;
+          nycmocha.execute( env.grunt, env.task, obj )
+                  .finally(() => { nycmocha.spawn = fn; })
+                  .then(() => {
+                          expect( opts.stdio ).to.be( stdio );
+                          done();
+                   })
+                  .catch(( error ) => { done( error ); });
+      });
     });
   });
 });

@@ -14,6 +14,7 @@
  *  - #59 test: drop the pre-Node-16 error message and comment out console output in the tests
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #135 test: check the exports of the index modules completely and correct a comment and a title
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -38,6 +39,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   });
 
   describe( "Testing exports of module 'lib'", () => {
+    it( "Module should export exactly 'createTaskFunction' and 'registerMultiTask' (#135)", () => {
+        expect( Object.keys( index ).sort()).to.eql([ "createTaskFunction", "registerMultiTask" ]);
+    });
     it( "Function 'registerMultiTask' should exist", () => {
         expect( index.registerMultiTask ).not.to.be( undefined  );
         expect( index.registerMultiTask ).not.to.be( null       );

@@ -34,6 +34,9 @@ This file records every change that affects users of the package, including chan
 
 ### Added
 
+- If only some of the patterns in `src` match no file, the task logs a warning
+  that names them, e.g. a pattern with a typing error. The tests of the other
+  patterns run as before (#153)
 - A warning if nyc measured no file although `nyc.coverage.check` is `true`,
   e.g. because of a typing error in `nyc.includes`. nyc counts every threshold
   as met then, and the task still succeeds. See `docs/options.md`, section
@@ -41,6 +44,8 @@ This file records every change that affects users of the package, including chan
 
 ### Changed
 
+- The message for the deprecated option `node.options` and the README name the
+  version that removes the option: 5.0.0 (#154)
 - The README, section "versioning", classifies bug fixes that restore
   documented behavior but can make a run fail that succeeded by mistake
   before as a minor change (#156)

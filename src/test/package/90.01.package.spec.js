@@ -34,6 +34,7 @@
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #138 docs: the example in docs/options.md misses its own coverage thresholds
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *
  *  © 2019 - 2026, db-developer.
@@ -307,6 +308,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "nomatch" );
       expect( result.output ).to.contain( "Warning: no file matches 'nomatch/*.spec.js' in 'src'" );
       expect( result.output ).to.contain( "run by the default of mocha" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'partly' should name the pattern without a file and run the tests of the other one (#153)", () => {
+      const result = runGrunt( cwd, "partly" );
+      expect( result.output ).to.contain( "Warning: no file matches 'nomatch/*.spec.js' in 'src'. The tests of the other patterns run." );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.output ).not.to.contain( "run by the default of mocha" );
       expect( result.status ).to.be( 0 );
     });
 

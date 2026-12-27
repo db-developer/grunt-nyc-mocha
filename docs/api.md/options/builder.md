@@ -13,6 +13,7 @@
     * [.nycOptionsToArgs(grunt, options)](#module_grunt-nyc-mocha/options/builder.nycOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
     * [.mochaOptionsToArgs(grunt, options)](#module_grunt-nyc-mocha/options/builder.mochaOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
     * [.getPatterns(task)](#module_grunt-nyc-mocha/options/builder.getPatterns) ⇒ <code>Array.&lt;string&gt;</code>
+    * [.getUnmatchedPatterns(grunt, task)](#module_grunt-nyc-mocha/options/builder.getUnmatchedPatterns) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toArgsImpl(grunt, task, options)](#module_grunt-nyc-mocha/options/builder.toArgsImpl) ⇒ <code>Object</code>
 
 
@@ -78,14 +79,31 @@
 <br><a name="module_grunt-nyc-mocha/options/builder.getPatterns"></a>
 
 ### grunt-nyc-mocha/options/builder.getPatterns(task) ⇒ <code>Array.&lt;string&gt;</code>
-> Returns the patterns that a target names for its test files, in all ways to
->  write the files of a Grunt target. They are read from the configuration of
->  the target: `task.files` is empty if a pattern with `expand` matches no file.
+> Returns the patterns that a target names for its test files.
 
 **Returns**: <code>Array.&lt;string&gt;</code> - The patterns; empty if the target names none.  
 
 | Param | Type | Description |
 | --- | --- | --- |
+| task | <code>grunt.task</code> | The current Grunt task object. |
+
+
+<br><a name="module_grunt-nyc-mocha/options/builder.getUnmatchedPatterns"></a>
+
+### grunt-nyc-mocha/options/builder.getUnmatchedPatterns(grunt, task) ⇒ <code>Array.&lt;string&gt;</code>
+> Returns the patterns of a target that match no file on their own (#153).
+>  Every pattern is expanded by Grunt with the options of its entry, in the same
+>  way as for the task. Patterns that exclude files (`!…`) are left out.
+
+**Returns**: <code>Array.&lt;string&gt;</code> - The patterns without a file, each one once.  
+**Throws**:
+
+- <code>Error</code> Throws if `grunt` is missing.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| grunt | <code>grunt</code> | The active Grunt instance, which finds the files. |
 | task | <code>grunt.task</code> | The current Grunt task object. |
 
 
@@ -103,7 +121,8 @@
 >  `options.cwd` is another directory, they are passed with absolute paths.
 > 
 >  If the patterns of the target match no file, mocha gets no test file and
->  decides itself which tests run. This is deprecated and logged (#140).
+>  decides itself which tests run. This is deprecated and logged (#140). If
+>  only some of the patterns match no file, these are logged as well (#153).
 
 **Returns**: <code>Object</code> - An object with a flat array of CLI arguments
                                               and the original options object.  

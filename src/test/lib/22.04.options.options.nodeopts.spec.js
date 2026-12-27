@@ -11,6 +11,7 @@
  *  - #93 fix: the documented option node.opts has no effect, the code reads node.options
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #154 docs: the version that removes the option node.options is not named
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -30,7 +31,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const index     = require( "../../lib/options"         );
   const constants = require( "./00.00.constants" );
 
-  const MESSAGE   = "The option 'node.options' is deprecated and will be removed, use 'node.opts' instead.";
+  const MESSAGE   = "The option 'node.options' is deprecated and will be removed in version 5.0.0, use 'node.opts' instead.";
 
   // grunt stub: records the lines written to the log
   const gruntstub = () => {

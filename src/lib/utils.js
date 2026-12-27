@@ -1,21 +1,28 @@
 /**
- *	lib/utils.js: grunt-nyc-mocha/utils
+ *  src/lib/utils.js: grunt-nyc-mocha
  *
- *  Shared internal helper utilities.
- *
- *  This module intentionally groups a few small helper functions that
- *  are used across the plugin. Splitting them into separate modules
- *  would add unnecessary structure for a codebase of this size, so
- *  they are consolidated here to keep the implementation simple.
- *
- *  This module is **internal implementation detail** and is **not part
- *  of the public API surface**. Its structure and exported helpers may
- *  change without notice.
+ *  Helper functions of the options and tasks modules: checks of option values,
+ *  the paths of nyc and mocha, and the errors of a failed start or run.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/utils
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #3 Mocha 12 is not found: bin/_mocha no longer exists
+ *  - #50 Check the option handling against the shared option rules
+ *  - #58 docs: link TAG_NAME in the doc comment of ERROR_MISSING_CALLBACK by name path
+ *  - #95 docs: the option quiet is not documented
+ *  - #111 feat!: invalid option values make the task fail
+ *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
+ *  - #124 test: check the coverage per file and test the messages for a missing mocha or nyc
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

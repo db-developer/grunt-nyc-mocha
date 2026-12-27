@@ -1,18 +1,21 @@
 /**
- *	lib/index.js: grunt-nyc-mocha
+ *  src/lib/index.js: grunt-nyc-mocha
  *
- *  Public API of the grunt-nyc-mocha package.
- * 
- *  Consumers MUST depend on this module path 
- *  instead of internal implementation files.
- *
- *  The underlying implementation is intentionally 
- *  encapsulated and may change without notice.
+ *  Entry module of the bundle, loaded by `tasks/tasks.js`: registers the task
+ *  `nyc_mocha`. It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #1 1.3.0 marks nyc_mocha tasks complete before the spawned test process finishes
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

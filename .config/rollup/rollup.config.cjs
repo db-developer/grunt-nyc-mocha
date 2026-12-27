@@ -1,5 +1,5 @@
 /**
- *  © 2026, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  */
 // Rollup configuration of the build (task call_rollup, #61). The input and

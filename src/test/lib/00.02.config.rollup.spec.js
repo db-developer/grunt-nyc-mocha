@@ -13,8 +13,9 @@
  *  Issues:
  *  - #61 chore: check replacing grunt-rollup with grunt-call-rollup
  *  - #78 build: drop minifying and the source map of the bundle
+ *  - #126 docs: unify the file headers and remove outdated comments
  *
- *  © 2026, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Contributors: db-developer

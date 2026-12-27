@@ -2,18 +2,11 @@
 <br><a name="module_grunt-nyc-mocha/utils"></a>
 
 ## grunt-nyc-mocha/utils
-> lib/utils.js: grunt-nyc-mocha/utils
+> src/lib/utils.js: grunt-nyc-mocha
 > 
->  Shared internal helper utilities.
-> 
->  This module intentionally groups a few small helper functions that
->  are used across the plugin. Splitting them into separate modules
->  would add unnecessary structure for a codebase of this size, so
->  they are consolidated here to keep the implementation simple.
-> 
->  This module is **internal implementation detail** and is **not part
->  of the public API surface**. Its structure and exported helpers may
->  change without notice.
+>  Helper functions of the options and tasks modules: checks of option values,
+>  the paths of nyc and mocha, and the errors of a failed start or run.
+>  It is not part of the public interface and may change without notice.
 
 
 * [grunt-nyc-mocha/utils](#module_grunt-nyc-mocha/utils)

@@ -1,26 +1,20 @@
 /**
- *	tasks/tasks.js: tasks/tasks
+ *  src/tasks/tasks.js: grunt-nyc-mocha
  *
- *  Public Grunt task entry point of the grunt-nyc-mocha package.
+ *  Public interface: the Grunt entry point, loaded by `grunt.loadNpmTasks()`.
+ *  It passes the registration of the task on to `lib/`.
  *
- *  This module exposes the Grunt plugin interface and delegates the
- *  registration of the actual task implementation to the internal
- *  library layer located in `../lib`.
- *
- *  Architectural role:
- *    - Serves as the official Grunt loading entry point.
- *    - Keeps the Grunt-facing API surface minimal.
- *    - Delegates task registration and implementation details to 
- *      the internal library in order to keep the tasks directory
- *      thin.
- *
- *  The module is loaded by Grunt when the plugin is initialized
- *  (e.g. via `grunt.loadNpmTasks()` or an equivalent mechanism).
- * 
  *  @module tasks/tasks
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

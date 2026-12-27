@@ -2,15 +2,10 @@
 <br><a name="module_grunt-nyc-mocha/options/builder"></a>
 
 ## grunt-nyc-mocha/options/builder
-> lib/options/builder.js: grunt-nyc-mocha/options/builder
+> src/lib/options/builder.js: grunt-nyc-mocha
 > 
->  Internal implementation of the argument building logic
->  for grunt-nyc-mocha.
-> 
->  ⚠ This module is NOT part of the public API surface.
->  It may change at any time without semver guarantees.
-> 
->  External consumers MUST use `grunt-nyc-mocha/options` instead.
+>  Builds the arguments for node, nyc and mocha from the options of a target.
+>  It is not part of the public interface and may change without notice.
 
 
 * [grunt-nyc-mocha/options/builder](#module_grunt-nyc-mocha/options/builder)
@@ -29,13 +24,10 @@
 >  for unit testing during the build process. It assumes that its caller
 >  has already ensured the presence of required parameters; additional
 >  validation of the parameter content may be performed here in some cases.
+> 
+>  If `options.node.exec` is not set, it is set to `process.execPath`.
 
 **Returns**: <code>Array.&lt;string&gt;</code> - A flat array of CLI arguments suitable for spawning a Node process.  
-**Todo**
-
-- [ ] Consider removing option mutation once all usages are verified
-         to work without automatic defaulting of output paths.
-
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -52,14 +44,11 @@
 >  It assumes that its caller has already ensured the presence of required 
 >  parameters; additional validation of the parameter content may be performed
 >  here in some cases.
+> 
+>  Switches are passed with their value, e.g. `--check-coverage true`; only
+>  `--all` is passed without one.
 
 **Returns**: <code>Array.&lt;string&gt;</code> - A flat array of CLI arguments suitable for spawning NYC.  
-**Todo**
-
-- [ ] Currently emits "--option true" for Boolean values for historical reasons.
-       In the future, this should be removed once all usages are verified to
-       work with either plain "--option" or "--option=true|false".
-
 
 | Param | Type | Description |
 | --- | --- | --- |

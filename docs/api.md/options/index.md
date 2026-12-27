@@ -2,27 +2,24 @@
 <br><a name="module_grunt-nyc-mocha/options"></a>
 
 ## grunt-nyc-mocha/options
-> lib/options/index.js: grunt-nyc-mocha/options
+> src/lib/options/index.js: grunt-nyc-mocha
 > 
->  Public options API of the grunt-nyc-mocha/options module.
-> 
->  This module exposes the stable, documented interface for resolving
->  task options into arguments for spawned nyc and mocha processes.
-> 
->  Consumers MUST depend on this module path instead of internal
->  implementation files.
-> 
->  The underlying implementation is intentionally encapsulated and
->  may change without notice.
+>  Interface of the options modules: turns the options of a target into the
+>  arguments for node, nyc and mocha.
+>  It is not part of the public interface and may change without notice.
 
 
 <br><a name="module_grunt-nyc-mocha/options.toArgs"></a>
 
-### grunt-nyc-mocha/options.toArgs(grunt, task) ⇒
+### grunt-nyc-mocha/options.toArgs(grunt, task) ⇒ <code>Object</code>
 > Convert grunt task specific options for 'nyc_mocha' to an array of
 >  arguments, which will be used for calling nyc and mocha.
 
-**Returns**: TODO  
+**Returns**: <code>Object</code> - The arguments and the options of the run  
+**Throws**:
+
+- <code>Error</code> If `grunt` or `task` is missing
+
 
 | Param | Type |
 | --- | --- |

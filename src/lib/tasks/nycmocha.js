@@ -1,18 +1,21 @@
 /**
- *	lib/tasks/nycmocha.js: grunt-nyc-mocha
+ *  src/lib/tasks/nycmocha.js: grunt-nyc-mocha
  *
- *  Internal implementation for running the grunt-nyc-mocha
- *  plugin task.
- *
- *  ⚠ This module is NOT part of the public API surface.
- *  It may change at any time without semver guarantees.
- *
- *  External consumers MUST use `grunt-nyc-mocha/tasks` instead.
+ *  Runs the task `nyc_mocha`: starts node with nyc and mocha.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/tasks/nycmocha
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

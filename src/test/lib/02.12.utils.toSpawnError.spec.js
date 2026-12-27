@@ -11,6 +11,7 @@
  *//*
  *  Issues:
  *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
+ *  - #126 docs: unify the file headers and remove outdated comments
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.

@@ -1,6 +1,36 @@
 /**
- *  © 2026, slashlib.org.
+ *  src/test/lib/20.00.options.strings.spec.js: grunt-nyc-mocha
+ *
+ *  Tests of the module 'lib/options/strings.js'.
+ *
+ *  Covers:
+ *  - module 'lib/options/strings'
+ *  - exports
+ *  - number of exports and exported types
+ *  - error messages
+ *  - options
+ *  - string constants
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #5 Lint the whole code base with separate ESLint config sections
+ *  - #92 fix: the option nyc.all has no effect
+ *  - #93 fix: the documented option node.opts has no effect, the code reads node.options
+ *  - #117 fix: mocha.bail false stops after the first failed test with mocha 12
+ *  - #125 test: correct test titles, replace the async hooks and run the README examples
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 

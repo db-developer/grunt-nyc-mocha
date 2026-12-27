@@ -4,11 +4,10 @@
   "description": "grunt task for running tests and coverage, based on nyc and mocha.",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
-  "engineStrict": true,
   "engines": {
     "node": ">=24"
   },
-  "main": "lib",
+  "main": "tasks/tasks.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/db-developer/grunt-nyc-mocha.git"
@@ -28,7 +27,8 @@
     "coveralls"
   ],
   "files": [
-    "docs",
+    "AI.md",
+    "CHANGELOG.md",
     "scripts",
     "tasks",
     "lib"
@@ -36,7 +36,7 @@
   "bugs": {
     "url": "https://github.com/db-developer/grunt-nyc-mocha/issues"
   },
-  "homepage": "https://www.slashlib.org/",
+  "homepage": "https://www.slashlib.org/grunt-nyc-mocha",
   "dependencies": {
     "source-map-support": "^0.5.21"
   },
@@ -46,12 +46,8 @@
     "nyc": ">=14.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.9",
     "@eslint/js": "^10.0.1",
     "@rollup/plugin-commonjs": "^29.1.2",
-    "@rollup/plugin-json": "^6.2.0",
-    "@rollup/plugin-node-resolve": "^16.1.0",
-    "babel-loader": "^10.1.1",
     "expect.js": "^0.3.1",
     "globals": "^17.15.1",
     "grunt": "^1.6.3",

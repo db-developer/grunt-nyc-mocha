@@ -3,7 +3,9 @@
 # version in package.json does not match the release tag, or when this
 # version is already on npm. It then runs the tests (including
 # check_outdated, ESLint and the 100 % coverage thresholds) and the build,
-# and packs build/ into dist/. The job "publish" starts only after "build"
+# packs build/ into dist/ and tests the packed plugin in an empty project,
+# with the current and with the lowest supported versions of grunt, mocha
+# and nyc (grunt test_package). The job "publish" starts only after "build"
 # has succeeded. It installs no dependencies and publishes exactly the
 # packed file to npm.
 
@@ -52,8 +54,8 @@ jobs:
       - name: Build
         run: npx grunt build
 
-      - name: Pack build/ into dist/
-        run: npx grunt dist
+      - name: Pack build/ into dist/ and test the packed plugin
+        run: npx grunt test_package
 
       - name: Upload the package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

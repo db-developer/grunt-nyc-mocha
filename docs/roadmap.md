@@ -43,44 +43,46 @@ planned: they follow when a bug is fixed.
 | 4.0.0 | major | Fail for patterns without a file | announced |
 | 5.0.0 | major | Remove `node.options` | announced |
 
+✔️ implemented, not released yet
+
 ### 3.1.0: working directory and warnings for mistakes in the configuration
 
-- **`cwd` works for sub-projects.** A relative path in `cwd` is applied
+- ✔️ **`cwd` works for sub-projects.** A relative path in `cwd` is applied
   once, so nyc measures the files of this directory and the coverage
   thresholds apply. mocha finds the test files of `src`, also if `cwd` is
   another directory than that of the Gruntfile
   ([#137](https://github.com/db-developer/grunt-nyc-mocha/issues/137)),
   and its ignore patterns refer to `cwd`
   ([#169](https://github.com/db-developer/grunt-nyc-mocha/issues/169)).
-- **A warning for patterns without a file.** If the patterns in `src` match
+- ✔️ **A warning for patterns without a file.** If the patterns in `src` match
   no file, mocha decides which tests run. The task names the patterns and
   announces that it fails from 4.0.0 on
   ([#140](https://github.com/db-developer/grunt-nyc-mocha/issues/140)).
-- **A warning for a single pattern without a file.** If other patterns in
+- ✔️ **A warning for a single pattern without a file.** If other patterns in
   `src` match, their tests run, and the task names the patterns that match
   no file
   ([#153](https://github.com/db-developer/grunt-nyc-mocha/issues/153)).
-- **A warning if no file was measured.** nyc counts every threshold as met
+- ✔️ **A warning if no file was measured.** nyc counts every threshold as met
   if it measures no file, e.g. because of a typing error in `nyc.includes`.
   The task now says so (see
   [runs that measure no file](options.md#runs-that-measure-no-file);
   [#155](https://github.com/db-developer/grunt-nyc-mocha/issues/155)).
-- **A warning for unknown options.** The task names the options it does
+- ✔️ **A warning for unknown options.** The task names the options it does
   not know, e.g. `nyc.include` instead of `nyc.includes`. Before, it
   ignored them without a message. The run itself does not change
   ([#147](https://github.com/db-developer/grunt-nyc-mocha/issues/147)).
-- **Options of Node.js reach the tests.** Options of Node.js in
+- ✔️ **Options of Node.js reach the tests.** Options of Node.js in
   `mocha.opts` and in the configuration file of mocha, e.g.
   `--expose-gc`, take effect with every supported version of mocha, not
   only from mocha 12 on
   ([#168](https://github.com/db-developer/grunt-nyc-mocha/issues/168)).
-- **`node.exec` applies to the tests.** If the option is set, the tests run
+- ✔️ **`node.exec` applies to the tests.** If the option is set, the tests run
   with this Node.js, not only nyc
   ([#170](https://github.com/db-developer/grunt-nyc-mocha/issues/170)).
-- **`nyc.all` works together with options of mocha.** nyc no longer reads
+- ✔️ **`nyc.all` works together with options of mocha.** nyc no longer reads
   the options in `mocha.opts` as its own
   ([#171](https://github.com/db-developer/grunt-nyc-mocha/issues/171)).
-- **A corrected example.** The example in [the options](options.md#example)
+- ✔️ **A corrected example.** The example in [the options](options.md#example)
   meets its own thresholds
   ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).
 

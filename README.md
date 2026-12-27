@@ -11,29 +11,25 @@ grunt task for running tests and coverage, based on nyc and mocha.
 
 [\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
-## ⚠️ version 3.0.0 will contain breaking changes ##
+## ⚠️ switching to version 3.0.0 ##
 
-**Try version 3.0.0 in a branch before you switch**, and check that your tests
-still run and your coverage still meets your thresholds. With `^2.1.0` in your
-`package.json`, npm does not update to 3.0.0 by itself.
+Version 3.0.0 contains breaking changes. **Try it in a branch before you
+switch**, and check that your tests still run and your coverage still meets
+your thresholds.
 
-What changes with 3.0.0:
+| What changed | What to do |
+| --- | --- |
+| **An invalid option value makes the task fail.** Before, many of them were ignored or converted: `mocha: { color: "false" }` switched colors on | Correct the value that the error message names. [All options and their valid values](docs/options.md) |
+| **Numbers have to be numbers:** `timeout: "2000"` fails | Write `timeout: 2000` |
+| **`0` is passed on** as `mocha.timeout` and as a threshold. Before, mocha and nyc used their own default | Remove the option if you want the default |
+| **`nyc.all` takes effect.** With `nyc.all: true`, files that no test loads count as not covered | Add tests, exclude the files with `nyc.excludes`, adjust the thresholds, or remove the option |
+| **`node.opts` takes effect.** Before, only the undocumented `node.options` worked | Check `node.opts` if you have set it. Rename `node.options` to `node.opts`: the old name still works, but is deprecated |
+| **The environment variable `DRYRUN` is read.** With `DRYRUN=true`, the task succeeds and runs **no tests** | If you set `DRYRUN` for another tool, see [Dry run](docs/options.md#dry-run) |
+| **`mocha.bail: false` works with mocha 12.** Before, it stopped after the first failed test | Nothing |
+| **Minimum versions:** mocha 7.0.0, nyc 14.0.0 and grunt 1.3.0 | Update older versions |
+| **The npm package no longer contains `docs/`** | Read the documentation on GitHub |
 
-- **Invalid option values make the task fail.** Until now, many of them were
-  ignored or converted: <code>mocha: { color: "false" }</code> switches colors
-  on, for example.
-- **<code>nyc.all</code> takes effect.** Until now, it was ignored. With
-  <code>nyc.all: true</code>, files that no test loads count as well, and your
-  coverage can drop below your thresholds.
-- **<code>node.opts</code> takes effect.** Until now, it was ignored, and only
-  the undocumented <code>node.options</code> worked. <code>node.options</code>
-  still works in 3.0.0, but is deprecated.
-- **The environment variable <code>DRYRUN</code> is read.** With
-  <code>DRYRUN=true</code>, the task only prints the command line and runs **no
-  tests**, unless the option <code>dryrun</code> is <code>false</code>.
-- **Minimum versions:** mocha 7.0.0, nyc 14.0.0 and grunt 1.3.0.
-- **The npm package no longer contains <code>docs/</code>.** The documentation
-  stays available on GitHub.
+The [CHANGELOG](CHANGELOG.md) lists every change.
 
 ## content ##
 

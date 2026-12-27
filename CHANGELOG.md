@@ -32,6 +32,9 @@ This file records every change that affects users of the package, including chan
 
 ## [3.0.0] - \<date\>
 
+This release contains breaking changes. The first section of
+[README.md](README.md) lists them and says what to do.
+
 ### Added
 
 - The environment variable `DRYRUN` switches on a dry run: with `DRYRUN=true`,

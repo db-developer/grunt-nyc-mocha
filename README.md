@@ -87,8 +87,8 @@ options will be merged into tasklevel options, overwriting them.
 module.exports = function( grunt ) {
   grunt.initConfig({
     // among many others ...
-    nyc_mocha:{
-      options: { /*tasklevel options go here*/ }
+    nyc_mocha: {
+      options: { /* tasklevel options go here */ },
       target:  {
         src: "./src/test/**/*.spec.js", // test suites to run...
         options: { /* targetlevel options go here */ }
@@ -96,7 +96,7 @@ module.exports = function( grunt ) {
     }
   });
 
-  grunt.loadNpmTasks( "nyc_mocha" );
+  grunt.loadNpmTasks( "grunt-nyc-mocha" );
 
   grunt.registerTask( "default", [ "nyc_mocha:target" ]);
 }
@@ -112,7 +112,9 @@ Now you can split Gruntfile.js in multiple configuration files:
 
 ```javascript
 // extract from (a much cleaner) Gruntfile.js
-const configPath = ...? // this is where your config files reside
+const path       = require( "node:path" );
+
+const configPath = path.join( process.cwd(), ".config", "grunt" ); // this is where your config files reside
 const data       = { /* some properties, that can be passed on */ };
 
 module.exports = function( grunt ) {

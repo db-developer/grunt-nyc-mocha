@@ -47,8 +47,8 @@
 >  parameters; additional validation of the parameter content may be performed
 >  here in some cases.
 > 
->  Switches are passed with their value, e.g. `--check-coverage true`; only
->  `--all` is passed without one.
+>  Switches are passed with their value, e.g. `--all true`: nyc would take the
+>  path of mocha for a missing value, and read the options of mocha as its own.
 
 **Returns**: <code>Array.&lt;string&gt;</code> - A flat array of CLI arguments suitable for spawning NYC.  
 

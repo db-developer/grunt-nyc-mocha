@@ -24,6 +24,7 @@
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #139 test: some tests check the presence of an option, but not its value
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -399,6 +400,12 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect( args.filter(( arg ) => arg === "--all" ).length ).to.be( 1 );
           expect( args.indexOf( "--all" )).to.be.greaterThan( args.indexOf( opts.nyc.exec   ));
           expect( args.indexOf( "--all" )).to.be.lessThan(    args.indexOf( opts.mocha.exec ));
+      });
+      it( "should pass '--all' with the value 'true', so that nyc does not take the path of mocha for it (#171)", () => {
+          const opts         = options.getTaskOptions( env.task );
+                opts.nyc.all = true;
+          const { args }     = builder.toArgsImpl( env.grunt, env.task, opts );
+          expect( args[ args.indexOf( "--all" ) + 1 ]).to.be( "true" );
       });
       [ false, undefined, null ].forEach(( all ) => {
         it( `should not pass '--all' to nyc if options.nyc.all is ${ all }`, () => {

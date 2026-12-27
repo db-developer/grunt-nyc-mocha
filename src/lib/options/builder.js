@@ -20,6 +20,7 @@
  *  - #140 feat: src without a matching file runs the default tests of mocha
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -142,8 +143,8 @@ module.exports.nodeOptionsToArgs = function nodeOptionsToArgs( grunt, options ) 
  *  parameters; additional validation of the parameter content may be performed
  *  here in some cases.
  *
- *  Switches are passed with their value, e.g. `--check-coverage true`; only
- *  `--all` is passed without one.
+ *  Switches are passed with their value, e.g. `--all true`: nyc would take the
+ *  path of mocha for a missing value, and read the options of mocha as its own.
  *
  *  @param   {grunt}    grunt   - The active Grunt instance, used for optional logging.
  *  @param   {object}   options - An object containing NYC CLI options to convert.
@@ -253,9 +254,10 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
 
   /*
    *  NYC:  Set if nyc should instrument all files --all
+   *        Note: the value is required (#171)
    */
   if ( options.nyc.all === true ) {
-       args.push( STRINGS.OPTIONS_ALL );
+       args.push( STRINGS.OPTIONS_ALL, STRINGS.TRUE );
   }
 
   /*

@@ -17,6 +17,7 @@
  *  - the example of docs/options.md, read from the repository: it meets its own
  *    thresholds, also if a report already exists, and measures only the sources
  *  - coverage thresholds, with and without the option nyc.all
+ *  - options of mocha that nyc knows as well, with the option nyc.all
  *  - a relative working directory: the test files, the coverage, the ignore
  *    patterns of mocha and a test file whose name starts with '-'
  *  - patterns in 'src' without a file, and a target without 'src'
@@ -44,6 +45,7 @@
  *  - #166 docs: whether a dry run fails for patterns without a file is not defined
  *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -293,6 +295,20 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.status ).not.to.be( 0 );
       expect( result.output ).to.contain( TESTTITLE );
       expect( result.output ).to.contain( "ERROR: Coverage for lines (50%) does not meet global threshold (100%)" );
+    });
+
+    it( "Target 'alldot' with 'nyc.all' should succeed: nyc does not read the reporter of mocha (#171)", () => {
+      const result = runGrunt( cwd, "alldot" );
+      expect( result.output ).not.to.contain( "Cannot find module" );
+      expect( result.output ).to.contain( "1 passing" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'allexcl' with 'nyc.all' should fail: nyc measures the file that mocha excludes (#171)", () => {
+      const result = runGrunt( cwd, "allexcl" );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.output ).to.contain( "ERROR: Coverage for lines (50%) does not meet global threshold (100%)" );
+      expect( result.status ).not.to.be( 0 );
     });
 
     it( "Target 'failing' should fail with the failed test", () => {

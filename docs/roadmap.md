@@ -74,6 +74,9 @@ planned: they follow when a bug is fixed.
   `--expose-gc`, take effect with every supported version of mocha, not
   only from mocha 12 on
   ([#168](https://github.com/db-developer/grunt-nyc-mocha/issues/168)).
+- **`nyc.all` works together with options of mocha.** nyc no longer reads
+  the options in `mocha.opts` as its own
+  ([#171](https://github.com/db-developer/grunt-nyc-mocha/issues/171)).
 - **A corrected example.** The example in [the options](options.md#example)
   meets its own thresholds
   ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).

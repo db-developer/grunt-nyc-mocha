@@ -112,7 +112,7 @@ If an option is not set, nyc uses its configuration file or its own default. See
 | `nyc.exec` | a non-empty string | | path of the start script of nyc; default: the installed nyc |
 | `nyc.extensions` | an array of strings | `--extension` | file extensions to handle in addition to `.js` |
 | `nyc.includes` | an array of strings | `--include` | files and folders that are measured |
-| `nyc.opts` | an array of strings | | any other options of nyc, passed on unchanged |
+| `nyc.opts` | an array of strings | | any other options of nyc, passed on unchanged. Write a switch at the end of the list with its value, e.g. `--skip-full=true`: otherwise nyc takes the path of mocha for the value, and reads the options of mocha as its own |
 | `nyc.requires` | an array of strings | `--require` | modules to load before the tests, see [sourcemap support](sourcemapsupport.md) |
 | `nyc.sourcemap.create` | `true`, `false` | `--produce-source-map` | create source maps, see [sourcemap support](sourcemapsupport.md) |
 | `nyc.sourcemap.use` | `true`, `false` | `--source-map` | detect and use source maps, see [sourcemap support](sourcemapsupport.md) |

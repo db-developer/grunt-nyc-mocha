@@ -22,6 +22,7 @@
  */
 "use strict";
 
+const fs       = require( "node:fs"   );
 const nodeutil = require( "node:util" );
 
 /**
@@ -425,4 +426,52 @@ module.exports.isPlainObject = function isPlainObject( value ) {
        return false;
   }
   else return Object.getPrototypeOf( value ) === Object.prototype;
+}
+
+/**
+ *  Returns the error to report if the start of a process failed (#123).
+ *
+ *  Node.js reports a missing working directory as ENOENT of the command, not
+ *  of the directory. If `cwd` is the reason, the returned error names it and
+ *  keeps the original error in `cause`; any other error is returned unchanged.
+ *
+ *  @function module:grunt-nyc-mocha/utils.toSpawnError
+ *  @param   {Error}  error The error of the start
+ *  @param   {string} [cwd] The working directory of the process
+ *  @returns {Error}        A new error if `error` comes from the operating
+ *                          system (`syscall`) and `cwd` does not exist or is
+ *                          no directory; otherwise `error`
+ *  @throws  {TypeError}    If `error` is `null` or `undefined`
+ */
+module.exports.toSpawnError = function toSpawnError( error, cwd ) {
+  if (( ! error.syscall ) || ( typeof cwd !== "string" )) { return error; }
+  if ( ! fs.existsSync( cwd )) {
+       return new Error( `cwd: '${ cwd }' does not exist`, { cause: error });
+  }
+  if ( ! fs.statSync( cwd ).isDirectory()) {
+       return new Error( `cwd: '${ cwd }' is not a directory`, { cause: error });
+  }
+  return error;
+}
+
+/**
+ *  Returns the error to report if nyc and mocha were started, but failed (#123).
+ *
+ *  The message of Grunt is the captured output of stderr, which is always
+ *  empty here: the task runs with `stdio: "inherit"` or `"ignore"`. The
+ *  returned error names the command and the exit code or the signal that
+ *  ended the process, and keeps the original error in `cause`. The arguments
+ *  of the command are left out on purpose; `grunt --verbose` prints them.
+ *
+ *  @function module:grunt-nyc-mocha/utils.toExitError
+ *  @param   {Error}  error   The error of Grunt
+ *  @param   {Object} [child] The child process that `grunt.util.spawn` returned
+ *  @returns {Error}          A new error; `error` unchanged without `child`
+ *                            (Grunt did not find the command)
+ */
+module.exports.toExitError = function toExitError( error, child ) {
+  if ( ! child ) { return error; }
+  const reason = child.signalCode ? `was ended by signal ${ child.signalCode }`
+                                  : `failed with exit code ${ child.exitCode }`;
+  return new Error( `'nyc mocha' ${ reason }`, { cause: error });
 }

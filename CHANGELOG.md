@@ -88,6 +88,11 @@ This file records every change that affects users of the package, including chan
   the coverage can drop below your thresholds (#92)
 - `mocha.bail: false` no longer stops after the first failed test with
   mocha 12, and `mocha.bail: true` no longer causes a warning (#117)
+- If a run fails, the task names the exit code of nyc and mocha or the signal
+  that ended them; before, it printed only `Error`. If the run cannot be
+  started, for example because `cwd` does not exist, the task names the reason
+  and fails like any other task; before, Grunt ended at once, also with
+  `--force`, and could name the wrong file (#123)
 - The first usage example in the README runs: it loads `grunt-nyc-mocha` and
   has no syntax error (#94)
 

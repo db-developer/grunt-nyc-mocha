@@ -63,6 +63,8 @@ This file records every change that affects users of the package, including chan
 - `CHANGELOG.md` says what it records and which conventions it follows,
   and the section `[Unreleased]` lists all six kinds of change of Keep a
   Changelog (#47)
+- `AI.md` follows the current template: it lists GitHub Copilot and Ollama
+  among the AI tools and plugins used (#49)
 
 ### Deprecated
 

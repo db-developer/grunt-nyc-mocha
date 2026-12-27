@@ -7,16 +7,6 @@
 module.exports = function ( grunt, options ) {
   return {
 
-    test: {
-      command: 'mocha --colors "' + options.TESTDIR + '/**/*.spec.js"',
-      options: {
-        execOptions: {
-          cwd: process.cwd(),
-          maxBuffer: 1024 * 1024
-        }
-      }
-    },
-
     coverage: {
       command: [
         "npx nyc",

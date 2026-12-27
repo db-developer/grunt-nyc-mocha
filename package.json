@@ -16,7 +16,6 @@
   "scripts": {
     "all": "grunt all",
     "build": "grunt build",
-    "coverage": "grunt coverage",
     "test": "grunt test"
   },
   "keywords": [

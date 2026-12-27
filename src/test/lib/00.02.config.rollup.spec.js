@@ -13,8 +13,9 @@
  *  Issues:
  *  - #61 chore: check replacing grunt-rollup with grunt-call-rollup
  *  - #78 build: drop minifying and the source map of the bundle
+ *  - #126 docs: unify the file headers and remove outdated comments
  *
- *  © 2026, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Contributors: db-developer
@@ -76,7 +77,7 @@ describe( "00.02.config.rollup.spec.js", function () {
     it( "should bundle src/lib/index.js and keep the Node.js modules it uses external (#61)", function () {
         const bundle = loaded.options[ 0 ];
         expect( bundle.input ).to.be( "src/lib/index.js" );
-        expect( bundle.external ).to.eql([ "node:path", "node:util" ]);
+        expect( bundle.external ).to.eql([ "node:fs", "node:path", "node:util" ]);
     });
     it( "should use the plugin commonjs only (#78)", function () {
         // loadConfigFile adds the plugin "stdin" of Rollup's command line itself

@@ -2,15 +2,10 @@
 <br><a name="module_grunt-nyc-mocha/options/strings"></a>
 
 ## grunt-nyc-mocha/options/strings
-> lib/options/strings.js: grunt-nyc-mocha/options/strings
+> src/lib/options/strings.js: grunt-nyc-mocha
 > 
->  Internal implementation of constants used by the option
->  handling logic for grunt-nyc-mocha.
-> 
->  ⚠ This module is NOT part of the public API surface.
->  It may change at any time without semver guarantees.
-> 
->  External consumers MUST use `grunt-nyc-mocha/options` instead.
+>  Error messages and argument names used by the options modules.
+>  It is not part of the public interface and may change without notice.
 
 
 * [grunt-nyc-mocha/options/strings](#module_grunt-nyc-mocha/options/strings)

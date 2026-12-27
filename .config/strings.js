@@ -1,5 +1,5 @@
 /**
- *  © 2020, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  */
 
@@ -14,7 +14,6 @@ module.exports = {
   CALL_ROLLUP:  "call_rollup",
   CLEAN:        "clean",
   CONFIG:       "config",
-  CONF:         "config",
   COPY:         "copy",
   COVERAGE:     "coverage",
   CURRENT:      "current",
@@ -30,9 +29,7 @@ module.exports = {
   LIB:          "lib",
   LOWEST:       "lowest",
   MKDIR:        "mkdir",
-  NYCMOCHA:     "nyc_mocha",
   PACKAGE:      "package",
-  REPORTS:      "reports",
   ROLLUP:       "rollup",
   SCRIPTS:      "scripts",
   SHELL:        "shell",

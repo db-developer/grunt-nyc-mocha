@@ -12,18 +12,22 @@
  *  - the installed plugin: its files, 'main' and the public script
  *  - the peer dependencies: resolved inside the empty project, in the
  *    version of the stage
- *  - the README example, with its coverage report
+ *  - the README examples, read from the installed README, with the coverage
+ *    report
  *  - coverage thresholds, with and without the option nyc.all
- *  - a failing test, an invalid option and a missing target, with their
- *    messages
+ *  - a failing test, a missing working directory, an invalid option and a
+ *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests
  *
  *//*
  *  Issues:
  *  - #74 ci: test the packed plugin with the current and the lowest peer dependencies (test_package)
  *  - #76 build: the npm package contains docs/
+ *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
+ *  - #125 test: correct test titles, replace the async hooks and run the README examples
+ *  - #126 docs: unify the file headers and remove outdated comments
  *
- *  © 2026, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Contributors: db-developer
@@ -102,11 +106,38 @@ const STAGES = {
  *  @returns {{status: number, output: string}} exit code and the output
  */
 function runGrunt( cwd, target, dryrun ) {
+  return run( cwd, [ `nyc_mocha:${ target }` ], dryrun );
+}
+
+/**
+ *  Runs Grunt in an empty project, see runGrunt.
+ *
+ *  @param  {string}        cwd      the directory of the empty project
+ *  @param  {Array<string>} args     the arguments for Grunt
+ *  @param  {string}        [dryrun] the value of DRYRUN for the run; not set if omitted
+ *  @returns {{status: number, output: string}} exit code and the output
+ */
+function run( cwd, args, dryrun ) {
   const env = Object.fromEntries( Object.entries( process.env ).filter(([ key ]) => ! ENV_REMOVED.test( key )));
   if ( dryrun !== undefined ) { env.DRYRUN = dryrun; }
-  const result = spawnSync( process.execPath, [ "run.js", `nyc_mocha:${ target }` ],
-                            { cwd, env, encoding: "utf8" });
+  const result = spawnSync( process.execPath, [ "run.js", ...args ], { cwd, env, encoding: "utf8" });
   return { status: result.status, output: `${ result.stdout }${ result.stderr }` };
+}
+
+/**
+ *  Returns the JavaScript example of a README whose first line starts with a
+ *  comment.
+ *
+ *  @param  {string} readme  the content of the README
+ *  @param  {string} comment the start of the first line of the example
+ *  @returns {string} the code of the example
+ */
+function exampleOf( readme, comment ) {
+  const found = readme.replaceAll( "\r\n", "\n" ).split( "```javascript\n" ).slice( 1 )
+                      .map((    part ) => part.split( "\n```" )[ 0 ])
+                      .filter(( code ) => code.startsWith( comment ));
+  expect( found ).to.have.length( 1 );
+  return found[ 0 ];
 }
 
 for ( const [ stage, expected ] of Object.entries( STAGES )) {
@@ -144,8 +175,23 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       });
     }
 
-    it( "Target 'target' (README example) should run the test and write the report to 'dist/coverage/'", () => {
-      const result = runGrunt( cwd, "target" );
+    it( "README example of the raw usage should run the test as printed (#125)", () => {
+      const readme = fs.readFileSync( path.join( plugin, "README.md" ), "utf8" );
+      fs.writeFileSync( path.join( cwd, "Gruntfile.raw.js" ), exampleOf( readme, "// extract from Gruntfile.js" ));
+      const result = run( cwd, [ "--gruntfile", "Gruntfile.raw.js" ]);
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.status ).to.be( 0 );
+    });
+
+    // load-grunt-config and load-grunt-tasks are not installed in the empty
+    // project; Node.js finds those of this repository above it
+    it( "README example with 'load-grunt-config' should run the test and write the report to 'dist/coverage/' (#125)", () => {
+      const readme = fs.readFileSync( path.join( plugin, "README.md" ), "utf8" );
+      const config = path.join( cwd, ".config", "grunt" );
+      fs.mkdirSync( config, { recursive: true });
+      fs.writeFileSync( path.join( cwd, "Gruntfile.config.js" ), exampleOf( readme, "// extract from (a much cleaner) Gruntfile.js" ));
+      fs.writeFileSync( path.join( config, "nyc_mocha.js" ),     exampleOf( readme, "// extract from nyc_mocha.js" ));
+      const result = run( cwd, [ "--gruntfile", "Gruntfile.config.js" ]);
       expect( result.output ).to.contain( TESTTITLE );
       expect( result.status ).to.be( 0 );
       const report = fs.readFileSync( path.join( cwd, "dist", "coverage", "index.html" ), "utf8" );
@@ -171,6 +217,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "failing" );
       expect( result.status ).not.to.be( 0 );
       expect( result.output ).to.contain( "failed on purpose" );
+      expect( result.output ).to.contain( "'nyc mocha' failed with exit code 1" );
+    });
+
+    it( "Target 'nocwd' should fail with the message for the missing working directory (#123)", () => {
+      const result = runGrunt( cwd, "nocwd" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "cwd: 'does-not-exist' does not exist" );
+      expect( result.output ).to.contain( "Task \"nyc_mocha:nocwd\" failed" );
     });
 
     it( "Target 'failing' with DRYRUN=true should succeed without running the test", () => {

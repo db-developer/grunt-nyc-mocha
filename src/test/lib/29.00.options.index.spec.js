@@ -1,6 +1,32 @@
 /**
- *  © 2026, slashlib.org.
+ *  src/test/lib/29.00.options.index.spec.js: grunt-nyc-mocha
+ *
+ *  Tests of the module 'lib/options/index.js'.
+ *
+ *  Covers:
+ *  - exports
+ *  - function 'toArgs'
+ *  - parameters of function 'toArgs'
+ *  - returned value of function 'toArgs'
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #59 test: drop the pre-Node-16 error message and comment out console output in the tests
+ *  - #80 test: use explicit Promise chains instead of async tests
+ *  - #125 test: correct test titles, replace the async hooks and run the README examples
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 
@@ -9,8 +35,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const constants = require( "./00.00.constants" );
 
   let env;
-  before( async function () {
-    env = await constants.env;
+  before( function ( done ) {
+    constants.env.then(( value ) => { env = value; done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
   describe( "Testing exports of module 'lib/options'", () => {
@@ -60,7 +87,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).not.to.be.a( Promise );
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
-      it( "the returned Promise should resolve with an object", () => {
+      it( "should be an object with 'args' {array} and 'opts' {object}", () => {
           expect(() => {
             const value = options.toArgs( env.grunt, env.task );
             expect( value      ).to.be.an( "object" );

@@ -1,10 +1,20 @@
 /**
- *	lib/constants.js: grunt-nyc-mocha/constants
+ *  src/lib/constants.js: grunt-nyc-mocha
+ *
+ *  Name and description of the Grunt task. The name is public, the module is
+ *  not: it may change without notice.
  *
  *  @module grunt-nyc-mocha/constants
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

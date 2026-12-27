@@ -59,7 +59,7 @@ system boundaries.
 ### [nyc](https://istanbul.js.org/)
 
 Measures code coverage while mocha runs. The thresholds are 100 % for
-lines, statements, functions and branches, for all files together.
+lines, statements, functions and branches, for every single file.
 
 ### [rollup.js](https://rollupjs.org/)
 

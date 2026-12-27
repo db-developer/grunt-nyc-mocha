@@ -2,15 +2,10 @@
 <br><a name="module_grunt-nyc-mocha"></a>
 
 ## grunt-nyc-mocha
-> lib/index.js: grunt-nyc-mocha
+> src/lib/index.js: grunt-nyc-mocha
 > 
->  Public API of the grunt-nyc-mocha package.
-> 
->  Consumers MUST depend on this module path 
->  instead of internal implementation files.
-> 
->  The underlying implementation is intentionally 
->  encapsulated and may change without notice.
+>  Entry module of the bundle, loaded by `tasks/tasks.js`: registers the task
+>  `nyc_mocha`. It is not part of the public interface and may change without notice.
 
 
 * [grunt-nyc-mocha](#module_grunt-nyc-mocha)

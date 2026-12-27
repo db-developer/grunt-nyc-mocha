@@ -1,17 +1,40 @@
 /**
- *  © 2026, slashlib.org.
+ *  src/test/lib/00.01.initial.spec.js: grunt-nyc-mocha
  *
- *  Initial tests - to be run in advance to any other test.
+ *  Initial tests, run before any other test.
  *
- */ // use nodes default assertions
+ *  Covers:
+ *  - prerequisites: the assertion library is available
+ *  - the content of build/ (#76)
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #5 Lint the whole code base with separate ESLint config sections
+ *  - #76 build: the npm package contains docs/
+ *  - #125 test: correct test titles, replace the async hooks and run the README examples
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+"use strict";
+
+// use nodes default assertions
 const assert = require( "assert"    );
 const path   = require( "node:path" );
 
 describe( `${ path.relative( process.cwd(), __filename )}`, () => {
   const constants = require( "./00.00.constants" );
 
-  before( async function () {
-    await constants.env;
+  before( function ( done ) {
+    constants.env.then(() => { done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
   describe( "Testing for prerequisites.", () => {

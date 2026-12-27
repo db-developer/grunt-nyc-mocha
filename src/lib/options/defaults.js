@@ -1,18 +1,21 @@
 /**
- *	lib/options/defaults.js: grunt-nyc-mocha/options/defaults
+ *  src/lib/options/defaults.js: grunt-nyc-mocha
  *
- *  Internal implementation of the default options logic 
- *  for grunt-nyc-mocha.
- *
- *  ⚠ This module is NOT part of the public API surface.
- *  It may change at any time without semver guarantees.
- *
- *  External consumers MUST use `grunt-nyc-mocha/options` instead.
+ *  The default values of the options.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/options/defaults
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #93 fix: the documented option node.opts has no effect, the code reads node.options
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -21,8 +24,6 @@
 
 /**
  *  Returns default settings for basic mocha options.
- *  TODO: Add supported mocha version to this comment, so developers
- *        can decide which options must be passed directly.
  *
  *  @return {object} default settings for basic mocha options.
  */
@@ -83,8 +84,6 @@ module.exports.getNYCSourcemapOptions = function getNYCSourcemapOptions() {
 
 /**
  *  Returns default settings for basic nyc options.
- *  TODO: Add supported nyc version to this comment, so developers
- *        can decide which options must be passed directly.
  *
  *  @return {object} default settings for basic nyc options.
  */

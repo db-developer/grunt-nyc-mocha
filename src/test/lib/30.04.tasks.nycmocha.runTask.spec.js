@@ -1,19 +1,43 @@
 /**
- *  © 2026, slashtasks.org.
+ *  src/test/lib/30.04.tasks.nycmocha.runTask.spec.js: grunt-nyc-mocha
+ *
+ *  Tests of the module 'lib/tasks/nycmocha.js'.
+ *
+ *  Covers:
+ *  - exports
+ *  - function 'runTask'
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #59 test: drop the pre-Node-16 error message and comment out console output in the tests
+ *  - #125 test: correct test titles, replace the async hooks and run the README examples
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 
-describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/task/nycmocha.js'`, () => {
+describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/tasks/nycmocha.js'`, () => {
   const nycmocha  = require( "../../lib/tasks/nycmocha" );
   const constants = require( "./00.00.constants" );
 
   let env;
-  before( async function () {
-    env = await constants.env;
+  before( function ( done ) {
+    constants.env.then(( value ) => { env = value; done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
-  describe( "Testing exports of module 'lib/task/nycmocha'", () => {
+  describe( "Testing exports of module 'lib/tasks/nycmocha'", () => {
     it( "Function 'runTask' should exist", () => {
         expect( nycmocha.runTask ).not.to.be( undefined  );
         expect( nycmocha.runTask ).not.to.be( null       );
@@ -21,7 +45,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
     });
   });
 
-  describe( "Testing function 'runTask' of module 'lib/task/nycmocha'", () => {
+  describe( "Testing function 'runTask' of module 'lib/tasks/nycmocha'", () => {
     it( "should be callable without parameters but get rejected", ( done ) => {
         const errmsg = "Function 'toArgs': missing parameter 'task'.";
         expect(() => { nycmocha.runTask()

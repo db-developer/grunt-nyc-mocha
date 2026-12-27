@@ -1,27 +1,35 @@
 /**
- *	lib/utils.js: grunt-nyc-mocha/utils
+ *  src/lib/utils.js: grunt-nyc-mocha
  *
- *  Shared internal helper utilities.
- *
- *  This module intentionally groups a few small helper functions that
- *  are used across the plugin. Splitting them into separate modules
- *  would add unnecessary structure for a codebase of this size, so
- *  they are consolidated here to keep the implementation simple.
- *
- *  This module is **internal implementation detail** and is **not part
- *  of the public API surface**. Its structure and exported helpers may
- *  change without notice.
+ *  Helper functions of the options and tasks modules: checks of option values,
+ *  the paths of nyc and mocha, and the errors of a failed start or run.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/utils
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #3 Mocha 12 is not found: bin/_mocha no longer exists
+ *  - #50 Check the option handling against the shared option rules
+ *  - #58 docs: link TAG_NAME in the doc comment of ERROR_MISSING_CALLBACK by name path
+ *  - #95 docs: the option quiet is not documented
+ *  - #111 feat!: invalid option values make the task fail
+ *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
+ *  - #124 test: check the coverage per file and test the messages for a missing mocha or nyc
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 "use strict";
 
+const fs       = require( "node:fs"   );
 const nodeutil = require( "node:util" );
 
 /**
@@ -273,12 +281,10 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *  Notes:
  *   - Error handling is intentionally delegated to the calling Grunt
  *     task or higher-level orchestration logic.
- *   - The `grunt` parameter is currently unused but retained for API
- *     consistency with other helper utilities and may be used in the
- *     future for logging or diagnostic output.
  *
  *  @function module:grunt-nyc-mocha/utils.getMochaPath
- *  @param   {Object} grunt - The active Grunt instance. Currently unused.
+ *  @param   {function(string): string} [resolve] - Resolves a module specifier;
+ *                    defaults to `require.resolve`.
  *
  *  @returns {string} The absolute filesystem path to the resolved Mocha
  *                    executable start script.
@@ -287,10 +293,10 @@ module.exports.forEachOption = function forEachOption( grunt, options, name, cal
  *                    not installed or not available in the current module
  *                    resolution context.
  *
- *//* eslint-disable-next-line no-unused-vars */
-module.exports.getMochaPath = function getMochaPath( grunt ) {
-  try { return module.exports.resolveFirst( PATHS_BIN_MOCHA )}
-  catch( error ) { /* istanbul ignore next */
+ */
+module.exports.getMochaPath = function getMochaPath( resolve ) {
+  try { return module.exports.resolveFirst( PATHS_BIN_MOCHA, resolve )}
+  catch( error ) {
     throw new Error( ERROR_PEER_DEPENDENCY_MOCHA, { cause: error });
   }
 }
@@ -351,12 +357,10 @@ module.exports.resolveFirst = function resolveFirst( specifiers, resolve ) {
  *  Note:
  *   - Error handling is intentionally delegated to the calling Grunt
  *     task or higher-level orchestration logic.
- *   - The `grunt` parameter is currently unused but kept for interface
- *     consistency with other utility helpers and may be used in the
- *     future for logging or diagnostic output.
  *
  *  @function module:grunt-nyc-mocha/utils.getNYCPath
- *  @param   {Object} grunt - The active Grunt instance. Currently unused.
+ *  @param   {function(string): string} [resolve] - Resolves a module specifier;
+ *                    defaults to `require.resolve`.
  *  @returns {string} The absolute filesystem path to the resolved `nyc`
  *                    executable start script.
  *  @throws  {Error}  Thrown if the `nyc` executable cannot be resolved.
@@ -364,10 +368,10 @@ module.exports.resolveFirst = function resolveFirst( specifiers, resolve ) {
  *                    not installed or not accessible from the current 
  *                    module resolution context.
  * 
- *//* eslint-disable-next-line no-unused-vars */
-module.exports.getNYCPath = function getNYCPath( grunt ) {
-  try { return require.resolve( PATH_BIN_NYC )}
-  catch( error ) { /* istanbul ignore next */
+ */
+module.exports.getNYCPath = function getNYCPath( resolve ) {
+  try { return module.exports.resolveFirst([ PATH_BIN_NYC ], resolve )}
+  catch( error ) {
     throw new Error( ERROR_PEER_DEPENDENCY_NYC, { cause: error });
   }
 }
@@ -425,4 +429,52 @@ module.exports.isPlainObject = function isPlainObject( value ) {
        return false;
   }
   else return Object.getPrototypeOf( value ) === Object.prototype;
+}
+
+/**
+ *  Returns the error to report if the start of a process failed (#123).
+ *
+ *  Node.js reports a missing working directory as ENOENT of the command, not
+ *  of the directory. If `cwd` is the reason, the returned error names it and
+ *  keeps the original error in `cause`; any other error is returned unchanged.
+ *
+ *  @function module:grunt-nyc-mocha/utils.toSpawnError
+ *  @param   {Error}  error The error of the start
+ *  @param   {string} [cwd] The working directory of the process
+ *  @returns {Error}        A new error if `error` comes from the operating
+ *                          system (`syscall`) and `cwd` does not exist or is
+ *                          no directory; otherwise `error`
+ *  @throws  {TypeError}    If `error` is `null` or `undefined`
+ */
+module.exports.toSpawnError = function toSpawnError( error, cwd ) {
+  if (( ! error.syscall ) || ( typeof cwd !== "string" )) { return error; }
+  if ( ! fs.existsSync( cwd )) {
+       return new Error( `cwd: '${ cwd }' does not exist`, { cause: error });
+  }
+  if ( ! fs.statSync( cwd ).isDirectory()) {
+       return new Error( `cwd: '${ cwd }' is not a directory`, { cause: error });
+  }
+  return error;
+}
+
+/**
+ *  Returns the error to report if nyc and mocha were started, but failed (#123).
+ *
+ *  The message of Grunt is the captured output of stderr, which is always
+ *  empty here: the task runs with `stdio: "inherit"` or `"ignore"`. The
+ *  returned error names the command and the exit code or the signal that
+ *  ended the process, and keeps the original error in `cause`. The arguments
+ *  of the command are left out on purpose; `grunt --verbose` prints them.
+ *
+ *  @function module:grunt-nyc-mocha/utils.toExitError
+ *  @param   {Error}  error   The error of Grunt
+ *  @param   {Object} [child] The child process that `grunt.util.spawn` returned
+ *  @returns {Error}          A new error; `error` unchanged without `child`
+ *                            (Grunt did not find the command)
+ */
+module.exports.toExitError = function toExitError( error, child ) {
+  if ( ! child ) { return error; }
+  const reason = child.signalCode ? `was ended by signal ${ child.signalCode }`
+                                  : `failed with exit code ${ child.exitCode }`;
+  return new Error( `'nyc mocha' ${ reason }`, { cause: error });
 }

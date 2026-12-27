@@ -37,7 +37,7 @@ through `grunt.util.spawn`. The options are described in
   runs it with this configuration to get a real Grunt task object. Do not
   change it.
 - Rollup bundles `src/lib/index.js` into `build/lib/index.js` (CommonJS,
-  not minified, no source map; `node:path` and `node:util` stay external: a
+  not minified, no source map; `node:fs`, `node:path` and `node:util` stay external: a
   new Node.js built-in in `src/lib/` needs an entry under `external` in
   `.config/rollup/rollup.config.cjs`). The task `call_rollup` of
   `grunt-call-rollup` runs it with this file; the input and output file come
@@ -61,7 +61,7 @@ Node.js 24 or later is required.
 - `npx grunt test`: `check_outdated`, ESLint, `clean` (removes `build/`,
   `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz`), `mkdir`, `copy:test`,
   then nyc with mocha on `src/test/lib/**/*.spec.js` (`shell:coverage`); the
-  thresholds of 100 % apply to all files together. It is the one test run,
+  thresholds of 100 % apply to every single file. It is the one test run,
   with lint and coverage.
 - The test run starts nyc and mocha through grunt-shell, because the plugin
   does not test itself with its own task.

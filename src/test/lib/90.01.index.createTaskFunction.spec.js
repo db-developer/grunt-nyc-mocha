@@ -1,6 +1,30 @@
 /**
- *  © 2026, slashlib.org.
+ *  src/test/lib/90.01.index.createTaskFunction.spec.js: grunt-nyc-mocha
+ *
+ *  Tests of the module 'lib/index.js'.
+ *
+ *  Covers:
+ *  - exports
+ *  - parameters of function 'createTaskFunction' (null/undefined)
+ *  - function 'createTaskFunction'
+ *  - function 'registerMultiTask'
+ *
+ *//*
+ *  Issues:
+ *  - #1 1.3.0 marks nyc_mocha tasks complete before the spawned test process finishes
+ *  - #80 test: use explicit Promise chains instead of async tests
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect     = require( "expect.js"  );
 const path       = require( "node:path"  );
 const proxyquire = require( "proxyquire" );

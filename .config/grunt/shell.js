@@ -1,5 +1,5 @@
 /**
- *  © 2026, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  */
 
@@ -19,6 +19,7 @@ module.exports = function ( grunt, options ) {
         "--exclude=.config/**/*.cjs",
         "--exclude=src/test/**/*.js",
         "--check-coverage",
+        "--per-file",
         "--lines=100",
         "--statements=100",
         "--functions=100",

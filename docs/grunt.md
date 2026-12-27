@@ -40,7 +40,7 @@ The code is tested with [mocha](https://mochajs.org/),
 The tests are located in `src/test/lib/`. Run them with `npx grunt test`.
 They need network access, because `check_outdated` asks the npm registry
 for the latest versions. The coverage thresholds are 100 % for lines,
-statements, functions and branches, for all files together. The report is
+statements, functions and branches, for every single file. The report is
 written to `dist/coverage/`.
 
 The test run starts nyc and mocha with `grunt-shell` (`shell:coverage`),
@@ -86,9 +86,9 @@ empty project and runs the tests in `src/test/package/` there:
 
 The tests check the files of the installed plugin, and that `grunt`, `mocha`
 and `nyc` resolve in the expected versions. Then they run the plugin through
-Grunt, with real runs of nyc and mocha: the example of the README, coverage
-thresholds with and without `nyc.all`, a failing test, `DRYRUN`, an invalid
-option value and a target that does not exist. mocha runs these tests through
+Grunt, with real runs of nyc and mocha: the examples of the README, coverage
+thresholds with and without `nyc.all`, a failing test, a missing working
+directory, `DRYRUN`, an invalid option value and a target that does not exist. mocha runs these tests through
 `shell:package`, without coverage. The task needs network access.
 
 The CI and the release workflow run `test_package` after the build; a release

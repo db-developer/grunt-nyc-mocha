@@ -1,6 +1,30 @@
 /**
- *  © 2026, slashlib.org.
+ *  src/test/lib/22.05.options.options.getDryrun.spec.js: grunt-nyc-mocha
+ *
+ *  Tests of the module 'lib/options/options.js'.
+ *
+ *  Covers:
+ *  - exports
+ *  - function 'getDryrun'
+ *  - 'dryrun' of the options returned by 'getTaskOptions'
+ *
+ *//*
+ *  Issues:
+ *  - #77 feat: switch on dryrun with the environment variable DRYRUN
+ *  - #86 docs: the versioning rule does not cover environment variables
+ *  - #125 test: correct test titles, replace the async hooks and run the README examples
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 const { inspect } = require( "node:util" );
@@ -10,9 +34,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const constants = require( "./00.00.constants" );
 
   let saved;
-  before( async function () {
-    await constants.env;
-    saved = process.env.DRYRUN;
+  before( function ( done ) {
+    constants.env.then(() => { saved = process.env.DRYRUN; done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
   const setenv = ( value ) => {

@@ -1,18 +1,21 @@
 /**
- *	lib/tasks/nycmocha.js: grunt-nyc-mocha
+ *  src/lib/tasks/nycmocha.js: grunt-nyc-mocha
  *
- *  Internal implementation for running the grunt-nyc-mocha
- *  plugin task.
- *
- *  ⚠ This module is NOT part of the public API surface.
- *  It may change at any time without semver guarantees.
- *
- *  External consumers MUST use `grunt-nyc-mocha/tasks` instead.
+ *  Runs the task `nyc_mocha`: starts node with nyc and mocha.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/tasks/nycmocha
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -20,6 +23,7 @@
 "use strict";
 
 const options = require( "../options" );
+const utils   = require( "../utils"   );
 
 /**
  *  @constant {string}
@@ -103,27 +107,38 @@ module.exports.execute = async function execute( grunt, task, obj ) {
 
 /**
  *  Promisification of grunts spawn functionality.
- * 
- *  @param  {grunt}      grunt 
- *  @param  {grunt.task} task 
- *  @param  {Object}     obj   - wrapper for options and arguments.
- *  @param  {string}     cmd 
- *  @param  {string}     args 
- *  @param  {*}          opts 
- * 
+ *
+ *  @param   {grunt}         grunt  The Grunt runtime
+ *  @param   {grunt.task}    task   The current Grunt task
+ *  @param   {Object}        obj    Wrapper for options and arguments; gets the
+ *                                  result of Grunt in `result`
+ *  @param   {string}        cmd    The executable to run
+ *  @param   {Array<string>} args   The arguments of the executable
+ *  @param   {Object}        [opts] Options of the process (`cwd`, `env`, `stdio`)
+ *  @returns {Promise<Object>}      Resolves with `obj`; rejects with an Error if
+ *                                  the process cannot be started or fails. The
+ *                                  message names `cwd` if it does not exist or is
+ *                                  not a directory, and the exit code or the
+ *                                  signal if the run fails (#123)
  */
-module.exports.spawn = async function spawn( grunt, task, obj, cmd, args, opts ) {
+module.exports.spawn = function spawn( grunt, task, obj, cmd, args, opts ) {
   return new Promise(( resolve, reject ) => {
-      grunt.util.spawn({ cmd, args, opts }, ( error, result ) => {
+    const fail = ( error ) => { reject( utils.toSpawnError( error, opts?.cwd )); };
+    let   child; // stays undefined if Grunt calls back before 'spawn' returns
+    try {
+      child = grunt.util.spawn({ cmd, args, opts }, ( error, result ) => {
         if ( ! error ) {
              obj.result = result;
              resolve( obj );
         }
-        else reject( error );
+        else reject( utils.toExitError( error, child ));
       });
+      // Grunt does not handle this event; there is no child if it did not find the command
+      child?.on( "error", fail );
+    }
+    catch( error ) { fail( error ); }
   });
 }
-
 /**
  *  Run the nyc mocha task.
  *

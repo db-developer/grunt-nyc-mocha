@@ -1,6 +1,28 @@
 /**
- *  © 2026, slashlib.org.
+ *  src/test/lib/02.06.utils.resolveFirst.spec.js: grunt-nyc-mocha
+ *
+ *  Tests of the module 'lib/utils.js'.
+ *
+ *  Covers:
+ *  - exports
+ *  - parameters of function 'resolveFirst' (null/undefined)
+ *  - function 'resolveFirst'
+ *
+ *//*
+ *  Issues:
+ *  - #3 Mocha 12 is not found: bin/_mocha no longer exists
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 

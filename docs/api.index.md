@@ -12,7 +12,7 @@
     * [.TASKNAME](api.md/constants.md#module_grunt-nyc-mocha/constants.TASKNAME) : <code>string</code>
     * [.TASKDESCRIPTION](api.md/constants.md#module_grunt-nyc-mocha/constants.TASKDESCRIPTION) : <code>string</code>
 * [grunt-nyc-mocha/options](api.md/options/index.md#module_grunt-nyc-mocha/options)
-    * [.toArgs(grunt, task)](api.md/options/index.md#module_grunt-nyc-mocha/options.toArgs) ⇒
+    * [.toArgs(grunt, task)](api.md/options/index.md#module_grunt-nyc-mocha/options.toArgs) ⇒ <code>Object</code>
 * [grunt-nyc-mocha/options/builder](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder)
     * [.nodeOptionsToArgs(grunt, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.nodeOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
     * [.nycOptionsToArgs(grunt, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.nycOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
@@ -77,7 +77,7 @@
 * [grunt-nyc-mocha/tasks/nycmocha](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha)
     * [.getMissingMessage(propertyname)](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.getMissingMessage) ⇒ <code>string</code>
     * [.execute(grunt, task, obj)](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.execute)
-    * [.spawn(grunt, task, obj, cmd, args, opts)](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.spawn)
+    * [.spawn(grunt, task, obj, cmd, args, [opts])](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.spawn) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.runTask()](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.runTask) ⇒ <code>Promise</code>
 * [grunt-nyc-mocha/utils](api.md/utils.md#module_grunt-nyc-mocha/utils)
     * _static_
@@ -87,11 +87,13 @@
         * [.object([value], path)](api.md/utils.md#module_grunt-nyc-mocha/utils.object) ⇒ <code>Object</code>
         * [.take(source, prefix, defaults, schema)](api.md/utils.md#module_grunt-nyc-mocha/utils.take) ⇒ <code>Object</code>
         * [.forEachOption(grunt, options, name, callback)](api.md/utils.md#module_grunt-nyc-mocha/utils.forEachOption)
-        * [.getMochaPath(grunt)](api.md/utils.md#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
+        * [.getMochaPath([resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
         * [.resolveFirst(specifiers, [resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.resolveFirst) ⇒ <code>string</code>
-        * [.getNYCPath(grunt)](api.md/utils.md#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
+        * [.getNYCPath([resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.getNYCPath) ⇒ <code>string</code>
         * [.isArray(value, name)](api.md/utils.md#module_grunt-nyc-mocha/utils.isArray) ⇒ <code>boolean</code>
         * [.isPlainObject(value)](api.md/utils.md#module_grunt-nyc-mocha/utils.isPlainObject) ⇒ <code>boolean</code>
+        * [.toSpawnError(error, [cwd])](api.md/utils.md#module_grunt-nyc-mocha/utils.toSpawnError) ⇒ <code>Error</code>
+        * [.toExitError(error, [child])](api.md/utils.md#module_grunt-nyc-mocha/utils.toExitError) ⇒ <code>Error</code>
     * _inner_
         * [~FUNCTION](api.md/utils.md#module_grunt-nyc-mocha/utils..FUNCTION) : <code>string</code>
         * [~TAG_NAME](api.md/utils.md#module_grunt-nyc-mocha/utils..TAG_NAME) : <code>string</code>

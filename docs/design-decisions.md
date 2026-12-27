@@ -283,6 +283,26 @@ keep working with 3.0.0.
 **Consequences:** `false` never makes the task fail. The deviation from the
 shared rules is intended.
 
+### Unknown options are ignored with a warning
+
+**Context:** The Grunt plugins share their rules for option values: an
+option the task does not know is ignored without a message. In this plugin,
+a typing error such as `nyc.include` instead of `nyc.includes` then drops a
+filter or a threshold, and the run still succeeds. nyc and mocha cannot
+report it, because the task does not pass the option on.
+
+**Decision:** This plugin ignores unknown options as well, but logs a
+warning that names them (see [option values](options.md#option-values)).
+This stays a warning; the task does not fail.
+
+**Reason:** The names of the options are those of this plugin, not of nyc or
+mocha, so only the task can notice the error. A warning shows it without
+breaking a configuration that works.
+
+**Consequences:** The deviation from the shared rules is intended. The
+entries of `node.opts`, `nyc.opts` and `mocha.opts` are not checked: they are
+passed on unchanged, and Node.js, nyc and mocha decide about them.
+
 <!-- addendum end -->
 
 ## Feedback

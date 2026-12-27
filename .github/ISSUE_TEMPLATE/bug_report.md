@@ -34,6 +34,8 @@ Output of `npx grunt <task>:<target> --verbose`:
 
 - Plugin version:
 - Grunt version (`npx grunt --version`):
+- nyc version (`npx nyc --version`):
+- mocha version (`npx mocha --version`):
 - Node.js version (`node --version`):
 - Operating system:
 

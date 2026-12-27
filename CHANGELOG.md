@@ -32,6 +32,12 @@ This file records every change that affects users of the package, including chan
 
 ## [3.1.0] - \<date\>
 
+### Added
+
+- If only some of the patterns in `src` match no file, the task logs a warning
+  that names them, e.g. a pattern with a typing error. The tests of the other
+  patterns run as before (#153)
+
 ### Changed
 
 - The README, section "versioning", classifies bug fixes that restore

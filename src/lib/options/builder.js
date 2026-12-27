@@ -18,6 +18,7 @@
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -40,6 +41,53 @@ const utils    = require( "../utils"  );
  */
 const _MSG_NO_TEST_FILES = "so mocha decides which tests run. "
                          + "This is deprecated: from version 4.0.0 on, the task fails.";
+
+/**
+ *  The end of the message for patterns that match no file, while others match (#153).
+ *
+ *  @ignore
+ */
+const _MSG_OTHER_PATTERNS = "The tests of the other patterns run.";
+
+/**
+ *  Joins patterns for a message, each one in quotes.
+ *
+ *  @ignore
+ */
+const _quote = ( patterns ) => patterns.map(( pattern ) => `'${ pattern }'` ).join( ", " );
+
+/**
+ *  Returns the entries of a target that name test files, in all ways to write
+ *  the files of a Grunt target. They are read from the configuration of the
+ *  target: `task.files` is empty if a pattern with `expand` matches no file.
+ *
+ *  @ignore
+ *  @param   {grunt.task} task - The current Grunt task object.
+ *  @returns {Array<{ patterns: string[], options: object }>} The patterns of each entry
+ *           and the options that Grunt uses to find their files, e.g. `cwd`.
+ */
+function _getSources( task ) {
+  const data    = task?.data;
+  const isEntry = ( value ) => "src" in value || "dest" in value;
+  const source  = ( src, options = { }) => ({
+    patterns: [ src ].flat( Infinity ).filter(( pattern ) => typeof pattern === "string" ),
+    options
+  });
+
+  if ( ! utils.isPlainObject( data )) {
+       return [ source( data )];
+  }
+
+  const entries = isEntry( data ) ? [ data ] : [ data.files ].flat( Infinity );
+  return entries.filter(( entry ) => utils.isPlainObject( entry )).flatMap(( entry ) => {
+    if ( ! isEntry( entry )) {
+         return Object.values( entry ).map(( src ) => source( src ));
+    }
+    const options = { ...entry };
+    [ "src", "dest", "options" ].forEach(( name ) => { delete options[ name ]; });
+    return [ source( entry.src, options )];
+  });
+}
 
 /**
  *  Converts a set of Node.js options into a flat array of CLI arguments.
@@ -326,28 +374,36 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
 }
 
 /**
- *  Returns the patterns that a target names for its test files, in all ways to
- *  write the files of a Grunt target. They are read from the configuration of
- *  the target: `task.files` is empty if a pattern with `expand` matches no file.
+ *  Returns the patterns that a target names for its test files.
  *
  *  @param   {grunt.task} task - The current Grunt task object.
  *  @returns {string[]} The patterns; empty if the target names none.
  */
 module.exports.getPatterns = function getPatterns( task ) {
-  const data    = task?.data;
-  const isEntry = ( value ) => "src" in value || "dest" in value;
+  return _getSources( task ).flatMap(({ patterns }) => patterns );
+}
 
-  let   sources;
-  if ( ! utils.isPlainObject( data )) {
-       sources = [ data ];
-  }
-  else {
-       const entries = isEntry( data ) ? [ data ] : [ data.files ].flat( Infinity );
-       sources = entries.filter(( entry ) => utils.isPlainObject( entry ))
-                        .map((    entry ) => isEntry( entry ) ? entry.src : Object.values( entry ));
+/**
+ *  Returns the patterns of a target that match no file on their own (#153).
+ *  Every pattern is expanded by Grunt with the options of its entry, in the same
+ *  way as for the task. Patterns that exclude files (`!…`) are left out.
+ *
+ *  @param   {grunt}      grunt - The active Grunt instance, which finds the files.
+ *  @param   {grunt.task} task  - The current Grunt task object.
+ *  @returns {string[]} The patterns without a file, each one once.
+ *  @throws  {Error} Throws if `grunt` is missing.
+ */
+module.exports.getUnmatchedPatterns = function getUnmatchedPatterns( grunt, task ) {
+  if ( ! grunt ) {
+       throw new Error( STRINGS.ERROR_MSG_MISSING_GRUNT );
   }
 
-  return sources.flat( Infinity ).filter(( pattern ) => typeof pattern === "string" );
+  const unmatched = _getSources( task ).flatMap(({ patterns, options }) => {
+    return patterns.filter(( pattern ) => ! pattern.startsWith( "!" )
+                                       && grunt.file.expand( options, pattern ).length === 0 );
+  });
+
+  return [ ...new Set( unmatched )];
 }
 
 /**
@@ -362,7 +418,8 @@ module.exports.getPatterns = function getPatterns( task ) {
  *  `options.cwd` is another directory, they are passed with absolute paths.
  *
  *  If the patterns of the target match no file, mocha gets no test file and
- *  decides itself which tests run. This is deprecated and logged (#140).
+ *  decides itself which tests run. This is deprecated and logged (#140). If
+ *  only some of the patterns match no file, these are logged as well (#153).
  *
  *  @param   {grunt}      grunt   - The active Grunt instance, used for optional logging.
  *  @param   {grunt.task} task    - The current Grunt task object containing file info.
@@ -389,10 +446,16 @@ module.exports.toArgsImpl = function toArgsImpl( grunt, task, options ) {
   const args     = [ ...nodeargs, ...nycargs, ...mochargs ];
   const retval   = { args, opts: options };
 
+  const patterns = module.exports.getPatterns( task );
   if ( task.filesSrc.length === 0 ) {
-       const patterns = module.exports.getPatterns( task ).map(( pattern ) => `'${ pattern }'` );
        if ( patterns.length > 0 ) {
-            grunt.log.writeln( `Warning: no file matches ${ patterns.join( ", " )} in 'src', ${ _MSG_NO_TEST_FILES }` );
+            grunt.log.writeln( `Warning: no file matches ${ _quote( patterns )} in 'src', ${ _MSG_NO_TEST_FILES }` );
+       }
+  }
+  else if ( patterns.length > 1 ) { // a single pattern has matched the files
+       const unmatched = module.exports.getUnmatchedPatterns( grunt, task );
+       if ( unmatched.length > 0 ) {
+            grunt.log.writeln( `Warning: no file matches ${ _quote( unmatched )} in 'src'. ${ _MSG_OTHER_PATTERNS }` );
        }
   }
 

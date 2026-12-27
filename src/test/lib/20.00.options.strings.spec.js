@@ -8,8 +8,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const strings   = require( "../../lib/options/strings" );
   const constants = require( "./00.00.constants" );
 
-  before( async function () {
-    await constants.env;
+  before( function ( done ) {
+    constants.env.then(() => { done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
   describe( "Testing module 'lib/options/strings'", () => {

@@ -8,12 +8,13 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   const utils     = require( "../../lib/utils" );
   const constants = require( "./00.00.constants" );
 
-  before( async function () {
-    await constants.env;
+  before( function ( done ) {
+    constants.env.then(() => { done(); })
+                 .catch(( error ) => { done( error ); });
   });
 
-  describe( "Testing exports of module 'lib'", () => {
-    it( "Function 'iterate' should exist", () => {
+  describe( "Testing exports of module 'lib/utils'", () => {
+    it( "Function 'forEachOption' should exist", () => {
         expect( utils.forEachOption ).not.to.be( undefined  );
         expect( utils.forEachOption ).not.to.be( null       );
         expect( utils.forEachOption ).to.be.a(   "function" );
@@ -33,7 +34,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect( utils.isArray       ).not.to.be( null       );
         expect( utils.isArray       ).to.be.a(   "function" );
     });
-    it( "Function 'isArray' should exist", () => {
+    it( "Function 'isPlainObject' should exist", () => {
         expect( utils.isPlainObject ).not.to.be( undefined  );
         expect( utils.isPlainObject ).not.to.be( null       );
         expect( utils.isPlainObject ).to.be.a(   "function" );

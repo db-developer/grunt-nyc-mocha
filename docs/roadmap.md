@@ -63,7 +63,8 @@ planned: they follow when a bug is fixed.
 - **The task names options it does not know.** Today it ignores them, so a
   typing error such as `nyc.include` instead of `nyc.includes` has no
   effect and no message. The task is to log the names of such options. The
-  run itself does not change, so existing configurations keep working.
+  run itself does not change, so existing configurations keep working
+  ([#147](https://github.com/db-developer/grunt-nyc-mocha/issues/147)).
 
 This release is meant to come before 4.0.0: once `node.options` is removed,
 it is an unknown option, and its name shows up in the log.
@@ -76,9 +77,11 @@ release has announced. Two are announced so far:
 - **Patterns in `src` that match no file make the task fail.** Deprecated
   since 3.1.0. To prepare, correct the patterns that the warning names, or
   leave `src` out if mocha is meant to choose the tests (see
-  [patterns without a file](options.md#patterns-without-a-file)).
+  [patterns without a file](options.md#patterns-without-a-file);
+  [#148](https://github.com/db-developer/grunt-nyc-mocha/issues/148)).
 - **The option `node.options` is removed.** Deprecated since 3.0.0. To
-  prepare, rename it to `node.opts`; the values stay the same.
+  prepare, rename it to `node.opts`; the values stay the same
+  ([#149](https://github.com/db-developer/grunt-nyc-mocha/issues/149)).
 
 ## Known limits
 

@@ -78,6 +78,10 @@ This file records every change that affects users of the package, including chan
   ignored without a message: a run with an invalid option of Node.js that passed
   until now can fail. `docs/options.md` says that `node.opts` applies only to the
   process of nyc, not to the tests (#168)
+- `node.exec` applies to the tests as well. Before, only nyc ran with this
+  Node.js, and the tests ran with the `node` found in `PATH`, without a message:
+  a run that passed until now can fail with the intended version. If `node.exec`
+  is set, `mocha.exec` must be the path of a script (#170)
 - With `nyc.all: true`, nyc read options in `mocha.opts` as its own: with
   `[ "--reporter", "dot" ]`, the task failed although all tests passed, and
   files named with `--exclude` were not measured. nyc now ignores the options

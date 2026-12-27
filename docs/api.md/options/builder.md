@@ -117,6 +117,10 @@
 >  `nycOptionsToArgs`, and `mochaOptionsToArgs`, then appends the test files
 >  at the end, as required by Mocha.
 > 
+>  nyc starts mocha in another process, by default with the `node` in `PATH`.
+>  If `options.node.exec` is set, its value is put in front of the path of
+>  mocha, so that the tests run with this Node.js as well (#170).
+> 
 >  Grunt finds the test files relative to its own working directory. If
 >  `options.cwd` is another directory, they are passed relative to it, because
 >  the ignore patterns of mocha refer to it as well (#169). Absolute paths stay

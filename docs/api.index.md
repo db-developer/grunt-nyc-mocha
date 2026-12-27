@@ -79,6 +79,11 @@
     * [.runTask()](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.runTask) ⇒ <code>Promise</code>
 * [grunt-nyc-mocha/utils](api.md/utils.md#module_grunt-nyc-mocha/utils)
     * _static_
+        * [.KINDS](api.md/utils.md#module_grunt-nyc-mocha/utils.KINDS) : <code>Object.&lt;string, {expected: string, test: function()}&gt;</code>
+        * [.invalid(path, expected, value)](api.md/utils.md#module_grunt-nyc-mocha/utils.invalid) ⇒ <code>TypeError</code>
+        * [.isUnset(value)](api.md/utils.md#module_grunt-nyc-mocha/utils.isUnset) ⇒ <code>boolean</code>
+        * [.object([value], path)](api.md/utils.md#module_grunt-nyc-mocha/utils.object) ⇒ <code>Object</code>
+        * [.take(source, prefix, defaults, schema)](api.md/utils.md#module_grunt-nyc-mocha/utils.take) ⇒ <code>Object</code>
         * [.forEachOption(grunt, options, name, callback)](api.md/utils.md#module_grunt-nyc-mocha/utils.forEachOption)
         * [.getMochaPath(grunt)](api.md/utils.md#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
         * [.resolveFirst(specifiers, [resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.resolveFirst) ⇒ <code>string</code>

@@ -20,6 +20,21 @@ All notable changes to this project will be documented in this file.
 
 ## [3.0.0] - \<date\>
 
+### Added
+
+- The option `quiet` is documented: it suppresses the output of nyc and
+  mocha (#95)
+
+### Changed
+
+- **Breaking:** An invalid option value makes the task fail, with a message
+  that names the option, the valid values and the value. Before, many of them
+  were ignored or converted: `mocha: { color: "false" }` switched colors on.
+  Numbers have to be numbers, so `timeout: "2000"` fails as well. `false`
+  still means "not set" (#50, #111)
+- **Breaking:** `0` is passed on as `mocha.timeout` and as a threshold in
+  `nyc.coverage`; before, nyc and mocha used their own default (#111)
+
 ### Fixed
 
 - **Breaking:** The option `nyc.all` is passed to nyc; before, it had no

@@ -18,6 +18,11 @@
 
 * [grunt-nyc-mocha/utils](#module_grunt-nyc-mocha/utils)
     * _static_
+        * [.KINDS](#module_grunt-nyc-mocha/utils.KINDS) : <code>Object.&lt;string, {expected: string, test: function()}&gt;</code>
+        * [.invalid(path, expected, value)](#module_grunt-nyc-mocha/utils.invalid) ⇒ <code>TypeError</code>
+        * [.isUnset(value)](#module_grunt-nyc-mocha/utils.isUnset) ⇒ <code>boolean</code>
+        * [.object([value], path)](#module_grunt-nyc-mocha/utils.object) ⇒ <code>Object</code>
+        * [.take(source, prefix, defaults, schema)](#module_grunt-nyc-mocha/utils.take) ⇒ <code>Object</code>
         * [.forEachOption(grunt, options, name, callback)](#module_grunt-nyc-mocha/utils.forEachOption)
         * [.getMochaPath(grunt)](#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
         * [.resolveFirst(specifiers, [resolve])](#module_grunt-nyc-mocha/utils.resolveFirst) ⇒ <code>string</code>
@@ -35,6 +40,89 @@
         * [~MSG_SPECIFIERS_EXPECTED](#module_grunt-nyc-mocha/utils..MSG_SPECIFIERS_EXPECTED) : <code>string</code>
         * [~PATHS_BIN_MOCHA](#module_grunt-nyc-mocha/utils..PATHS_BIN_MOCHA) : <code>Array.&lt;string&gt;</code>
         * [~PATH_BIN_NYC](#module_grunt-nyc-mocha/utils..PATH_BIN_NYC) : <code>string</code>
+
+
+<br><a name="module_grunt-nyc-mocha/utils.KINDS"></a>
+
+### grunt-nyc-mocha/utils.KINDS : <code>Object.&lt;string, {expected: string, test: function()}&gt;</code>
+> The kinds of option values (#111): for each kind the valid values, as the
+>  error message names them, and the test for them. `null` and `undefined`
+>  pass no test. `false`, which means "not set" for every kind but
+>  `boolean`, is handled by `take`.
+
+
+<br><a name="module_grunt-nyc-mocha/utils.invalid"></a>
+
+### grunt-nyc-mocha/utils.invalid(path, expected, value) ⇒ <code>TypeError</code>
+> Returns the error for an invalid option value.
+
+**Returns**: <code>TypeError</code> - The error with the message
+                               `Invalid value for option '<path>': expected <expected>, got <value>`;
+                               `value` is shown as `util.inspect` shows it,
+                               `null` and `undefined` in `path` and
+                               `expected` as text  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| path | <code>string</code> | The path of the option, e.g. `mocha.color` |
+| expected | <code>string</code> | The valid values, e.g. `true or false` |
+| value | <code>\*</code> | The invalid value |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.isUnset"></a>
+
+### grunt-nyc-mocha/utils.isUnset(value) ⇒ <code>boolean</code>
+> Returns whether `value` means "not set" for every kind of option.
+
+**Returns**: <code>boolean</code> - `true` for `undefined` and `null`, `false` for
+                          anything else  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| value | <code>\*</code> | The value to test |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.object"></a>
+
+### grunt-nyc-mocha/utils.object([value], path) ⇒ <code>Object</code>
+> Returns the option object `value`, e.g. the section `nyc`.
+
+**Returns**: <code>Object</code> - `value` itself if it is a plain object; a new
+                                 `{ }` if it is `null`, `undefined` or `false`  
+**Throws**:
+
+- <code>TypeError</code> If `value` is anything else (see `invalid`)
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [value] | <code>Object</code>, <code>false</code> | The value of the option |
+| path | <code>string</code> | The path of the option, named in the error |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.take"></a>
+
+### grunt-nyc-mocha/utils.take(source, prefix, defaults, schema) ⇒ <code>Object</code>
+> Copies the known keys of `schema` from `source` into `defaults`, after
+>  checking their values. `undefined` and `null` keep the default, as does
+>  `false` for every kind but `boolean`. Unknown keys of `source` are
+>  ignored, arrays are copied.
+
+**Returns**: <code>Object</code> - `defaults` with the set values of `source`  
+**Throws**:
+
+- <code>TypeError</code> If a value of `source` is invalid for its
+                               kind (see `invalid`); also if `source` or
+                               `schema` is `null` or `undefined`, or if
+                               `defaults` is and a value is set
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| source | <code>Object</code> | The options to take the values from |
+| prefix | <code>string</code> | Put in front of a key in the error message,                                e.g. `mocha.`; `null` and `undefined` as text |
+| defaults | <code>Object</code> | The defaults; changed and returned |
+| schema | <code>Object.&lt;string, string&gt;</code> | The known keys and their kinds                                (see `KINDS`) |
 
 
 <br><a name="module_grunt-nyc-mocha/utils.forEachOption"></a>

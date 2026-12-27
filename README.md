@@ -49,6 +49,7 @@ What changes with 3.0.0:
   - [Code coverage of tests for grunt-nyc-mocha](docs/grunt.md#one-test-run-with-lint-and-coverage)
   - [Build grunt-nyc-mocha from scratch](docs/grunt.md#the-build-bundles-the-entry-module-with-rollup)
   - [Frameworks used for building and running grunt-nyc-mocha](docs/frameworks.md)
+  - [Design decisions and why the project deviates from common practice](docs/design-decisions.md)
   - [Obsidian vault and its plugins](docs/obsidian.md)
   - [API of package grunt-nyc-mocha](docs/api.index.md)
 

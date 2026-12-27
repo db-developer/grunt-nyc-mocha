@@ -46,9 +46,10 @@ What changes with 3.0.0:
 
 - Developers
   - [Testing grunt-nyc-mocha](docs/grunt.md#testing)
-  - [Code coverage of tests for grunt-nyc-mocha](docs/grunt.md#code-coverage)
-  - [Build grunt-nyc-mocha from scratch](docs/grunt.md#building)
+  - [Code coverage of tests for grunt-nyc-mocha](docs/grunt.md#one-test-run-with-lint-and-coverage)
+  - [Build grunt-nyc-mocha from scratch](docs/grunt.md#the-build-bundles-the-entry-module-with-rollup)
   - [Frameworks used for building and running grunt-nyc-mocha](docs/frameworks.md)
+  - [Design decisions and why the project deviates from common practice](docs/design-decisions.md)
   - [Obsidian vault and its plugins](docs/obsidian.md)
   - [API of package grunt-nyc-mocha](docs/api.index.md)
 
@@ -70,6 +71,7 @@ a newer version offers an option that this plugin does not know, pass it with
 (see [options](docs/options.md)): their content is passed on unchanged.
 
 ## getting started ##
+
 This guide assumes, that you are familiar with the use of [npm](https://npmjs.com "Homepage of npm") and [grunt](https://gruntjs.com "Homepage of grunt").  
 The plugin can be installed by the following command:
 

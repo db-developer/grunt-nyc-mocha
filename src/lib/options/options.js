@@ -16,6 +16,7 @@
  *  - #95 docs: the option quiet is not documented
  *  - #111 feat!: invalid option values make the task fail
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #154 docs: the version that removes the option node.options is not named
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -89,7 +90,7 @@ const _MSG_INVALID_DRYRUN_ENV = `Invalid value for environment variable 'DRYRUN'
  *  The message for the deprecated option `node.options` (#93).
  *  @ignore
  */
-const _MSG_NODE_OPTIONS = "The option 'node.options' is deprecated and will be removed, use 'node.opts' instead.";
+const _MSG_NODE_OPTIONS = "The option 'node.options' is deprecated and will be removed in version 5.0.0, use 'node.opts' instead.";
 
 /**
  *  Defines and returns the set of options that is passed to task 'nyc_mocha'.

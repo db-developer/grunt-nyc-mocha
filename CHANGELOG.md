@@ -40,6 +40,8 @@ This file records every change that affects users of the package, including chan
 
 ### Changed
 
+- The message for the deprecated option `node.options` and the README name the
+  version that removes the option: 5.0.0 (#154)
 - The README, section "versioning", classifies bug fixes that restore
   documented behavior but can make a run fail that succeeded by mistake
   before as a minor change (#156)

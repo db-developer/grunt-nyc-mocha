@@ -41,7 +41,8 @@ planned: they follow when a bug is fixed.
 | --- | --- | --- | --- |
 | 3.1.0 | minor | Working directory and patterns without a file | implemented, not released |
 | 3.2.0 | minor | Make unknown options visible | planned |
-| 4.0.0 | major | Remove what is deprecated | announced |
+| 4.0.0 | major | Fail for patterns without a file | announced |
+| 5.0.0 | major | Remove `node.options` | announced |
 
 ### 3.1.0: working directory and patterns without a file
 
@@ -70,19 +71,22 @@ planned: they follow when a bug is fixed.
   run itself does not change, so existing configurations keep working
   ([#147](https://github.com/db-developer/grunt-nyc-mocha/issues/147)).
 
-This release is meant to come before 4.0.0: once `node.options` is removed,
+This release is meant to come before 5.0.0: once `node.options` is removed,
 it is an unknown option, and its name shows up in the log.
 
-### 4.0.0: remove what is deprecated
+### 4.0.0: fail for patterns without a file
 
-A major release contains only breaking changes that an earlier minor
-release has announced. Two are announced so far:
+A major release contains only breaking changes that an earlier release has
+announced. One is announced for 4.0.0 so far:
 
 - **Patterns in `src` that match no file make the task fail.** Deprecated
   since 3.1.0. To prepare, correct the patterns that the warning names, or
   leave `src` out if mocha is meant to choose the tests (see
   [patterns without a file](options.md#patterns-without-a-file);
   [#148](https://github.com/db-developer/grunt-nyc-mocha/issues/148)).
+
+### 5.0.0: remove `node.options`
+
 - **The option `node.options` is removed.** Deprecated since 3.0.0. To
   prepare, rename it to `node.opts`; the values stay the same
   ([#149](https://github.com/db-developer/grunt-nyc-mocha/issues/149)).

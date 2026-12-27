@@ -1,6 +1,6 @@
-[Back to README.md](../README.md)
+# Supporting sourcemaps
 
-## supporting sourcemaps ##
+[\[BOTTOM\]](#finally) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 Sourcemap support by
 
@@ -158,3 +158,5 @@ module.exports = function ( grunt, options ) {
   }
 };
 ```
+
+[\[TOP\]](#supporting-sourcemaps) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)

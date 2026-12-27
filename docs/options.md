@@ -1,6 +1,6 @@
 # Options of the task nyc_mocha
 
-[\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[BOTTOM\]](#example) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 The task runs `node [node options] nyc [nyc options] mocha [mocha options] <files>`.
 Its options cover the most used options of these tools. Any other option can be passed on with
@@ -183,3 +183,5 @@ module.exports = function ( grunt, options ) {
   };
 };
 ```
+
+[\[TOP\]](#options-of-the-task-nyc_mocha) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)

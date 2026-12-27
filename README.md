@@ -47,6 +47,7 @@ The [CHANGELOG](CHANGELOG.md) lists every change.
   - [Frameworks used for building and running grunt-nyc-mocha](docs/frameworks.md)
   - [Design decisions and why the project deviates from common practice](docs/design-decisions.md)
   - [Obsidian vault and its plugins](docs/obsidian.md)
+  - [Roadmap: goal, planned releases, known limits and ideas](docs/roadmap.md)
   - [API of package grunt-nyc-mocha](docs/api.index.md)
 
 [Changelog](CHANGELOG.md)

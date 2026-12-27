@@ -1,0 +1,107 @@
+# Roadmap
+
+[\[BOTTOM\]](#feedback) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+
+Where `grunt-nyc-mocha` is meant to go: the goal of its further
+development, the current state, the planned releases, known limits and
+collected ideas. Nothing here is a promise. There are no dates, the
+content of a planned release can change, and an idea is not a decision.
+Work is tracked as issues in the repository; released changes are listed
+in [CHANGELOG.md](../CHANGELOG.md).
+
+## Goal
+
+A thin Grunt task that runs tests with mocha and measures their coverage
+with nyc. The task checks its options, turns them into one command line
+and leaves the tests and the coverage to mocha and nyc. A run that
+succeeds should mean that the intended tests ran and the intended files
+were measured: a mistake in the configuration should be visible.
+
+## Current state
+
+- The multi-task `nyc_mocha` starts one process per target, with the mocha
+  and nyc of the project that uses the plugin (peer dependencies).
+- Every known option is validated before the process starts. Options of
+  node, nyc and mocha that the plugin does not know are passed on with
+  `node.opts`, `nyc.opts` and `mocha.opts`.
+- `dryrun` and the environment variable `DRYRUN` only print the command
+  line.
+- If a run fails, the task names the exit code or the signal; if it cannot
+  start, the task names the cause.
+- The packed plugin is tested with the current and with the lowest
+  supported versions of Grunt, mocha and nyc.
+
+## Planned releases
+
+The README, section [versioning](../README.md#versioning), defines what a
+major, a minor and a patch release may change. Patch releases are not
+planned: they follow when a bug is fixed.
+
+| Version | Kind | Topic | State |
+| --- | --- | --- | --- |
+| 3.1.0 | minor | Working directory and patterns without a file | implemented, not released |
+| 3.2.0 | minor | Make unknown options visible | planned |
+| 4.0.0 | major | Remove what is deprecated | announced |
+
+### 3.1.0: working directory and patterns without a file
+
+- **`cwd` works for sub-projects.** A relative path in `cwd` is applied
+  once, so nyc measures the files of this directory and the coverage
+  thresholds apply. mocha finds the test files of `src`, also if `cwd` is
+  another directory than that of the Gruntfile
+  ([#137](https://github.com/db-developer/grunt-nyc-mocha/issues/137)).
+- **A warning for patterns without a file.** If the patterns in `src` match
+  no file, mocha decides which tests run. The task names the patterns and
+  announces that it fails from 4.0.0 on
+  ([#140](https://github.com/db-developer/grunt-nyc-mocha/issues/140)).
+- **A corrected example.** The example in [the options](options.md#example)
+  meets its own thresholds
+  ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).
+
+### 3.2.0: make unknown options visible
+
+- **The task names options it does not know.** Today it ignores them, so a
+  typing error such as `nyc.include` instead of `nyc.includes` has no
+  effect and no message. The task is to log the names of such options. The
+  run itself does not change, so existing configurations keep working.
+
+This release is meant to come before 4.0.0: once `node.options` is removed,
+it is an unknown option, and its name shows up in the log.
+
+### 4.0.0: remove what is deprecated
+
+A major release contains only breaking changes that an earlier minor
+release has announced. Two are announced so far:
+
+- **Patterns in `src` that match no file make the task fail.** Deprecated
+  since 3.1.0. To prepare, correct the patterns that the warning names, or
+  leave `src` out if mocha is meant to choose the tests (see
+  [patterns without a file](options.md#patterns-without-a-file)).
+- **The option `node.options` is removed.** Deprecated since 3.0.0. To
+  prepare, rename it to `node.opts`; the values stay the same.
+
+## Known limits
+
+- nyc accepts a run without a measured file: every threshold counts as met.
+  If `nyc.includes` matches no file, the task therefore succeeds.
+- With `quiet: true`, the output of nyc and mocha is lost. If the run
+  fails, the task can name only the exit code, not the failed test.
+- Newer versions of Grunt, mocha and nyc are allowed without an upper
+  bound. Only the current and the lowest supported versions are tested.
+- Functions in the options are not supported (see
+  [option values](options.md#option-values)).
+
+## Ideas and open questions
+
+- Make a run visible that checks thresholds but measures no file. The task
+  does not read the output of nyc today, so it would need another source,
+  e.g. a report.
+
+## Feedback
+
+Do you feel this page is missing essential information? Found a typo?
+Please file an issue in the repository of this project.
+
+[\[TOP\]](#roadmap) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+
+<!-- template version: 2026-12-16 09:33 -->

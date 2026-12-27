@@ -38,6 +38,7 @@ What changes with 3.0.0:
 ## content ##
 
 - Usage
+  - [Requirements (see 'requirements' below)](#requirements)
   - [Getting started guide (see 'getting started' below)](#getting-started)
   - [Reference of all available options](docs/options.md)
   - [Sourcemap support](docs/sourcemapsupport.md)
@@ -53,8 +54,22 @@ What changes with 3.0.0:
 
 [Changelog](CHANGELOG.md)
 
-## getting started ##
+## requirements ##
 
+- Node.js \>= 24
+- Grunt \>= 1.3.0
+- [mocha](https://www.npmjs.com/package/mocha) \>= 7.0.0
+- [nyc](https://www.npmjs.com/package/nyc) \>= 14.0.0
+
+Grunt, mocha and nyc are peer dependencies: your project chooses their
+versions, and npm installs them if they are missing. The lower bounds above
+are the oldest versions this plugin was tested with. Newer versions, also new
+major versions, are allowed but not tested; you use them at your own risk. If
+a newer version offers an option that this plugin does not know, pass it with
+<code>nyc.opts</code>, <code>mocha.opts</code> or, for node, <code>node.opts</code>
+(see [options](docs/options.md)): their content is passed on unchanged.
+
+## getting started ##
 This guide assumes, that you are familiar with the use of [npm](https://npmjs.com "Homepage of npm") and [grunt](https://gruntjs.com "Homepage of grunt").  
 The plugin can be installed by the following command:
 

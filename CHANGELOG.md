@@ -30,7 +30,10 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
-## [3.0.0] - \<date\>
+## [3.0.0] - 2026-12-27
+
+This release contains breaking changes. The first section of
+[README.md](README.md) lists them and says what to do.
 
 ### Added
 

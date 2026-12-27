@@ -32,6 +32,11 @@ This file records every change that affects users of the package, including chan
 
 ## [3.1.0] - \<date\>
 
+### Changed
+
+- The message for the deprecated option `node.options` and the README name the
+  version that removes the option: 5.0.0 (#154)
+
 ### Deprecated
 
 - Patterns in `src` that match no file: mocha gets no test file and decides

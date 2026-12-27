@@ -153,7 +153,8 @@ module.exports = function ( grunt, options ) {
 
 Its public interface is:
 
-- the grunt multitask `nyc_mocha` and its [options](docs/options.md)
+- the grunt multitask `nyc_mocha`, its [options](docs/options.md) and the
+  environment variable `DRYRUN` (see [Dry run](docs/options.md#dry-run))
 - the script `grunt-nyc-mocha/scripts/sourcemapsupport`
 - the supported versions of Node.js (`engines` in `package.json`)
 
@@ -161,10 +162,14 @@ All other modules (`lib/`) are internal, even though the
 [API documentation](docs/api.index.md) describes them.
 
 - **Major:** removing or renaming an option, changing the meaning or the
-  default of an option, removing the script, dropping support for a
-  Node.js version or requiring a newer major version of mocha or nyc
+  default of an option, making the task fail where it succeeded before, or
+  the other way round, except for a shared environment variable (see Minor),
+  removing the script, dropping support for a Node.js version or raising
+  the lowest supported version of mocha, nyc or grunt
 - **Minor:** new options or features that keep existing configurations
-  working
+  working; reading an environment variable that all db-developer Grunt
+  plugins share, such as `DRYRUN`, although an environment that already sets
+  it for another purpose has to change it
 - **Patch:** bug fixes that restore documented behavior, documentation,
   internal and build changes, updates of `devDependencies`
 

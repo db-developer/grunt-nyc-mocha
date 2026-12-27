@@ -19,6 +19,8 @@
  */
 "use strict";
 
+const nodeutil = require( "node:util"  );
+
 const utils    = require( "../utils"   );
 const defaults = require( "./defaults" );
 
@@ -30,7 +32,6 @@ const defaults = require( "./defaults" );
  */
 const _SCHEMAS = {
   task:      { cwd:        "string",
-               dryrun:     "boolean",
                quiet:      "boolean" },
   mocha:     { bail:       "boolean",
                color:      "boolean",
@@ -65,6 +66,18 @@ const _SCHEMAS = {
 };
 
 /**
+ *  Values of the environment variable `DRYRUN` and their meaning (#77).
+ *  @ignore
+ */
+const _DRYRUN_ENV = { "true": true, "false": false };
+
+/**
+ *  The start of the message for an invalid value of `DRYRUN` (#77).
+ *  @ignore
+ */
+const _MSG_INVALID_DRYRUN_ENV = `Invalid value for environment variable 'DRYRUN': expected "true" or "false", got`;
+
+/**
  *  The message for the deprecated option `node.options` (#93).
  *  @ignore
  */
@@ -87,6 +100,42 @@ module.exports.getOptions = function getOptions() {
 }
 
 /**
+ *  Determines whether the task runs as a dry run (#77). The first of
+ *  these that is set applies:
+ *
+ *  1. the option `dryrun`: `true` or `false`; `null` and `undefined`
+ *     count as not set;
+ *  2. the environment variable `DRYRUN`: `"true"` or `"false"`; not set
+ *     or `""` counts as not set;
+ *  3. the default `false`.
+ *
+ *  `DRYRUN` is read only if the option is not set.
+ *
+ *  @param   {boolean|null} [value]  The value of the option `dryrun`
+ *  @returns {boolean}               `true` for a dry run
+ *  @throws  {TypeError}             If `value` is neither `true`, `false`,
+ *                                   `null` nor `undefined`, or if the option
+ *                                   is not set and `DRYRUN` is neither
+ *                                   `"true"`, `"false"` nor `""`. Strings
+ *                                   are not accepted as option values.
+ */
+module.exports.getDryrun = function getDryrun( value ) {
+  if ( ! utils.isUnset( value )) {
+    if ( ! utils.KINDS.boolean.test( value )) {
+         throw utils.invalid( "dryrun", utils.KINDS.boolean.expected, value );
+    }
+    return value;
+  }
+
+  const env = process.env.DRYRUN;
+  if (( env === undefined ) || ( env === "" )) { return module.exports.getOptions().dryrun; }
+  if ( ! Object.hasOwn( _DRYRUN_ENV, env )) {
+       throw new TypeError( `${ _MSG_INVALID_DRYRUN_ENV } ${ nodeutil.inspect( env )}` );
+  }
+  return _DRYRUN_ENV[ env ];
+}
+
+/**
  *  Returns the effective options of the current target of 'nyc_mocha':
  *  the defaults, overridden by the valid values of the task.
  *
@@ -98,6 +147,8 @@ module.exports.getOptions = function getOptions() {
  *  - Unknown keys are dropped.
  *  - The deprecated option `node.options` is returned as `node.opts`, unless
  *    that is set as well (#93).
+ *  - `dryrun` is resolved by `getDryrun()`: if the option is not set, the
+ *    environment variable `DRYRUN` decides (#77).
  *
  *  @param   {grunt.task} task
  *  @param   {grunt}      [grunt] - Logs that `node.options` is deprecated;
@@ -106,7 +157,8 @@ module.exports.getOptions = function getOptions() {
  *  @return  {Object}       'nyc_mocha' options for grunt task
  *  @throws  {TypeError}    If an option has an invalid value, with the message
  *                          `Invalid value for option '<path>': expected <valid values>, got <value>`,
- *                          or if `task.options()` returns no plain object
+ *                          or if `task.options()` returns no plain object,
+ *                          or if `DRYRUN` has an invalid value (see `getDryrun`)
  *  @throws  {DOMException} `DataCloneError`, if the options hold a function
  */
 module.exports.getTaskOptions = function getTaskOptions( task, grunt ) {
@@ -123,6 +175,7 @@ module.exports.getTaskOptions = function getTaskOptions( task, grunt ) {
   const sourcemap = utils.object( nyc.sourcemap,  "nyc.sourcemap" );
 
   const options         = utils.take( taskopts, "", module.exports.getOptions(), _SCHEMAS.task );
+  options.dryrun        = module.exports.getDryrun( taskopts.dryrun );
   options.mocha         = utils.take( mocha,     "mocha.",         defaults.getMochaOptions(),        _SCHEMAS.mocha     );
   options.node          = utils.take( node,      "node.",          defaults.getNodeOptions(),         _SCHEMAS.node      );
   options.nyc           = utils.take( nyc,       "nyc.",           defaults.getNYCOptions(),          _SCHEMAS.nyc       );

@@ -57,6 +57,9 @@ This file records every change that affects users of the package, including chan
 - `lib/index.js` is no longer minified and no longer contains an inline source
   map: the code in `node_modules` is readable, with its doc comments, and the
   file is smaller (#78)
+- The npm package contains `AI.md` and `CHANGELOG.md` (#76)
+- `homepage` in `package.json` is <https://www.slashlib.org/grunt-nyc-mocha>
+  (#72)
 - The README, section "versioning", classifies reading an environment variable
   that all db-developer Grunt plugins share as minor, and making the task fail
   where it succeeded before as major (#86)
@@ -70,6 +73,11 @@ This file records every change that affects users of the package, including chan
 
 - The option `node.options`: use `node.opts` instead. It still works; the task
   logs that it is deprecated (#93)
+
+### Removed
+
+- **Breaking:** The npm package no longer contains `docs/`. The documentation
+  stays available on GitHub (#76)
 
 ### Fixed
 

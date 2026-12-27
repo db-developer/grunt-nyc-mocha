@@ -38,6 +38,10 @@ All notable changes to this project will be documented in this file.
   still means "not set" (#50, #111)
 - **Breaking:** `0` is passed on as `mocha.timeout` and as a threshold in
   `nyc.coverage`; before, nyc and mocha used their own default (#111)
+- **Breaking:** The plugin requires mocha 7.0.0, nyc 14.0.0 and grunt 1.3.0 or
+  later. The ranges of these peer dependencies are open upwards: newer
+  versions, also new major versions, are allowed without a release of this
+  plugin (#70)
 - The README, section "versioning", classifies reading an environment variable
   that all db-developer Grunt plugins share as minor, and making the task fail
   where it succeeded before as major (#86)

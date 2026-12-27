@@ -136,7 +136,7 @@ const OPTIONS = {
    *  @memberof module:grunt-nyc-mocha/options/strings
    *  @default
    */
-  OPTIONS_NODE_OPTIONS:          "options.node.options",
+  OPTIONS_NODE_OPTS:             "options.node.opts",
   /**
    *  @constant {string}  
    *  @memberof module:grunt-nyc-mocha/options/strings

@@ -25,6 +25,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
     "mocha.timeout":            "milliseconds",
     "mocha.ui":                 "string",
     "node.exec":                "string",
+    "node.opts":                "strings",
     "nyc.all":                  "boolean",
     "nyc.clean":                "boolean",
     "nyc.coverage.branches":    "percent",
@@ -113,6 +114,12 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
       });
       it( `section '${ name }' should drop unknown keys`, () => {
           expect( resolve( nest( `${ name }.unknown`, 1 ))).to.eql( resolve({ }));
+      });
+    });
+
+    [ true, "", "--a", 0, 1, [ 1 ], { }].forEach(( value ) => {
+      it( `the deprecated option 'node.options' should make the task fail if it is ${ inspect( value )}`, () => {
+          fails( "node.options", "an array of strings or false", value );
       });
     });
 

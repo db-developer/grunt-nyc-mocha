@@ -36,14 +36,14 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
 
     it( "should contain all expected option properties", () => {
         const options = defaults.getNodeOptions();
-        expect( options ).to.have.key( "options" );
-        expect( options ).to.have.key( "exec"    );
+        expect( options ).to.have.key( "opts" );
+        expect( options ).to.have.key( "exec" );
     });
 
     it( "should not contain unexpected properties", () => {
         const options  = defaults.getNodeOptions();
         const expected = [
-          "options",
+          "opts",
           "exec"
         ];
         expect( Object.keys( options ).sort()).to.eql( expected.sort());
@@ -54,9 +54,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect( Object.keys( options ).length).to.be( 2 );
     });
 
-    it( "option 'options' should default to false", () => {
+    it( "option 'opts' should default to false", () => {
         const options = defaults.getNodeOptions();
-        expect( options.options ).to.be( false );
+        expect( options.opts ).to.be( false );
     });
 
     it( "option 'exec' should default to false", () => {

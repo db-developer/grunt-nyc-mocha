@@ -41,7 +41,8 @@ const _SCHEMAS = {
                timeout:    "milliseconds",
                ui:         "string" },
   node:      { exec:       "string",
-               options:    "strings" },
+               options:    "strings",   // deprecated, see "opts" (#93)
+               opts:       "strings" },
   nyc:       { all:        "boolean",
                clean:      "boolean",
                excludes:   "strings",
@@ -62,6 +63,12 @@ const _SCHEMAS = {
   sourcemap: { create:     "boolean",
                use:        "boolean" }
 };
+
+/**
+ *  The message for the deprecated option `node.options` (#93).
+ *  @ignore
+ */
+const _MSG_NODE_OPTIONS = "The option 'node.options' is deprecated and will be removed, use 'node.opts' instead.";
 
 /**
  *  Defines and returns the set of options that is passed to task 'nyc_mocha'.
@@ -89,8 +96,12 @@ module.exports.getOptions = function getOptions() {
  *  - Not set, `undefined` and `null` apply the default. `false` does so too,
  *    except for an option that is switched on and off (`true`, `false`).
  *  - Unknown keys are dropped.
+ *  - The deprecated option `node.options` is returned as `node.opts`, unless
+ *    that is set as well (#93).
  *
  *  @param   {grunt.task} task
+ *  @param   {grunt}      [grunt] - Logs that `node.options` is deprecated;
+ *                                  without it, nothing is logged
  *
  *  @return  {Object}       'nyc_mocha' options for grunt task
  *  @throws  {TypeError}    If an option has an invalid value, with the message
@@ -98,7 +109,7 @@ module.exports.getOptions = function getOptions() {
  *                          or if `task.options()` returns no plain object
  *  @throws  {DOMException} `DataCloneError`, if the options hold a function
  */
-module.exports.getTaskOptions = function getTaskOptions( task ) {
+module.exports.getTaskOptions = function getTaskOptions( task, grunt ) {
   const taskopts = structuredClone( task.options());
 
   if ( ! utils.isPlainObject( taskopts )) {
@@ -117,6 +128,12 @@ module.exports.getTaskOptions = function getTaskOptions( task ) {
   options.nyc           = utils.take( nyc,       "nyc.",           defaults.getNYCOptions(),          _SCHEMAS.nyc       );
   options.nyc.coverage  = utils.take( coverage,  "nyc.coverage.",  defaults.getNYCCoverageOptions(),  _SCHEMAS.coverage  );
   options.nyc.sourcemap = utils.take( sourcemap, "nyc.sourcemap.", defaults.getNYCSourcemapOptions(), _SCHEMAS.sourcemap );
+
+  if ( options.node.options ) {
+       grunt?.log.writeln( _MSG_NODE_OPTIONS );
+       options.node.opts = options.node.opts || options.node.options;
+  }
+  delete options.node.options;
 
   return options;
 }

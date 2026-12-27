@@ -46,8 +46,8 @@ module.exports.nodeOptionsToArgs = function nodeOptionsToArgs( grunt, options ) 
        options.node.exec = process.execPath;
   }
 
-  if ( options.node.options ) {
-       utils.forEachOption( grunt, options.node.options, STRINGS.OPTIONS_NODE_OPTIONS, function( option ) {
+  if ( options.node.opts ) {
+       utils.forEachOption( grunt, options.node.opts, STRINGS.OPTIONS_NODE_OPTS, function( option ) {
          args.push( option );
        });
   }

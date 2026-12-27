@@ -15,7 +15,7 @@
 
 * [grunt-nyc-mocha/options/options](#module_grunt-nyc-mocha/options/options)
     * [.getOptions()](#module_grunt-nyc-mocha/options/options.getOptions) ⇒ <code>Object</code>
-    * [.getTaskOptions(task)](#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
+    * [.getTaskOptions(task, [grunt])](#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
 
 
 <br><a name="module_grunt-nyc-mocha/options/options.getOptions"></a>
@@ -30,7 +30,7 @@
 
 <br><a name="module_grunt-nyc-mocha/options/options.getTaskOptions"></a>
 
-### grunt-nyc-mocha/options/options.getTaskOptions(task) ⇒ <code>Object</code>
+### grunt-nyc-mocha/options/options.getTaskOptions(task, [grunt]) ⇒ <code>Object</code>
 > Returns the effective options of the current target of 'nyc_mocha':
 >  the defaults, overridden by the valid values of the task.
 > 
@@ -40,6 +40,8 @@
 >  - Not set, `undefined` and `null` apply the default. `false` does so too,
 >    except for an option that is switched on and off (`true`, `false`).
 >  - Unknown keys are dropped.
+>  - The deprecated option `node.options` is returned as `node.opts`, unless
+>    that is set as well (#93).
 
 **Returns**: <code>Object</code> - 'nyc_mocha' options for grunt task  
 **Throws**:
@@ -50,9 +52,10 @@
 - <code>DOMException</code> `DataCloneError`, if the options hold a function
 
 
-| Param | Type |
-| --- | --- |
-| task | <code>grunt.task</code> | 
+| Param | Type | Description |
+| --- | --- | --- |
+| task | <code>grunt.task</code> |  |
+| [grunt] | <code>grunt</code> | Logs that `node.options` is deprecated;                                  without it, nothing is logged |
 
 
 <!-- markdownlint-disable-file -->

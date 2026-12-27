@@ -26,7 +26,7 @@
     * [.getNYCOptions()](api.md/options/defaults.md#module_grunt-nyc-mocha/options/defaults.getNYCOptions) ⇒ <code>object</code>
 * [grunt-nyc-mocha/options/options](api.md/options/options.md#module_grunt-nyc-mocha/options/options)
     * [.getOptions()](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getOptions) ⇒ <code>Object</code>
-    * [.getTaskOptions(task)](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
+    * [.getTaskOptions(task, [grunt])](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
 * [grunt-nyc-mocha/options/strings](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings)
     * [.ERROR_MSG_MISSING_GRUNT](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_GRUNT) : <code>string</code>
     * [.ERROR_MSG_MISSING_OPTIONS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_OPTIONS) : <code>string</code>
@@ -46,7 +46,7 @@
     * [.OPTIONS_INCLUDE](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_INCLUDE) : <code>string</code>
     * [.OPTIONS_LINES](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_LINES) : <code>string</code>
     * [.OPTIONS_MOCHA_OPTS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_MOCHA_OPTS) : <code>string</code>
-    * [.OPTIONS_NODE_OPTIONS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTIONS) : <code>string</code>
+    * [.OPTIONS_NODE_OPTS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTS) : <code>string</code>
     * [.OPTIONS_NYC_COVERAGE_REPORTER](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_COVERAGE_REPORTER) : <code>string</code>
     * [.OPTIONS_NYC_EXCLUDES](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXCLUDES) : <code>string</code>
     * [.OPTIONS_NYC_EXTENSIONS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXTENSIONS) : <code>string</code>

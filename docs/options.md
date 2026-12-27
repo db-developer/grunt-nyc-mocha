@@ -4,7 +4,7 @@
 
 The task runs `node [node options] nyc [nyc options] mocha [mocha options] <files>`.
 Its options cover the most used options of these tools. Any other option can be passed on with
-`node.options`, `nyc.opts` and `mocha.opts`.
+`node.opts`, `nyc.opts` and `mocha.opts`.
 
 ## Option values
 
@@ -48,7 +48,7 @@ options: { mocha: { color: process.env.MY_COLORS !== "false" }}   // only "false
 | Option | Valid values | Default | Result |
 | --- | --- | --- | --- |
 | `node.exec` | a non-empty string | `process.execPath` | path of the Node.js binary |
-| `node.options` | an array of strings | none | [options of node](https://nodejs.org/api/cli.html), passed on unchanged |
+| `node.opts` | an array of strings | none | [options of node](https://nodejs.org/api/cli.html), passed on unchanged |
 
 ### Options of nyc
 

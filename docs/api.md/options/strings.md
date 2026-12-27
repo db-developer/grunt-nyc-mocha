@@ -32,7 +32,7 @@
     * [.OPTIONS_INCLUDE](#module_grunt-nyc-mocha/options/strings.OPTIONS_INCLUDE) : <code>string</code>
     * [.OPTIONS_LINES](#module_grunt-nyc-mocha/options/strings.OPTIONS_LINES) : <code>string</code>
     * [.OPTIONS_MOCHA_OPTS](#module_grunt-nyc-mocha/options/strings.OPTIONS_MOCHA_OPTS) : <code>string</code>
-    * [.OPTIONS_NODE_OPTIONS](#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTIONS) : <code>string</code>
+    * [.OPTIONS_NODE_OPTS](#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTS) : <code>string</code>
     * [.OPTIONS_NYC_COVERAGE_REPORTER](#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_COVERAGE_REPORTER) : <code>string</code>
     * [.OPTIONS_NYC_EXCLUDES](#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXCLUDES) : <code>string</code>
     * [.OPTIONS_NYC_EXTENSIONS](#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXTENSIONS) : <code>string</code>
@@ -148,10 +148,10 @@
 ### grunt-nyc-mocha/options/strings.OPTIONS\_MOCHA\_OPTS : <code>string</code>
 **Default**: <code>&quot;options.mocha.opts&quot;</code>  
 
-<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTIONS"></a>
+<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTS"></a>
 
-### grunt-nyc-mocha/options/strings.OPTIONS\_NODE\_OPTIONS : <code>string</code>
-**Default**: <code>&quot;options.node.options&quot;</code>  
+### grunt-nyc-mocha/options/strings.OPTIONS\_NODE\_OPTS : <code>string</code>
+**Default**: <code>&quot;options.node.opts&quot;</code>  
 
 <br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_COVERAGE_REPORTER"></a>
 

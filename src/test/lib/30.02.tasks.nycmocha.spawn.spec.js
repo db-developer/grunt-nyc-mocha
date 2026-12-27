@@ -4,6 +4,8 @@
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 
+const { EventEmitter } = require( "node:events" );
+
 describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/task/nycmocha.js'`, () => {
   const nycmocha  = require( "../../lib/tasks/nycmocha" );
   const constants = require( "./00.00.constants" );
@@ -55,6 +57,55 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                 })
                                .catch(( error ) => { done( error ); });
                      }).not.to.throwException();
+    });
+    // stub of grunt.util.spawn: returns 'child' and calls back in a later step, as Grunt does
+    function gruntstub( child, error ) {
+      return { util: { spawn: ( args, callback ) => { setImmediate(() => { callback( error ); }); return child; }}};
+    }
+
+    // calls spawn, expects a rejection and checks its error
+    function rejects( grunt, opts, check, done ) {
+      nycmocha.spawn( grunt, env.task, { }, "node", [ ], opts )
+              .then(() => { throw new Error( "Should be rejected!" ); },
+                    ( error ) => { check( error ); })
+              .then(() => { done(); })
+              .catch(( error ) => { done( error ); });
+    }
+
+    it( "should return a Promise, but not be an async function (#123)", () => {
+        expect( nycmocha.spawn.constructor.name ).to.be( "Function" );
+    });
+    it( "should name the exit code of a failed run (#123)", ( done ) => {
+        const cause = new Error( "" );
+        const child = Object.assign( new EventEmitter(), { exitCode: 2, signalCode: null });
+        rejects( gruntstub( child, cause ), { cwd: __dirname }, ( error ) => {
+          expect( error.message ).to.be( "'nyc mocha' failed with exit code 2" );
+          expect( error.cause   ).to.be( cause );
+        }, done );
+    });
+    it( "should name the signal that ended the run (#123)", ( done ) => {
+        const child = Object.assign( new EventEmitter(), { exitCode: null, signalCode: "SIGTERM" });
+        rejects( gruntstub( child, new Error( "" )), { cwd: __dirname }, ( error ) => {
+          expect( error.message ).to.be( "'nyc mocha' was ended by signal SIGTERM" );
+        }, done );
+    });
+    it( "should get rejected if the process reports the event 'error' (#123)", ( done ) => {
+        const cause = Object.assign( new Error( "spawn node ENOENT" ), { syscall: "spawn node" });
+        const cwd   = path.join( __dirname, "does-not-exist" );
+        const child = new EventEmitter();
+        const grunt = { util: { spawn: () => { setImmediate(() => { child.emit( "error", cause ); }); return child; }}};
+        rejects( grunt, { cwd }, ( error ) => {
+          expect( error.message ).to.be( `cwd: '${ cwd }' does not exist` );
+          expect( error.cause   ).to.be( cause );
+        }, done );
+    });
+    it( "should get rejected if the start of the process throws (#123)", ( done ) => {
+        const cause = Object.assign( new Error( "spawn ENOTDIR" ), { syscall: "spawn" });
+        const grunt = { util: { spawn: () => { throw cause; }}};
+        rejects( grunt, { cwd: __filename }, ( error ) => {
+          expect( error.message ).to.be( `cwd: '${ __filename }' is not a directory` );
+          expect( error.cause   ).to.be( cause );
+        }, done );
     });
   });
 });

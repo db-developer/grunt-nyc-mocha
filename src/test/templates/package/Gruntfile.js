@@ -34,6 +34,7 @@ module.exports = function( grunt ) {
       covered:  { src: "src/test/**/*.spec.js", options: { nyc: { includes, coverage: check }}},
       untested: { src: "src/test/**/*.spec.js", options: { nyc: { includes, coverage: check, all: true }}},
       failing:  { src: "failing/*.spec.js",     options: { nyc: { includes, coverage: { reporter }}}},
+      nocwd:    { src: "src/test/**/*.spec.js", options: { cwd: "does-not-exist" }},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}
     }
   });

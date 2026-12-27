@@ -63,6 +63,7 @@ This file records every change that affects users of the package, including chan
 - The README, section "versioning", classifies reading an environment variable
   that all db-developer Grunt plugins share as minor, and making the task fail
   where it succeeded before as major (#86)
+- The README says that functions in the options are not supported (#128)
 - `CHANGELOG.md` says what it records and which conventions it follows,
   and the section `[Unreleased]` lists all six kinds of change of Keep a
   Changelog (#47)
@@ -88,6 +89,11 @@ This file records every change that affects users of the package, including chan
   the coverage can drop below your thresholds (#92)
 - `mocha.bail: false` no longer stops after the first failed test with
   mocha 12, and `mocha.bail: true` no longer causes a warning (#117)
+- If a run fails, the task names the exit code of nyc and mocha or the signal
+  that ended them; before, it printed only `Error`. If the run cannot be
+  started, for example because `cwd` does not exist, the task names the reason
+  and fails like any other task; before, Grunt ended at once, also with
+  `--force`, and could name the wrong file (#123)
 - The first usage example in the README runs: it loads `grunt-nyc-mocha` and
   has no syntax error (#94)
 

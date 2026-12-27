@@ -172,6 +172,13 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
   }
 
   /*
+   *  NYC:  Set if nyc should instrument all files --all
+   */
+  if ( options.nyc.all === true ) {
+       args.push( STRINGS.OPTIONS_ALL );
+  }
+
+  /*
    *  NYC:  Set, if nyc should clean the .nyc_output folder before running tests.
    *        Note: defaults to undefined, to have nyc use its default settings
    */

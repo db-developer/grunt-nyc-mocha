@@ -15,6 +15,7 @@
  *  - #147 feat: options that the task does not know are ignored without a message
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
+ *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -43,11 +44,17 @@ const subtests = `${ subcwd }/test/*.spec.js`;
 const absolute = `${ __dirname.replaceAll( "\\", "/" ) }/${ subtests }`;
 const subcheck = { check: true, functions: 100, reporter };
 
+// options that nyc knows as well: it must not read them (#171)
+const dot      = { opts: [ "--reporter", "dot" ]};
+const exclude  = { opts: [ "--exclude", "src/lib/untested.js" ]};
+
 module.exports = function( grunt ) {
   grunt.initConfig({
     nyc_mocha: {
       covered:  { src: "src/test/**/*.spec.js", options: { nyc: { includes, coverage: check }}},
       untested: { src: "src/test/**/*.spec.js", options: { nyc: { includes, coverage: check, all: true }}},
+      alldot:   { src: "src/test/**/*.spec.js", options: { nyc: { includes, coverage: { reporter }, all: true }, mocha: dot }},
+      allexcl:  { src: "src/test/**/*.spec.js", options: { nyc: { includes, coverage: check, all: true }, mocha: exclude }},
       failing:  { src: "failing/*.spec.js",     options: { nyc: { includes, coverage: { reporter }}}},
       nocwd:    { src: "src/test/**/*.spec.js", options: { cwd: "does-not-exist" }},
       subtests: { src: subtests,                options: { cwd: subcwd, nyc: { includes, coverage: { reporter }}}},

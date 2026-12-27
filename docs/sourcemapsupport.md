@@ -97,7 +97,7 @@ module.exports = function ( grunt, options ) {
   return {
     options: {
       nyc: {
-        opts: [ "--any-valid-nyc-option" ],  // you already know this...
+        opts: [ "--any-valid-nyc-option=value" ],  // you already know this...
         sourcemap: {
           create: false,
           use:    false

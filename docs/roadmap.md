@@ -67,6 +67,9 @@ planned: they follow when a bug is fixed.
   not know, e.g. `nyc.include` instead of `nyc.includes`. Before, it
   ignored them without a message. The run itself does not change
   ([#147](https://github.com/db-developer/grunt-nyc-mocha/issues/147)).
+- **`nyc.all` works together with options of mocha.** nyc no longer reads
+  the options in `mocha.opts` as its own
+  ([#171](https://github.com/db-developer/grunt-nyc-mocha/issues/171)).
 - **A corrected example.** The example in [the options](options.md#example)
   meets its own thresholds
   ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).

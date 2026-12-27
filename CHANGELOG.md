@@ -72,6 +72,11 @@ This file records every change that affects users of the package, including chan
   also measured configuration files and the coverage report. It now measures only
   the source files, with `nyc.includes`. The description of `nyc.excludes` says
   that the option replaces the default excludes of nyc (#138)
+- With `nyc.all: true`, nyc read options in `mocha.opts` as its own: with
+  `[ "--reporter", "dot" ]`, the task failed although all tests passed, and
+  files named with `--exclude` were not measured. nyc now ignores the options
+  of mocha: a run that passed until now can miss its thresholds.
+  `docs/options.md` says how to write a switch at the end of `nyc.opts` (#171)
 
 ## [3.0.0] - 2026-12-27
 

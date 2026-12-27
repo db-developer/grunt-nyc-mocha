@@ -19,6 +19,7 @@
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
  *  - #170 fix: node.exec does not apply to the tests
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
+ *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -77,6 +78,7 @@ module.exports = function( grunt ) {
       partly:   { src: [ "src/test/**/*.spec.js", "nomatch/*.spec.js" ], options: { nyc: { coverage: { reporter }}}},
       nosrc:    {                               options: { nyc: { coverage: { reporter }}}},
       nofile:   { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: check }}},
+      esmodule: { src: "esm/*.spec.js",         options: { nyc: { includes: [ "esm/*.mjs" ], extensions: [ ".mjs" ], coverage: check }}},
       nocheck:  { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: { reporter }}}},
       unknown:  { src: "src/test/**/*.spec.js", options: { nyc: { include: includes, coverage: { reporter, line: 100 }}}},
       nodeflag: { src: "nodeflag/*.spec.js",    options: { nyc: { includes, coverage: { reporter }}, mocha: { opts: [ "--expose-gc" ]}}},

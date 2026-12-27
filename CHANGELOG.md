@@ -40,6 +40,10 @@ This file records every change that affects users of the package, including chan
 - If `cwd` is another directory than that of the Gruntfile, mocha finds the
   test files of `src`. `docs/options.md`, section "Working directory", says
   which directory the paths refer to (#137)
+- The example in `docs/options.md` failed its own coverage thresholds, because it
+  also measured configuration files and the coverage report. It now measures only
+  the source files, with `nyc.includes`. The description of `nyc.excludes` says
+  that the option replaces the default excludes of nyc (#138)
 
 ## [3.0.0] - 2026-12-27
 

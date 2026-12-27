@@ -72,7 +72,7 @@ If an option is not set, nyc uses its configuration file or its own default. See
 | `nyc.all` | `true`, `false` | `--all` | `true`: measure all files of the project, not only those that a test loads; files without a test count as not covered, also for the thresholds. `false`: not passed on |
 | `nyc.clean` | `true`, `false` | `--clean` | clean the folder for raw coverage data before the run |
 | `nyc.coverage` | an object | | the options in the next table |
-| `nyc.excludes` | an array of strings | `--exclude` | files and folders that are not measured |
+| `nyc.excludes` | an array of strings | `--exclude` | files and folders that are not measured; the list replaces the default excludes of nyc, e.g. for test files and `coverage/`, instead of extending them. `node_modules/` stays excluded |
 | `nyc.exec` | a non-empty string | | path of the start script of nyc; default: the installed nyc |
 | `nyc.extensions` | an array of strings | `--extension` | file extensions to handle in addition to `.js` |
 | `nyc.includes` | an array of strings | `--include` | files and folders that are measured |
@@ -172,8 +172,8 @@ module.exports = function ( grunt, options ) {
       src: "./src/test/**/*.spec.js",
       options: {
         nyc: {
-          all:          true,                         // also measure files without a test
-          excludes:     [ "src/test/**/*.js" ],
+          all:          true,                         // also measure files without a test ...
+          includes:     [ "src/lib/**/*.js" ],        // ... but only the source files
           coverage: {
             dir:        "dist/coverage",
             reporter:   [ "html", "text-summary" ],

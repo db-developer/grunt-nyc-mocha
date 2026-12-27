@@ -14,6 +14,8 @@
  *    version of the stage
  *  - the README examples, read from the installed README, with the coverage
  *    report
+ *  - the example of docs/options.md, read from the repository: it meets its own
+ *    thresholds, also if a report already exists, and measures only the sources
  *  - coverage thresholds, with and without the option nyc.all
  *  - a relative working directory: the test files and the coverage
  *  - a failing test, a missing working directory, an invalid option and a
@@ -28,6 +30,7 @@
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
+ *  - #138 docs: the example in docs/options.md misses its own coverage thresholds
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -58,6 +61,20 @@ const PACKAGEDIR  = path.resolve( __dirname, "../tmp/package" );
  *  @type {string}
  */
 const TEMPLATEDIR = path.resolve( __dirname, "../templates/package" );
+
+/**
+ *  The Gruntfile of the project for the example of docs/options.md.
+ *
+ *  @type {string}
+ */
+const OPTIONSDIR  = path.resolve( __dirname, "../templates/options" );
+
+/**
+ *  The documentation of the options. The package does not contain it.
+ *
+ *  @type {string}
+ */
+const OPTIONSDOC  = path.resolve( __dirname, "../../../docs/options.md" );
 
 /**
  *  The environment variables that are not passed on to the runs in the empty
@@ -127,10 +144,10 @@ function run( cwd, args, dryrun ) {
 }
 
 /**
- *  Returns the JavaScript example of a README whose first line starts with a
- *  comment.
+ *  Returns the JavaScript example of a Markdown text whose first line starts
+ *  with a comment.
  *
- *  @param  {string} readme  the content of the README
+ *  @param  {string} readme  the content of the README or another Markdown file
  *  @param  {string} comment the start of the first line of the example
  *  @returns {string} the code of the example
  */
@@ -198,6 +215,44 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.status ).to.be( 0 );
       const report = fs.readFileSync( path.join( cwd, "dist", "coverage", "index.html" ), "utf8" );
       expect( report.includes( "covered.js" )).to.be( true );
+    });
+
+    describe( "Example of docs/options.md (#138)", () => {
+      const project = path.join( cwd, "options" );
+      const report  = path.join( project, "dist", "coverage" );
+
+      // a project of its own, without the untested file: the example sets 'nyc.all'
+      before(() => {
+        const copy = ( ...names ) => fs.cpSync( path.join( TEMPLATEDIR, ...names ), path.join( project, ...names ));
+        copy( "package.json" );
+        copy( "run.js" );
+        copy( "src", "lib",  "covered.js" );
+        copy( "src", "test", "covered.spec.js" );
+        fs.cpSync( OPTIONSDIR, project, { recursive: true });
+        const config = path.join( project, ".config", "grunt" );
+        fs.mkdirSync( config, { recursive: true });
+        fs.writeFileSync( path.join( config, "nyc_mocha.js" ),
+                          exampleOf( fs.readFileSync( OPTIONSDOC, "utf8" ), "// .config/grunt/nyc_mocha.js" ));
+      });
+
+      // the second run finds the scripts of the report of the first one
+      for ( const time of [ "first", "second" ]) {
+        it( `Target 'test' should meet its thresholds and measure only the sources in the ${ time } run`, () => {
+          expect( fs.existsSync( report )).to.be( time === "second" );
+          const result = runGrunt( project, "test" );
+          expect( result.output ).to.contain( TESTTITLE );
+          expect( result.output ).not.to.contain( "does not meet global threshold" );
+          expect( result.status ).to.be( 0 );
+          const pages = fs.readdirSync( report, { recursive: true }).filter(( file ) => file.endsWith( ".js.html" ));
+          expect( pages.map(( file ) => path.basename( file ))).to.eql([ "covered.js.html" ]);
+        });
+      }
+
+      it( "Target 'quick' should run the test", () => {
+        const result = runGrunt( project, "quick" );
+        expect( result.output ).to.contain( TESTTITLE );
+        expect( result.status ).to.be( 0 );
+      });
     });
 
     it( "Target 'covered' should meet the thresholds: without 'nyc.all' the untested file does not count", () => {

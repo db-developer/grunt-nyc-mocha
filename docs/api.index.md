@@ -1,4 +1,5 @@
-# API Index #
+# API Index
+
 ## Modules
 
 * [grunt-nyc-mocha](api.md/index.md#module_grunt-nyc-mocha)

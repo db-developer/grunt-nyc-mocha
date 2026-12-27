@@ -37,5 +37,5 @@ const options = require( "./options" );
  */
 module.exports.toArgs = function toArgs( grunt, task ) {
   if ( ! task ) { throw new Error( STRINGS.ERROR_MSG_MISSING_TASK_I )}
-  else return builder.toArgsImpl( grunt, task, options.getTaskOptions( task ));
+  else return builder.toArgsImpl( grunt, task, options.getTaskOptions( task, grunt ));
 }

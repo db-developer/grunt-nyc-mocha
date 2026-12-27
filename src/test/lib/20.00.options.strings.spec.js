@@ -169,12 +169,12 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           const expected = "options.mocha.opts";
           expect( strings.OPTIONS_MOCHA_OPTS === expected ).to.be.ok();
       });
-      it( "Constant 'OPTIONS_NODE_OPTIONS' should exist", () => {
-          expect( strings.OPTIONS_NODE_OPTIONS ).not.to.be( undefined );
-          expect( strings.OPTIONS_NODE_OPTIONS ).not.to.be( null      );
-          expect( strings.OPTIONS_NODE_OPTIONS ).to.be.a(   "string"  );
-          const expected = "options.node.options";
-          expect( strings.OPTIONS_NODE_OPTIONS === expected ).to.be.ok();
+      it( "Constant 'OPTIONS_NODE_OPTS' should exist", () => {
+          expect( strings.OPTIONS_NODE_OPTS ).not.to.be( undefined );
+          expect( strings.OPTIONS_NODE_OPTS ).not.to.be( null      );
+          expect( strings.OPTIONS_NODE_OPTS ).to.be.a(   "string"  );
+          const expected = "options.node.opts";
+          expect( strings.OPTIONS_NODE_OPTS === expected ).to.be.ok();
       });
       it( "Constant 'OPTIONS_NYC_COVERAGE_REPORTER' should exist", () => {
           expect( strings.OPTIONS_NYC_COVERAGE_REPORTER ).not.to.be( undefined );

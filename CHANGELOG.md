@@ -35,8 +35,15 @@ All notable changes to this project will be documented in this file.
 - **Breaking:** `0` is passed on as `mocha.timeout` and as a threshold in
   `nyc.coverage`; before, nyc and mocha used their own default (#111)
 
+### Deprecated
+
+- The option `node.options`: use `node.opts` instead. It still works; the task
+  logs that it is deprecated (#93)
+
 ### Fixed
 
+- **Breaking:** The documented option `node.opts` is passed to node; before, it
+  had no effect (#93)
 - **Breaking:** The option `nyc.all` is passed to nyc; before, it had no
   effect. With `nyc.all: true`, files that no test loads count as well, and
   the coverage can drop below your thresholds (#92)

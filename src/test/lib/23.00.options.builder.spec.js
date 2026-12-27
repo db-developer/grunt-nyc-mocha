@@ -61,9 +61,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
-      it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.node.options = [ 'fun' ])", () => {
+      it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.node.opts = [ 'fun' ])", () => {
           const opts = options.getTaskOptions( env.task );
-                opts.node.options = [ "fun" ];
+                opts.node.opts = [ "fun" ];
           expect(() => { 
             const value = builder.toArgsImpl( env.grunt, env.task, opts )
             // console.log( value );

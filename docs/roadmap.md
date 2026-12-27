@@ -74,6 +74,9 @@ planned: they follow when a bug is fixed.
   `--expose-gc`, take effect with every supported version of mocha, not
   only from mocha 12 on
   ([#168](https://github.com/db-developer/grunt-nyc-mocha/issues/168)).
+- **`node.exec` applies to the tests.** If the option is set, the tests run
+  with this Node.js, not only nyc
+  ([#170](https://github.com/db-developer/grunt-nyc-mocha/issues/170)).
 - **`nyc.all` works together with options of mocha.** nyc no longer reads
   the options in `mocha.opts` as its own
   ([#171](https://github.com/db-developer/grunt-nyc-mocha/issues/171)).
@@ -110,8 +113,14 @@ announced. One is announced for 4.0.0 so far:
   It cannot warn if the thresholds or the
   folder for the raw data are set only in the configuration file of nyc or
   in `nyc.opts`.
+- nyc does not measure ES modules that are loaded with `import`. The task
+  warns only if nyc measured no file at all (see
+  [ES modules](options.md#es-modules)).
 - With `quiet: true`, the output of nyc and mocha is lost. If the run
   fails, the task can name only the exit code, not the failed test.
+- Windows limits the length of the command line, and with it the number of
+  test files of a target (see
+  [many test files on Windows](options.md#many-test-files-on-windows)).
 - Newer versions of Grunt, mocha and nyc are allowed without an upper
   bound. Only the current and the lowest supported versions are tested.
 - Functions in the options are not supported (see

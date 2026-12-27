@@ -24,6 +24,7 @@
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #139 test: some tests check the presence of an option, but not its value
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #170 fix: node.exec does not apply to the tests
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
@@ -123,6 +124,32 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value );
             expect( value ).to.be.an( "object" );
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
+      });
+      describe( "Testing option 'node.exec' (#170)", () => {
+        const EXEC    = "/somewhere/node";
+        const argsFor = ( exec ) => {
+          const opts           = options.getTaskOptions( env.task );
+                opts.node.exec = exec;
+                opts.node.opts = [ "--expose-gc" ];
+          const { args }       = builder.toArgsImpl( env.grunt, env.task, opts );
+          return { args, nyc: args.indexOf( opts.nyc.exec ), mocha: args.indexOf( opts.mocha.exec )};
+        };
+
+        it( "should put options.node.exec in front of mocha only, without options.node.opts", () => {
+            const { args, nyc, mocha } = argsFor( EXEC );
+            expect( args[ mocha - 1 ]).to.be( EXEC );
+            expect( args.filter(( arg ) => arg === EXEC )).to.have.length( 1 );
+            expect( args.slice( 0, nyc )).to.eql([ "--expose-gc" ]);
+            expect( args.lastIndexOf( "--expose-gc" )).to.be( 0 );
+        });
+
+        [ undefined, null, false ].forEach(( exec ) => {
+          it( `should put no Node.js in front of mocha if options.node.exec is ${ exec }`, () => {
+              const { args, mocha } = argsFor( exec );
+              expect( args ).not.to.contain( process.execPath );
+              expect( args[ mocha - 1 ]).to.be( process.cwd()); // the value of '--cwd', the last option of nyc here
+          });
+        });
       });
       describe( "Testing option 'cwd' (#137)", () => {
         const PROJECT  = process.cwd();

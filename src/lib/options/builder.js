@@ -20,6 +20,7 @@
  *  - #140 feat: src without a matching file runs the default tests of mocha
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #170 fix: node.exec does not apply to the tests
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *
  *  © 2019 - 2026, db-developer.
@@ -431,6 +432,10 @@ module.exports.getUnmatchedPatterns = function getUnmatchedPatterns( grunt, task
  *  `nycOptionsToArgs`, and `mochaOptionsToArgs`, then appends the test files
  *  at the end, as required by Mocha.
  *
+ *  nyc starts mocha in another process, by default with the `node` in `PATH`.
+ *  If `options.node.exec` is set, its value is put in front of the path of
+ *  mocha, so that the tests run with this Node.js as well (#170).
+ *
  *  Grunt finds the test files relative to its own working directory. If
  *  `options.cwd` is another directory, they are passed relative to it, because
  *  the ignore patterns of mocha refer to it as well (#169). Absolute paths stay
@@ -458,11 +463,13 @@ module.exports.toArgsImpl = function toArgsImpl( grunt, task, options ) {
        throw new Error( STRINGS.ERROR_MSG_MISSING_OPTIONS );
   }
 
+  // read first: 'nodeOptionsToArgs' sets the default (#170)
+  const testnode = options.node.exec ? [ options.node.exec ] : [ ];
   const nodeargs = module.exports.nodeOptionsToArgs(  grunt, options );
   const nycargs  = module.exports.nycOptionsToArgs(   grunt, options );
   const mochargs = module.exports.mochaOptionsToArgs( grunt, options );
 
-  const args     = [ ...nodeargs, ...nycargs, ...mochargs ];
+  const args     = [ ...nodeargs, ...nycargs, ...testnode, ...mochargs ];
   const retval   = { args, opts: options };
 
   const patterns = module.exports.getPatterns( task );

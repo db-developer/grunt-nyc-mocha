@@ -65,6 +65,9 @@ and decides itself which tests run: those of its configuration file, else those 
 This is **deprecated: from version 4.0.0 on, the task fails.** It does not apply to a target that names no
 patterns: leave `src` out if you want mocha to choose the tests.
 
+If only some of the patterns match no file, the task logs a warning that names these patterns, and runs the tests
+of the others. Patterns that exclude files (`!…`) are not named.
+
 ### Options of node
 
 | Option | Valid values | Default | Result |

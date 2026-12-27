@@ -54,6 +54,10 @@ planned: they follow when a bug is fixed.
   no file, mocha decides which tests run. The task names the patterns and
   announces that it fails from 4.0.0 on
   ([#140](https://github.com/db-developer/grunt-nyc-mocha/issues/140)).
+- **A warning for a single pattern without a file.** If other patterns in
+  `src` match, their tests run, and the task names the patterns that match
+  no file
+  ([#153](https://github.com/db-developer/grunt-nyc-mocha/issues/153)).
 - **A corrected example.** The example in [the options](options.md#example)
   meets its own thresholds
   ([#138](https://github.com/db-developer/grunt-nyc-mocha/issues/138)).

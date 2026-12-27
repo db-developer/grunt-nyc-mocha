@@ -1,6 +1,37 @@
 /**
- *  © 2026, slashlib.org.
+ *  src/test/lib/23.00.options.builder.spec.js: grunt-nyc-mocha
+ *
+ *  Tests of the module 'lib/options/builder.js'.
+ *
+ *  Covers:
+ *  - exports
+ *  - function 'toArgsImpl'
+ *  - parameters of function 'toArgsImpl'
+ *  - option handling of function 'toArgsImpl'
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #50 Check the option handling against the shared option rules
+ *  - #59 test: drop the pre-Node-16 error message and comment out console output in the tests
+ *  - #92 fix: the option nyc.all has no effect
+ *  - #93 fix: the documented option node.opts has no effect, the code reads node.options
+ *  - #95 docs: the option quiet is not documented
+ *  - #111 feat!: invalid option values make the task fail
+ *  - #117 fix: mocha.bail false stops after the first failed test with mocha 12
+ *  - #125 test: correct test titles, replace the async hooks and run the README examples
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect = require( "expect.js" );
 const path   = require( "node:path" );
 
@@ -184,7 +215,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--report-dir"    )).to.be.ok();
-            // TODO: make test work on windws and *ix
+            expect( value.args.includes( path.resolve( spath ))).to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.coverage.reporter = false)", () => {
@@ -435,8 +466,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             // console.log( value );
             expect( value ).to.be.an( "object" );
             expect( value.args.includes( "--temp-dir" )).to.be.ok();
-            // TODO: make test work on windws and *ix
-            // expect( value.args.includes( path.join( spath ))).to.be.ok();
+            expect( value.args.includes( path.resolve( spath ))).to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       /** / ########################################

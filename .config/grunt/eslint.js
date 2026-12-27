@@ -1,5 +1,5 @@
 /**
- *  © 2020, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  */
 const GRUNTFILE   = "Gruntfile.js";

@@ -1,18 +1,26 @@
 /**
- *	lib/options/builder.js: grunt-nyc-mocha/options/builder
+ *  src/lib/options/builder.js: grunt-nyc-mocha
  *
- *  Internal implementation of the argument building logic
- *  for grunt-nyc-mocha.
- *
- *  ⚠ This module is NOT part of the public API surface.
- *  It may change at any time without semver guarantees.
- *
- *  External consumers MUST use `grunt-nyc-mocha/options` instead.
+ *  Builds the arguments for node, nyc and mocha from the options of a target.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/options/builder
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #50 Check the option handling against the shared option rules
+ *  - #92 fix: the option nyc.all has no effect
+ *  - #93 fix: the documented option node.opts has no effect, the code reads node.options
+ *  - #95 docs: the option quiet is not documented
+ *  - #111 feat!: invalid option values make the task fail
+ *  - #117 fix: mocha.bail false stops after the first failed test with mocha 12
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -31,8 +39,7 @@ const utils    = require( "../utils"  );
  *  has already ensured the presence of required parameters; additional
  *  validation of the parameter content may be performed here in some cases.
  *
- *  @todo   Consider removing option mutation once all usages are verified
- *          to work without automatic defaulting of output paths.
+ *  If `options.node.exec` is not set, it is set to `process.execPath`.
  *
  *  @param   {grunt}    grunt   - The active Grunt instance, used for optional logging.
  *  @param   {object}   options - An object-literal containing Node.js options to convert.
@@ -42,7 +49,6 @@ module.exports.nodeOptionsToArgs = function nodeOptionsToArgs( grunt, options ) 
   const args = [ ];
 
   if ( ! options.node.exec ) {
-       // See "todo" in function description
        options.node.exec = process.execPath;
   }
 
@@ -63,9 +69,8 @@ module.exports.nodeOptionsToArgs = function nodeOptionsToArgs( grunt, options ) 
  *  parameters; additional validation of the parameter content may be performed
  *  here in some cases.
  *
- *  @todo Currently emits "--option true" for Boolean values for historical reasons.
- *        In the future, this should be removed once all usages are verified to
- *        work with either plain "--option" or "--option=true|false".
+ *  Switches are passed with their value, e.g. `--check-coverage true`; only
+ *  `--all` is passed without one.
  *
  *  @param   {grunt}    grunt   - The active Grunt instance, used for optional logging.
  *  @param   {object}   options - An object containing NYC CLI options to convert.

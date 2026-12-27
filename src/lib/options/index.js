@@ -1,21 +1,22 @@
 /**
- *	lib/options/index.js: grunt-nyc-mocha/options
+ *  src/lib/options/index.js: grunt-nyc-mocha
  *
- *  Public options API of the grunt-nyc-mocha/options module.
- *
- *  This module exposes the stable, documented interface for resolving
- *  task options into arguments for spawned nyc and mocha processes.
- *
- *  Consumers MUST depend on this module path instead of internal
- *  implementation files.
- *
- *  The underlying implementation is intentionally encapsulated and
- *  may change without notice.
+ *  Interface of the options modules: turns the options of a target into the
+ *  arguments for node, nyc and mocha.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/options
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #93 fix: the documented option node.opts has no effect, the code reads node.options
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -33,7 +34,8 @@ const options = require( "./options" );
  *  @function module:grunt-nyc-mocha/options.toArgs
  *  @param    {grunt}                   grunt
  *  @param    {grunt.task}              task
- *  @return   TODO
+ *  @returns  {{ args: string[], opts: object }} The arguments and the options of the run
+ *  @throws   {Error} If `grunt` or `task` is missing
  */
 module.exports.toArgs = function toArgs( grunt, task ) {
   if ( ! task ) { throw new Error( STRINGS.ERROR_MSG_MISSING_TASK_I )}

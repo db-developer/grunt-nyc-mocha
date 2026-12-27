@@ -2,7 +2,10 @@
 <br><a name="module_grunt-nyc-mocha/constants"></a>
 
 ## grunt-nyc-mocha/constants
-> lib/constants.js: grunt-nyc-mocha/constants
+> src/lib/constants.js: grunt-nyc-mocha
+> 
+>  Name and description of the Grunt task. The name is public, the module is
+>  not: it may change without notice.
 
 
 * [grunt-nyc-mocha/constants](#module_grunt-nyc-mocha/constants)

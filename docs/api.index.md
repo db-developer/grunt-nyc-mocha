@@ -12,7 +12,7 @@
     * [.TASKNAME](api.md/constants.md#module_grunt-nyc-mocha/constants.TASKNAME) : <code>string</code>
     * [.TASKDESCRIPTION](api.md/constants.md#module_grunt-nyc-mocha/constants.TASKDESCRIPTION) : <code>string</code>
 * [grunt-nyc-mocha/options](api.md/options/index.md#module_grunt-nyc-mocha/options)
-    * [.toArgs(grunt, task)](api.md/options/index.md#module_grunt-nyc-mocha/options.toArgs) ⇒
+    * [.toArgs(grunt, task)](api.md/options/index.md#module_grunt-nyc-mocha/options.toArgs) ⇒ <code>Object</code>
 * [grunt-nyc-mocha/options/builder](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder)
     * [.nodeOptionsToArgs(grunt, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.nodeOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
     * [.nycOptionsToArgs(grunt, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.nycOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>

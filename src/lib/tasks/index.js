@@ -1,21 +1,21 @@
 /**
- *	lib/tasks/index.js: grunt-nyc-mocha/tasks
+ *  src/lib/tasks/index.js: grunt-nyc-mocha
  *
- *  Public API of the grunt-nyc-mocha/tasks module.
- *
- *  This module exposes the stable, documented interface
- *  for running the plugins task
- *
- *  Consumers MUST depend on this module path instead of
- *  internal implementation files.
- *
- *  The underlying implementation is intentionally 
- *  encapsulated and may change without notice.
+ *  Interface of the tasks modules: runs the task `nyc_mocha`.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/tasks
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #56 docs: link doc comments by name path instead of page paths
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

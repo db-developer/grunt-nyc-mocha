@@ -2,15 +2,10 @@
 <br><a name="module_grunt-nyc-mocha/tasks/nycmocha"></a>
 
 ## grunt-nyc-mocha/tasks/nycmocha
-> lib/tasks/nycmocha.js: grunt-nyc-mocha
+> src/lib/tasks/nycmocha.js: grunt-nyc-mocha
 > 
->  Internal implementation for running the grunt-nyc-mocha
->  plugin task.
-> 
->  ⚠ This module is NOT part of the public API surface.
->  It may change at any time without semver guarantees.
-> 
->  External consumers MUST use `grunt-nyc-mocha/tasks` instead.
+>  Runs the task `nyc_mocha`: starts node with nyc and mocha.
+>  It is not part of the public interface and may change without notice.
 
 
 * [grunt-nyc-mocha/tasks/nycmocha](#module_grunt-nyc-mocha/tasks/nycmocha)

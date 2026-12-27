@@ -1,5 +1,5 @@
 /**
- *  © 2024 - 2026, db-developer.
+ *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Grunt configuration of the task "call_npm": packs build/ into dist/ (npm

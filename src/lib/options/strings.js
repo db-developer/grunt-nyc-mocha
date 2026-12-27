@@ -1,18 +1,23 @@
 /**
- *	lib/options/strings.js: grunt-nyc-mocha/options/strings
+ *  src/lib/options/strings.js: grunt-nyc-mocha
  *
- *  Internal implementation of constants used by the option
- *  handling logic for grunt-nyc-mocha.
- *
- *  ⚠ This module is NOT part of the public API surface.
- *  It may change at any time without semver guarantees.
- *
- *  External consumers MUST use `grunt-nyc-mocha/options` instead.
+ *  Error messages and argument names used by the options modules.
+ *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/options/strings
  *
  *//*
- *  © 2026, db-developer.
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #92 fix: the option nyc.all has no effect
+ *  - #93 fix: the documented option node.opts has no effect, the code reads node.options
+ *  - #117 fix: mocha.bail false stops after the first failed test with mocha 12
+ *  - #126 docs: unify the file headers and remove outdated comments
+ *
+ *  © 2019 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

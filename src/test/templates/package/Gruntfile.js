@@ -17,6 +17,7 @@
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #170 fix: node.exec does not apply to the tests
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
@@ -56,6 +57,9 @@ const exclude  = { opts: [ "--exclude", "src/lib/untested.js" ]};
 const otherwd  = "packages/b";
 const ignore   = [ "--ignore", "test/slow/**" ];
 
+// a copy of the Node.js that runs the test, see 90.01.package.spec.js
+const mynode   = `${ __dirname }/nodeexec/mynode${ process.platform === "win32" ? ".exe" : "" }`;
+
 module.exports = function( grunt ) {
   grunt.initConfig({
     nyc_mocha: {
@@ -78,6 +82,7 @@ module.exports = function( grunt ) {
       nocheck:  { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: { reporter }}}},
       unknown:  { src: "src/test/**/*.spec.js", options: { nyc: { include: includes, coverage: { reporter, line: 100 }}}},
       nodeflag: { src: "nodeflag/*.spec.js",    options: { nyc: { includes, coverage: { reporter }}, mocha: { opts: [ "--expose-gc" ]}}},
+      nodeexec: { src: "nodeexec/*.spec.js",    options: { nyc: { includes, coverage: { reporter }}, node: { exec: mynode }}},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}
     }
   });

@@ -52,6 +52,9 @@ This file records every change that affects users of the package, including chan
 - The README, section "versioning", classifies bug fixes that restore
   documented behavior but can make a run fail that succeeded by mistake
   before as a minor change (#156)
+- `docs/options.md`, section "ES modules", says that nyc does not measure ES
+  modules that are loaded with `import`, and what this means for the
+  thresholds (#176)
 
 ### Deprecated
 

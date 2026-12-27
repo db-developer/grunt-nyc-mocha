@@ -21,7 +21,8 @@
  *  - a relative working directory: the test files, the coverage, the ignore
  *    patterns of mocha and a test file whose name starts with '-'
  *  - patterns in 'src' without a file, and a target without 'src'
- *  - a run that measures no file, with and without a check of the coverage
+ *  - a run that measures no file, with and without a check of the coverage, and
+ *    because the test imports an ES module
  *  - unknown options, also in the examples of the documentation
  *  - an option of Node.js in 'mocha.opts' reaches the tests
  *  - a failing test, a missing working directory, an invalid option and a
@@ -46,6 +47,7 @@
  *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
+ *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -388,6 +390,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "nofile" );
       expect( result.output ).to.contain( TESTTITLE );
       expect( result.output ).to.contain( "Warning: nyc measured no file" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'esmodule' should warn and name the cause: nyc does not measure the imported ES module (#176)", () => {
+      const result = runGrunt( cwd, "esmodule" );
+      expect( result.output ).to.contain( "run with an ES module" );
+      expect( result.output ).to.contain( "Warning: nyc measured no file" );
+      expect( result.output ).to.contain( "nyc does not measure ES modules that are loaded with 'import'." );
       expect( result.status ).to.be( 0 );
     });
 

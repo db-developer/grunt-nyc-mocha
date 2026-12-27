@@ -8,7 +8,6 @@ module.exports = {
   ANY:          "any",
   API:          "api",
   BUILD:        "build",
-  BUILDWP:      "webpack_build",
   BUILDRO:      "rollup_build",
   CHKOUTDATED:  "check_outdated",
   CALL_NPM:     "call_npm",

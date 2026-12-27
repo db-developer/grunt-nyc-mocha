@@ -40,7 +40,7 @@ module.exports = function( grunt ) {
                                           strings.MKDIR,    `${ strings.COPY  }:build`,
                                           strings.JSONFILE, strings.BUILDRO ]);
 
-  // run rollup (there can be targets for webpack and rollup, but for now just rollup)
+  // run rollup: bundle the entry module into build/
   grunt.registerTask( strings.BUILDRO,  [ strings.CALL_ROLLUP ]);
 
   // run default

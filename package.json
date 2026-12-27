@@ -46,12 +46,8 @@
     "nyc": ">=14.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.9",
     "@eslint/js": "^10.0.1",
     "@rollup/plugin-commonjs": "^29.1.2",
-    "@rollup/plugin-json": "^6.2.0",
-    "@rollup/plugin-node-resolve": "^16.1.0",
-    "babel-loader": "^10.1.1",
     "expect.js": "^0.3.1",
     "globals": "^17.15.1",
     "grunt": "^1.6.3",

@@ -63,6 +63,7 @@ This file records every change that affects users of the package, including chan
 - The README, section "versioning", classifies reading an environment variable
   that all db-developer Grunt plugins share as minor, and making the task fail
   where it succeeded before as major (#86)
+- The README says that functions in the options are not supported (#128)
 - `CHANGELOG.md` says what it records and which conventions it follows,
   and the section `[Unreleased]` lists all six kinds of change of Keep a
   Changelog (#47)

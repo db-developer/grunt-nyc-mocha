@@ -66,7 +66,8 @@ This is **deprecated: from version 4.0.0 on, the task fails.** It does not apply
 patterns: leave `src` out if you want mocha to choose the tests.
 
 If only some of the patterns match no file, the task logs a warning that names these patterns, and runs the tests
-of the others. Patterns that exclude files (`!…`) are not named.
+of the others. Patterns that exclude files (`!…`) are not named. **This stays a warning, also from version 4.0.0 on:**
+a single pattern without a file can be intended, e.g. for a test folder that does not exist yet.
 
 ### Options of node
 

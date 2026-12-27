@@ -22,6 +22,10 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- The environment variable `DRYRUN` switches on a dry run: with `DRYRUN=true`,
+  the task prints the command line and runs **no tests**, unless the option
+  `dryrun` is `false`. If your environment already sets `DRYRUN` for another
+  tool, see `docs/options.md`, section "Dry run" (#77)
 - The option `quiet` is documented: it suppresses the output of nyc and
   mocha (#95)
 
@@ -34,6 +38,9 @@ All notable changes to this project will be documented in this file.
   still means "not set" (#50, #111)
 - **Breaking:** `0` is passed on as `mocha.timeout` and as a threshold in
   `nyc.coverage`; before, nyc and mocha used their own default (#111)
+- The README, section "versioning", classifies reading an environment variable
+  that all db-developer Grunt plugins share as minor, and making the task fail
+  where it succeeded before as major (#86)
 
 ### Deprecated
 

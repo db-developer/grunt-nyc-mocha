@@ -26,6 +26,7 @@
     * [.getNYCOptions()](api.md/options/defaults.md#module_grunt-nyc-mocha/options/defaults.getNYCOptions) ⇒ <code>object</code>
 * [grunt-nyc-mocha/options/options](api.md/options/options.md#module_grunt-nyc-mocha/options/options)
     * [.getOptions()](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getOptions) ⇒ <code>Object</code>
+    * [.getDryrun([value])](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getDryrun) ⇒ <code>boolean</code>
     * [.getTaskOptions(task, [grunt])](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
 * [grunt-nyc-mocha/options/strings](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings)
     * [.ERROR_MSG_MISSING_GRUNT](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_GRUNT) : <code>string</code>

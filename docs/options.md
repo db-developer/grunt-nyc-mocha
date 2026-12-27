@@ -38,7 +38,7 @@ options: { mocha: { color: process.env.MY_COLORS !== "false" }}   // only "false
 | Option | Valid values | Default | Result |
 | --- | --- | --- | --- |
 | `cwd` | a non-empty string | `process.cwd()` | working directory of the process; relative paths below refer to it |
-| `dryrun` | `true`, `false` | `false` | `true`: only print the command line, run no tests |
+| `dryrun` | `true`, `false` | `DRYRUN`, else `false` | `true`: only print the command line, run no tests; see [Dry run](#dry-run) |
 | `quiet` | `true`, `false` | `false` | `true`: no output of nyc and mocha, not even of failed tests; the task still fails if they fail |
 | `node`, `nyc`, `mocha` | an object | `{ }` | the options below |
 | any option | any other value | – | the task fails |
@@ -96,6 +96,51 @@ If an option is not set, mocha uses its configuration file or its own default. S
 | `mocha.ui` | a non-empty string | `--ui` | the interface, e.g. `"tdd"` |
 
 Every entry of a list is a string, also a number: write `[ "--retries", "2" ]`, not `[ "--retries", 2 ]`.
+
+## Dry run
+
+A dry run only prints the command line. **No test runs, and the task succeeds.** The first of these that
+is set applies:
+
+1. the option `dryrun`,
+2. the environment variable `DRYRUN`,
+3. the default `false`.
+
+| Value of the option `dryrun` | Result |
+| --- | --- |
+| `true` | dry run |
+| `false` | the tests run, also if `DRYRUN` is `"true"` |
+| not set, `undefined`, `null` | `DRYRUN` decides |
+| any other value (also `"true"` and `"false"`) | the task fails |
+
+| Value of the environment variable `DRYRUN` | Result |
+| --- | --- |
+| `"true"` | dry run |
+| `"false"` | the tests run |
+| not set, `""` | the default `false`: the tests run |
+| any other value (`"1"`, `"yes"`, `"TRUE"`) | the task fails with `Invalid value for environment variable 'DRYRUN': expected "true" or "false", got <value>` |
+
+`DRYRUN` is read only if the option is not set. The variable is meant for all db-developer Grunt
+plugins with a `dryrun` option, so that one variable sends all of them into a dry run without a change
+to the Gruntfile:
+
+```bash
+DRYRUN=true grunt nyc_mocha
+```
+
+A target that must always run sets the option, which wins over the variable:
+
+```javascript
+test: { src: "./src/test/**/*.spec.js", options: { dryrun: false }}   // runs the tests, also with DRYRUN=true
+```
+
+The task reads `DRYRUN` since version 3.0.0. If your environment already sets `DRYRUN` for another tool,
+the task now runs dry (`"true"`) or fails (any value but `"true"`, `"false"` and `""`). Set the option
+`dryrun` in the targets, or empty the variable for the Grunt run, which counts as not set:
+
+```bash
+DRYRUN= grunt nyc_mocha
+```
 
 ## Example
 

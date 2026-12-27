@@ -12,6 +12,7 @@
  *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
+ *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -54,7 +55,8 @@ const _DEFAULT_TEMP_DIR = ".nyc_output";
  *  @ignore
  */
 const _MSG_UNMEASURED = "Warning: nyc measured no file, so every threshold in 'nyc.coverage' counts as met. "
-                      + "Check 'nyc.includes', 'nyc.excludes' and 'cwd', and whether the tests load the files to measure.";
+                      + "Check 'nyc.includes', 'nyc.excludes' and 'cwd', and whether the tests load the files to measure. "
+                      + "nyc does not measure ES modules that are loaded with 'import'.";
 
 /**
  *  Returns normalized messages about missing properties.

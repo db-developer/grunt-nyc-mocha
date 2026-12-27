@@ -10,6 +10,7 @@
  *//*
  *  Issues:
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
+ *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -70,6 +71,10 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect( lines ).to.have.length( 1 );
         expect( lines[ 0 ]).to.contain( "Warning: nyc measured no file" );
         expect( lines[ 0 ]).to.contain( "'nyc.includes'" );
+    });
+    it( "should name ES modules that are loaded with 'import' as a cause (#176)", () => {
+        nycmocha.warnUnmeasured( grunt, optionsOf(), START );
+        expect( lines[ 0 ]).to.contain( "nyc does not measure ES modules that are loaded with 'import'." );
     });
     it( "should read the folder in 'nyc.temp', relative to 'cwd'", () => {
         nycmocha.warnUnmeasured( grunt, optionsOf({ temp: "unmeasured" }), START );

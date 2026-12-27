@@ -19,7 +19,8 @@
  *  - coverage thresholds, with and without the option nyc.all
  *  - a relative working directory: the test files and the coverage
  *  - patterns in 'src' without a file, and a target without 'src'
- *  - a run that measures no file, with and without a check of the coverage
+ *  - a run that measures no file, with and without a check of the coverage, and
+ *    because the test imports an ES module
  *  - unknown options, also in the examples of the documentation
  *  - a failing test, a missing working directory, an invalid option and a
  *    missing target, with their messages
@@ -40,6 +41,7 @@
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *  - #166 docs: whether a dry run fails for patterns without a file is not defined
+ *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -345,6 +347,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "nofile" );
       expect( result.output ).to.contain( TESTTITLE );
       expect( result.output ).to.contain( "Warning: nyc measured no file" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'esmodule' should warn and name the cause: nyc does not measure the imported ES module (#176)", () => {
+      const result = runGrunt( cwd, "esmodule" );
+      expect( result.output ).to.contain( "run with an ES module" );
+      expect( result.output ).to.contain( "Warning: nyc measured no file" );
+      expect( result.output ).to.contain( "nyc does not measure ES modules that are loaded with 'import'." );
       expect( result.status ).to.be( 0 );
     });
 

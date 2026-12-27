@@ -100,6 +100,9 @@ announced. One is announced for 4.0.0 so far:
   It cannot warn if the thresholds or the
   folder for the raw data are set only in the configuration file of nyc or
   in `nyc.opts`.
+- nyc does not measure ES modules that are loaded with `import`. The task
+  warns only if nyc measured no file at all (see
+  [ES modules](options.md#es-modules)).
 - With `quiet: true`, the output of nyc and mocha is lost. If the run
   fails, the task can name only the exit code, not the failed test.
 - Newer versions of Grunt, mocha and nyc are allowed without an upper

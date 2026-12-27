@@ -83,6 +83,13 @@ The task reads the raw data of nyc for this, in `nyc.temp` or in the default fol
 warning if thresholds or another folder are set elsewhere, i.e. in the configuration file of nyc or in
 `nyc.opts`.
 
+### ES modules
+
+nyc does not measure ES modules that are loaded with `import`. Without `nyc.all`, they are missing in the
+report, and the thresholds do not count them: a threshold of 100 % can be met although such a module is not
+covered. The task warns only if nyc measured no file at all. With `nyc.all: true`, they count as not covered,
+even if tests run them.
+
 ### Options of node
 
 | Option | Valid values | Default | Result |

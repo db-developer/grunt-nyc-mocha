@@ -15,6 +15,7 @@
  *  - #147 feat: options that the task does not know are ignored without a message
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
+ *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -56,6 +57,7 @@ module.exports = function( grunt ) {
       partly:   { src: [ "src/test/**/*.spec.js", "nomatch/*.spec.js" ], options: { nyc: { coverage: { reporter }}}},
       nosrc:    {                               options: { nyc: { coverage: { reporter }}}},
       nofile:   { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: check }}},
+      esmodule: { src: "esm/*.spec.js",         options: { nyc: { includes: [ "esm/*.mjs" ], extensions: [ ".mjs" ], coverage: check }}},
       nocheck:  { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: { reporter }}}},
       unknown:  { src: "src/test/**/*.spec.js", options: { nyc: { include: includes, coverage: { reporter, line: 100 }}}},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}

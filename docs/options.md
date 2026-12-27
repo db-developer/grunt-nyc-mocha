@@ -93,7 +93,11 @@ warning if thresholds or another folder are set elsewhere, i.e. in the configura
 | Option | Valid values | Default | Result |
 | --- | --- | --- | --- |
 | `node.exec` | a non-empty string | `process.execPath` | path of the Node.js binary |
-| `node.opts` | an array of strings | none | [options of node](https://nodejs.org/api/cli.html), passed on unchanged |
+| `node.opts` | an array of strings | none | [options of node](https://nodejs.org/api/cli.html), passed on unchanged; only for the process of nyc, not for the tests |
+
+nyc starts the tests in another process, which does not get `node.opts`. Options of Node.js for the tests belong in
+`mocha.opts` or in the configuration file of mocha, e.g. `mocha: { opts: [ "--expose-gc" ]}`: mocha then runs the
+tests in a process with these options. The environment variable `NODE_OPTIONS` reaches all processes.
 
 ### Options of nyc
 
@@ -135,7 +139,7 @@ If an option is not set, mocha uses its configuration file or its own default. S
 | `mocha.color` | `true`, `false` | `--color` | `true`: force colored output. `false`: not passed on |
 | `mocha.exec` | a non-empty string | | path of the start script of mocha; default: the installed mocha |
 | `mocha.exit` | `true`, `false` | `--exit` | `true`: end the process after the tests. `false`: not passed on |
-| `mocha.opts` | an array of strings | | any other options of mocha, passed on unchanged |
+| `mocha.opts` | an array of strings | | any other options of mocha, also [options of node](#options-of-node) for the tests, passed on unchanged |
 | `mocha.recursive` | `true`, `false` | `--recursive` | `true`: look for tests in subfolders. `false`: not passed on |
 | `mocha.timeout` | a number of at least 0 | `--timeout` | time limit of a test in milliseconds; `0` switches it off |
 | `mocha.ui` | a non-empty string | `--ui` | the interface, e.g. `"tdd"` |

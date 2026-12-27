@@ -167,9 +167,8 @@
 >  utilities to spawn or execute Mocha programmatically (for example
 >  when running tests as part of a build pipeline).
 > 
->  The candidates are tried in order: `mocha/bin/_mocha` (mocha 11 and
->  earlier) and `mocha/bin/mocha.js` (mocha 12, which no longer ships
->  `bin/_mocha`).
+>  The candidates are tried in order: `mocha/bin/mocha.js` (mocha 10 and
+>  later) and `mocha/bin/mocha` (mocha 7 to 9).
 > 
 >  If the `mocha` package cannot be resolved, the function throws a
 >  descriptive Error indicating that the required peer dependency
@@ -202,7 +201,7 @@
 >  the first one that can be resolved.
 > 
 >  Used to locate start scripts whose location differs between versions
->  of a package (e.g. `mocha/bin/_mocha` vs. `mocha/bin/mocha.js`).
+>  of a package (e.g. `mocha/bin/mocha.js` vs. `mocha/bin/mocha`).
 
 **Returns**: <code>string</code> - The resolved path of the first resolvable specifier.  
 **Throws**:
@@ -219,8 +218,8 @@
 
 **Example**  
 ```js
-resolveFirst([ "mocha/bin/_mocha", "mocha/bin/mocha.js" ])
-   // => ".../node_modules/mocha/bin/mocha.js" (mocha 12)
+resolveFirst([ "mocha/bin/mocha.js", "mocha/bin/mocha" ])
+   // => ".../node_modules/mocha/bin/mocha" (mocha 7 to 9)
 
  
 ```
@@ -439,7 +438,10 @@ isPlainObject({})                  // true
 
 ### grunt-nyc-mocha/utils~PATHS\_BIN\_MOCHA : <code>Array.&lt;string&gt;</code>
 > Candidate start scripts of mocha, in the order they are tried:
->  `bin/_mocha` (mocha 11 and earlier), `bin/mocha.js` (mocha 12).
+>  `bin/mocha.js` (mocha 10 and later), `bin/mocha` (mocha 7 to 9).
+> 
+>  `bin/_mocha` (mocha 11 and earlier) is left out on purpose: it ignores
+>  options of Node.js, e.g. `--expose-gc` (#168).
 
 
 <br><a name="module_grunt-nyc-mocha/utils..PATH_BIN_NYC"></a>

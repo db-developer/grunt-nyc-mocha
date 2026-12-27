@@ -17,4 +17,4 @@ const promise = new Promise(( resolve, reject ) => {
   grunt.tasks([ name ], undefined, () => {});
 });
 
-module.exports.env = promise.catch(( error ) => { grunt.fail.warn( "custom error in 0.0.constants.js" )});
+module.exports.env = promise.catch(( error ) => { grunt.fail.warn( "custom error in 00.00.constants.js" )});

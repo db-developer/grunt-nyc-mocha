@@ -56,6 +56,15 @@ sub: {
 }
 ```
 
+### Patterns without a file
+
+If the patterns in `src` match no file, the task logs a warning that names them. mocha then gets no test file
+and decides itself which tests run: those of its configuration file, else those in `./test`. A typing error in
+`src` can therefore run other tests, and the task still succeeds.
+
+This is **deprecated: from version 4.0.0 on, the task fails.** It does not apply to a target that names no
+patterns: leave `src` out if you want mocha to choose the tests.
+
 ### Options of node
 
 | Option | Valid values | Default | Result |

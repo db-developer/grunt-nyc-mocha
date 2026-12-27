@@ -17,6 +17,7 @@
     * [.nodeOptionsToArgs(grunt, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.nodeOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
     * [.nycOptionsToArgs(grunt, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.nycOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
     * [.mochaOptionsToArgs(grunt, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.mochaOptionsToArgs) ⇒ <code>Array.&lt;string&gt;</code>
+    * [.getPatterns(task)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.getPatterns) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toArgsImpl(grunt, task, options)](api.md/options/builder.md#module_grunt-nyc-mocha/options/builder.toArgsImpl) ⇒ <code>Object</code>
 * [grunt-nyc-mocha/options/defaults](api.md/options/defaults.md#module_grunt-nyc-mocha/options/defaults)
     * [.getMochaOptions()](api.md/options/defaults.md#module_grunt-nyc-mocha/options/defaults.getMochaOptions) ⇒ <code>object</code>

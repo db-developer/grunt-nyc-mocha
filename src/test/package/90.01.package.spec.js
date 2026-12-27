@@ -18,6 +18,7 @@
  *    thresholds, also if a report already exists, and measures only the sources
  *  - coverage thresholds, with and without the option nyc.all
  *  - a relative working directory: the test files and the coverage
+ *  - patterns in 'src' without a file, and a target without 'src'
  *  - a failing test, a missing working directory, an invalid option and a
  *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests
@@ -31,6 +32,7 @@
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #138 docs: the example in docs/options.md misses its own coverage thresholds
+ *  - #140 feat: src without a matching file runs the default tests of mocha
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -296,6 +298,20 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.output ).to.contain( "run in the sub-project" );
       expect( result.output ).to.contain( "ERROR: Coverage for functions (50%) does not meet global threshold (100%)" );
       expect( result.status ).not.to.be( 0 );
+    });
+
+    it( "Target 'nomatch' should name its pattern and run the default test of mocha (#140)", () => {
+      const result = runGrunt( cwd, "nomatch" );
+      expect( result.output ).to.contain( "Warning: no file matches 'nomatch/*.spec.js' in 'src'" );
+      expect( result.output ).to.contain( "run by the default of mocha" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'nosrc' should run the default test of mocha without a warning (#140)", () => {
+      const result = runGrunt( cwd, "nosrc" );
+      expect( result.output ).not.to.contain( "no file matches" );
+      expect( result.output ).to.contain( "run by the default of mocha" );
+      expect( result.status ).to.be( 0 );
     });
 
     it( "Target 'failing' with DRYRUN=true should succeed without running the test", () => {

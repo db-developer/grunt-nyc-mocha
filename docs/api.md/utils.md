@@ -5,7 +5,8 @@
 > src/lib/utils.js: grunt-nyc-mocha
 > 
 >  Helper functions of the options and tasks modules: checks of option values,
->  the paths of nyc and mocha, and the errors of a failed start or run.
+>  the paths of nyc and mocha, the raw data of nyc, and the errors of a failed
+>  start or run.
 >  It is not part of the public interface and may change without notice.
 
 
@@ -24,6 +25,7 @@
         * [.isPlainObject(value)](#module_grunt-nyc-mocha/utils.isPlainObject) ⇒ <code>boolean</code>
         * [.toSpawnError(error, [cwd])](#module_grunt-nyc-mocha/utils.toSpawnError) ⇒ <code>Error</code>
         * [.toExitError(error, [child])](#module_grunt-nyc-mocha/utils.toExitError) ⇒ <code>Error</code>
+        * [.isUnmeasured(dir, since)](#module_grunt-nyc-mocha/utils.isUnmeasured) ⇒ <code>boolean</code>
     * _inner_
         * [~FUNCTION](#module_grunt-nyc-mocha/utils..FUNCTION) : <code>string</code>
         * [~TAG_NAME](#module_grunt-nyc-mocha/utils..TAG_NAME) : <code>string</code>
@@ -359,6 +361,26 @@ isPlainObject({})                  // true
 | --- | --- | --- |
 | error | <code>Error</code> | The error of Grunt |
 | [child] | <code>Object</code> | The child process that `grunt.util.spawn` returned |
+
+
+<br><a name="module_grunt-nyc-mocha/utils.isUnmeasured"></a>
+
+### grunt-nyc-mocha/utils.isUnmeasured(dir, since) ⇒ <code>boolean</code>
+> Determines from the raw data of nyc whether a run measured no file (#155).
+>  nyc writes one `.json` file per process, and `{}` if it measured nothing.
+> 
+>  The function answers `true` only if it is sure. Data of an earlier run counts
+>  as measured, because nyc reports it together with that of the current run.
+
+**Returns**: <code>boolean</code> - `true` if nyc wrote data since the start and no file in
+                          the folder holds coverage; `false` if one does, if there
+                          is no new file, if the folder cannot be read, or if a
+                          parameter is missing  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| dir | <code>string</code> | The folder for the raw data of nyc |
+| since | <code>number</code> | The start of the run in milliseconds, see `Date.now()` |
 
 
 <br><a name="module_grunt-nyc-mocha/utils..FUNCTION"></a>

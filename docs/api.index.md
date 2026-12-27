@@ -80,6 +80,7 @@
     * [.getMissingMessage(propertyname)](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.getMissingMessage) ⇒ <code>string</code>
     * [.execute(grunt, task, obj)](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.execute)
     * [.spawn(grunt, task, obj, cmd, args, [opts])](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.spawn) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.warnUnmeasured(grunt, opts, since)](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.warnUnmeasured) ⇒ <code>void</code>
     * [.runTask()](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.runTask) ⇒ <code>Promise</code>
 * [grunt-nyc-mocha/utils](api.md/utils.md#module_grunt-nyc-mocha/utils)
     * _static_
@@ -96,6 +97,7 @@
         * [.isPlainObject(value)](api.md/utils.md#module_grunt-nyc-mocha/utils.isPlainObject) ⇒ <code>boolean</code>
         * [.toSpawnError(error, [cwd])](api.md/utils.md#module_grunt-nyc-mocha/utils.toSpawnError) ⇒ <code>Error</code>
         * [.toExitError(error, [child])](api.md/utils.md#module_grunt-nyc-mocha/utils.toExitError) ⇒ <code>Error</code>
+        * [.isUnmeasured(dir, since)](api.md/utils.md#module_grunt-nyc-mocha/utils.isUnmeasured) ⇒ <code>boolean</code>
     * _inner_
         * [~FUNCTION](api.md/utils.md#module_grunt-nyc-mocha/utils..FUNCTION) : <code>string</code>
         * [~TAG_NAME](api.md/utils.md#module_grunt-nyc-mocha/utils..TAG_NAME) : <code>string</code>

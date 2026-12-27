@@ -12,6 +12,7 @@
     * [.getMissingMessage(propertyname)](#module_grunt-nyc-mocha/tasks/nycmocha.getMissingMessage) ⇒ <code>string</code>
     * [.execute(grunt, task, obj)](#module_grunt-nyc-mocha/tasks/nycmocha.execute)
     * [.spawn(grunt, task, obj, cmd, args, [opts])](#module_grunt-nyc-mocha/tasks/nycmocha.spawn) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.warnUnmeasured(grunt, opts, since)](#module_grunt-nyc-mocha/tasks/nycmocha.warnUnmeasured) ⇒ <code>void</code>
     * [.runTask()](#module_grunt-nyc-mocha/tasks/nycmocha.runTask) ⇒ <code>Promise</code>
 
 
@@ -71,10 +72,29 @@ getMissingMessage( "obj.args" )          // => "execute: Missing property 'obj.a
 | [opts] | <code>Object</code> | Options of the process (`cwd`, `env`, `stdio`) |
 
 
+<br><a name="module_grunt-nyc-mocha/tasks/nycmocha.warnUnmeasured"></a>
+
+### grunt-nyc-mocha/tasks/nycmocha.warnUnmeasured(grunt, opts, since) ⇒ <code>void</code>
+> Logs a warning if the coverage is checked but nyc measured no file: it then
+>  counts every threshold as met (#155). Call it after a successful run. The
+>  result of the task does not change.
+> 
+>  It logs nothing without `nyc.coverage.check`, in a dry run, if the raw data
+>  of nyc cannot be found, and if a parameter is missing.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| grunt | <code>grunt</code> | The Grunt runtime |
+| opts | <code>Object</code> | The options of the run (`cwd`, `dryrun`, `nyc`) |
+| since | <code>number</code> | The start of the run, see `Date.now()` |
+
+
 <br><a name="module_grunt-nyc-mocha/tasks/nycmocha.runTask"></a>
 
 ### grunt-nyc-mocha/tasks/nycmocha.runTask() ⇒ <code>Promise</code>
-> Run the nyc mocha task.
+> Run the nyc mocha task. After a successful run it checks whether nyc
+>  measured a file, see `warnUnmeasured` (#155).
 
 **Returns**: <code>Promise</code> - ... required by callee to terminate async call (on "then")  
 

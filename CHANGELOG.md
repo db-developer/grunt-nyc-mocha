@@ -37,6 +37,10 @@ This file records every change that affects users of the package, including chan
 - If only some of the patterns in `src` match no file, the task logs a warning
   that names them, e.g. a pattern with a typing error. The tests of the other
   patterns run as before (#153)
+- A warning if nyc measured no file although `nyc.coverage.check` is `true`,
+  e.g. because of a typing error in `nyc.includes`. nyc counts every threshold
+  as met then, and the task still succeeds. See `docs/options.md`, section
+  "Runs that measure no file" (#155)
 
 ### Changed
 

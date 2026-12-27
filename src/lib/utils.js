@@ -2,7 +2,8 @@
  *  src/lib/utils.js: grunt-nyc-mocha
  *
  *  Helper functions of the options and tasks modules: checks of option values,
- *  the paths of nyc and mocha, and the errors of a failed start or run.
+ *  the paths of nyc and mocha, the raw data of nyc, and the errors of a failed
+ *  start or run.
  *  It is not part of the public interface and may change without notice.
  *
  *  @module grunt-nyc-mocha/utils
@@ -18,6 +19,7 @@
  *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
  *  - #124 test: check the coverage per file and test the messages for a missing mocha or nyc
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -30,6 +32,7 @@
 "use strict";
 
 const fs       = require( "node:fs"   );
+const nodepath = require( "node:path" );
 const nodeutil = require( "node:util" );
 
 /**
@@ -477,4 +480,38 @@ module.exports.toExitError = function toExitError( error, child ) {
   const reason = child.signalCode ? `was ended by signal ${ child.signalCode }`
                                   : `failed with exit code ${ child.exitCode }`;
   return new Error( `'nyc mocha' ${ reason }`, { cause: error });
+}
+
+/**
+ *  The raw data that nyc writes for a process in which it measured no file (#155).
+ *
+ *  @ignore
+ */
+const _NO_COVERAGE = "{}";
+
+/**
+ *  Determines from the raw data of nyc whether a run measured no file (#155).
+ *  nyc writes one `.json` file per process, and `{}` if it measured nothing.
+ *
+ *  The function answers `true` only if it is sure. Data of an earlier run counts
+ *  as measured, because nyc reports it together with that of the current run.
+ *
+ *  @param   {string}  dir   The folder for the raw data of nyc
+ *  @param   {number}  since The start of the run in milliseconds, see `Date.now()`
+ *  @returns {boolean}       `true` if nyc wrote data since the start and no file in
+ *                           the folder holds coverage; `false` if one does, if there
+ *                           is no new file, if the folder cannot be read, or if a
+ *                           parameter is missing
+ */
+module.exports.isUnmeasured = function isUnmeasured( dir, since ) {
+  let stats;
+  try {
+    stats = fs.readdirSync( dir, { withFileTypes: true })
+              .filter(( entry ) => entry.isFile() && entry.name.endsWith( ".json" ))
+              .map((    entry ) => fs.statSync( nodepath.join( dir, entry.name )));
+  }
+  catch { return false; } // nothing is known, e.g. nyc uses another folder
+
+  return stats.some((  stat ) => stat.mtimeMs >= ( since ?? Infinity )) &&
+         stats.every(( stat ) => stat.size === _NO_COVERAGE.length );
 }

@@ -30,6 +30,15 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [3.0.1] - \<date\>
+
+### Fixed
+
+- The example in `docs/options.md` failed its own coverage thresholds, because it
+  also measured configuration files and the coverage report. It now measures only
+  the source files, with `nyc.includes`. The description of `nyc.excludes` says
+  that the option replaces the default excludes of nyc (#138)
+
 ## [3.0.0] - 2026-12-27
 
 This release contains breaking changes. The first section of

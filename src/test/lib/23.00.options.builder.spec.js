@@ -278,6 +278,22 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value.args.includes( "--statements" )).to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
+      it( "should pass '--all' to nyc, before the path of mocha, if options.nyc.all is true", () => {
+          const opts         = options.getTaskOptions( env.task );
+                opts.nyc.all = true;
+          const { args }     = builder.toArgsImpl( env.grunt, env.task, opts );
+          expect( args.filter(( arg ) => arg === "--all" ).length ).to.be( 1 );
+          expect( args.indexOf( "--all" )).to.be.greaterThan( args.indexOf( opts.nyc.exec   ));
+          expect( args.indexOf( "--all" )).to.be.lessThan(    args.indexOf( opts.mocha.exec ));
+      });
+      [ false, undefined, null ].forEach(( all ) => {
+        it( `should not pass '--all' to nyc if options.nyc.all is ${ all }`, () => {
+            const opts         = options.getTaskOptions( env.task );
+                  opts.nyc.all = all;
+            const { args }     = builder.toArgsImpl( env.grunt, env.task, opts );
+            expect( args.includes( "--all" )).not.to.be.ok();
+        });
+      });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.clean = undefined)", () => {
           const clean          = undefined;
           const opts           = options.getTaskOptions( env.task );

@@ -52,6 +52,12 @@ const OPTIONS = {
    *  @memberof module:grunt-nyc-mocha/options/strings
    *  @default
    */
+  OPTIONS_ALL:                   "--all",
+  /**
+   *  @constant {string}  
+   *  @memberof module:grunt-nyc-mocha/options/strings
+   *  @default
+   */
   OPTIONS_BAILOUT:               "--bail",
   /**
    *  @constant {string}  

@@ -18,6 +18,14 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
+## [3.0.0] - \<date\>
+
+### Fixed
+
+- **Breaking:** The option `nyc.all` is passed to nyc; before, it had no
+  effect. With `nyc.all: true`, files that no test loads count as well, and
+  the coverage can drop below your thresholds (#92)
+
 ## [2.1.0] - 2026-12-27
 
 This release announces the breaking changes of 3.0.0 and does not change the

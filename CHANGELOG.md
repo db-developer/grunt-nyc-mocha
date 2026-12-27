@@ -8,24 +8,44 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- `docs/obsidian.md` explains the Obsidian vault and its plugins; the
-  plugin folders carry their license texts (#39)
+- No additions yet
 
 ### Changed
 
-- Updated the devDependencies `@babel/core` 8.1.9, `globals` 17.15.1,
-  `grunt-call-npm` 3, `grunt-check-outdated` 3, `grunt-jsdoc2md` 4 and
-  `grunt-jsonfile` 3 (#82)
+- No changes yet
 
 ### Fixed
 
 - No fixes yet
 
-## [2.0.3] - \<date\>
+## [2.1.0] - \<date\>
+
+This release announces the breaking changes of 3.0.0 and does not change the
+behavior of the task. See the first section of [README.md](README.md).
+
+### Added
+
+- `docs/obsidian.md` explains the Obsidian vault and its plugins; the
+  plugin folders carry their license texts (#39)
 
 ### Changed
 
-- No changes yet
+- The README lists what changes with 3.0.0 and asks you to try 3.0.0 before
+  you switch (#100)
+- The README, section "versioning", states that a breaking change is
+  announced as deprecated in a minor release before the major release that
+  makes it, and that its issue carries the label `breaking` (#87)
+
+### Deprecated
+
+- Invalid option values that the task ignores or converts: with 3.0.0 they
+  make the task fail (#100)
+- The undocumented option `node.options`: use `node.opts` as soon as you
+  use 3.0.0; before 3.0.0, `node.opts` has no effect (#100)
+- mocha before 7.0.0, nyc before 14.0.0 and grunt before 1.3.0: 3.0.0
+  requires these versions or later (#100)
+- The folder `docs/` in the npm package: 3.0.0 no longer contains it; the
+  documentation stays available on GitHub (#100)
 
 ## [2.0.2] - 2026-12-11
 

@@ -26,13 +26,16 @@
     * [.getNYCOptions()](api.md/options/defaults.md#module_grunt-nyc-mocha/options/defaults.getNYCOptions) ⇒ <code>object</code>
 * [grunt-nyc-mocha/options/options](api.md/options/options.md#module_grunt-nyc-mocha/options/options)
     * [.getOptions()](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getOptions) ⇒ <code>Object</code>
-    * [.getTaskOptions(task)](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
+    * [.getDryrun([value])](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getDryrun) ⇒ <code>boolean</code>
+    * [.getTaskOptions(task, [grunt])](api.md/options/options.md#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
 * [grunt-nyc-mocha/options/strings](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings)
     * [.ERROR_MSG_MISSING_GRUNT](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_GRUNT) : <code>string</code>
     * [.ERROR_MSG_MISSING_OPTIONS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_OPTIONS) : <code>string</code>
     * [.ERROR_MSG_MISSING_TASK_I](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_I) : <code>string</code>
     * [.ERROR_MSG_MISSING_TASK_II](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_II) : <code>string</code>
+    * [.OPTIONS_ALL](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_ALL) : <code>string</code>
     * [.OPTIONS_BAILOUT](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_BAILOUT) : <code>string</code>
+    * [.OPTIONS_NO_BAILOUT](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NO_BAILOUT) : <code>string</code>
     * [.OPTIONS_BRANCHES](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_BRANCHES) : <code>string</code>
     * [.OPTIONS_CHECK_COVERAGE](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_CHECK_COVERAGE) : <code>string</code>
     * [.OPTIONS_CLEAN](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_CLEAN) : <code>string</code>
@@ -45,7 +48,7 @@
     * [.OPTIONS_INCLUDE](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_INCLUDE) : <code>string</code>
     * [.OPTIONS_LINES](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_LINES) : <code>string</code>
     * [.OPTIONS_MOCHA_OPTS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_MOCHA_OPTS) : <code>string</code>
-    * [.OPTIONS_NODE_OPTIONS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTIONS) : <code>string</code>
+    * [.OPTIONS_NODE_OPTS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTS) : <code>string</code>
     * [.OPTIONS_NYC_COVERAGE_REPORTER](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_COVERAGE_REPORTER) : <code>string</code>
     * [.OPTIONS_NYC_EXCLUDES](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXCLUDES) : <code>string</code>
     * [.OPTIONS_NYC_EXTENSIONS](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXTENSIONS) : <code>string</code>
@@ -78,6 +81,11 @@
     * [.runTask()](api.md/tasks/nycmocha.md#module_grunt-nyc-mocha/tasks/nycmocha.runTask) ⇒ <code>Promise</code>
 * [grunt-nyc-mocha/utils](api.md/utils.md#module_grunt-nyc-mocha/utils)
     * _static_
+        * [.KINDS](api.md/utils.md#module_grunt-nyc-mocha/utils.KINDS) : <code>Object.&lt;string, {expected: string, test: function()}&gt;</code>
+        * [.invalid(path, expected, value)](api.md/utils.md#module_grunt-nyc-mocha/utils.invalid) ⇒ <code>TypeError</code>
+        * [.isUnset(value)](api.md/utils.md#module_grunt-nyc-mocha/utils.isUnset) ⇒ <code>boolean</code>
+        * [.object([value], path)](api.md/utils.md#module_grunt-nyc-mocha/utils.object) ⇒ <code>Object</code>
+        * [.take(source, prefix, defaults, schema)](api.md/utils.md#module_grunt-nyc-mocha/utils.take) ⇒ <code>Object</code>
         * [.forEachOption(grunt, options, name, callback)](api.md/utils.md#module_grunt-nyc-mocha/utils.forEachOption)
         * [.getMochaPath(grunt)](api.md/utils.md#module_grunt-nyc-mocha/utils.getMochaPath) ⇒ <code>string</code>
         * [.resolveFirst(specifiers, [resolve])](api.md/utils.md#module_grunt-nyc-mocha/utils.resolveFirst) ⇒ <code>string</code>

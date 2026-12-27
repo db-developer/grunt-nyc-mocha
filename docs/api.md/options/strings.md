@@ -18,7 +18,9 @@
     * [.ERROR_MSG_MISSING_OPTIONS](#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_OPTIONS) : <code>string</code>
     * [.ERROR_MSG_MISSING_TASK_I](#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_I) : <code>string</code>
     * [.ERROR_MSG_MISSING_TASK_II](#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_II) : <code>string</code>
+    * [.OPTIONS_ALL](#module_grunt-nyc-mocha/options/strings.OPTIONS_ALL) : <code>string</code>
     * [.OPTIONS_BAILOUT](#module_grunt-nyc-mocha/options/strings.OPTIONS_BAILOUT) : <code>string</code>
+    * [.OPTIONS_NO_BAILOUT](#module_grunt-nyc-mocha/options/strings.OPTIONS_NO_BAILOUT) : <code>string</code>
     * [.OPTIONS_BRANCHES](#module_grunt-nyc-mocha/options/strings.OPTIONS_BRANCHES) : <code>string</code>
     * [.OPTIONS_CHECK_COVERAGE](#module_grunt-nyc-mocha/options/strings.OPTIONS_CHECK_COVERAGE) : <code>string</code>
     * [.OPTIONS_CLEAN](#module_grunt-nyc-mocha/options/strings.OPTIONS_CLEAN) : <code>string</code>
@@ -31,7 +33,7 @@
     * [.OPTIONS_INCLUDE](#module_grunt-nyc-mocha/options/strings.OPTIONS_INCLUDE) : <code>string</code>
     * [.OPTIONS_LINES](#module_grunt-nyc-mocha/options/strings.OPTIONS_LINES) : <code>string</code>
     * [.OPTIONS_MOCHA_OPTS](#module_grunt-nyc-mocha/options/strings.OPTIONS_MOCHA_OPTS) : <code>string</code>
-    * [.OPTIONS_NODE_OPTIONS](#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTIONS) : <code>string</code>
+    * [.OPTIONS_NODE_OPTS](#module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTS) : <code>string</code>
     * [.OPTIONS_NYC_COVERAGE_REPORTER](#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_COVERAGE_REPORTER) : <code>string</code>
     * [.OPTIONS_NYC_EXCLUDES](#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXCLUDES) : <code>string</code>
     * [.OPTIONS_NYC_EXTENSIONS](#module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_EXTENSIONS) : <code>string</code>
@@ -77,10 +79,20 @@
 ### grunt-nyc-mocha/options/strings.ERROR\_MSG\_MISSING\_TASK\_II : <code>string</code>
 **Default**: <code>&quot;Function &#x27;toArgsImpl&#x27;: missing parameter &#x27;task&#x27;.&quot;</code>  
 
+<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_ALL"></a>
+
+### grunt-nyc-mocha/options/strings.OPTIONS\_ALL : <code>string</code>
+**Default**: <code>&quot;--all&quot;</code>  
+
 <br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_BAILOUT"></a>
 
 ### grunt-nyc-mocha/options/strings.OPTIONS\_BAILOUT : <code>string</code>
 **Default**: <code>&quot;--bail&quot;</code>  
+
+<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NO_BAILOUT"></a>
+
+### grunt-nyc-mocha/options/strings.OPTIONS\_NO\_BAILOUT : <code>string</code>
+**Default**: <code>&quot;--no-bail&quot;</code>  
 
 <br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_BRANCHES"></a>
 
@@ -142,10 +154,10 @@
 ### grunt-nyc-mocha/options/strings.OPTIONS\_MOCHA\_OPTS : <code>string</code>
 **Default**: <code>&quot;options.mocha.opts&quot;</code>  
 
-<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTIONS"></a>
+<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NODE_OPTS"></a>
 
-### grunt-nyc-mocha/options/strings.OPTIONS\_NODE\_OPTIONS : <code>string</code>
-**Default**: <code>&quot;options.node.options&quot;</code>  
+### grunt-nyc-mocha/options/strings.OPTIONS\_NODE\_OPTS : <code>string</code>
+**Default**: <code>&quot;options.node.opts&quot;</code>  
 
 <br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NYC_COVERAGE_REPORTER"></a>
 

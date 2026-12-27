@@ -46,8 +46,8 @@ module.exports.getMochaOptions = function getMochaOptions() {
  */
 module.exports.getNodeOptions = function getNodeOptions() {
   return {
-    options: false,  // optional node options not covered by plugin
-    exec:    false   // defaults to: process.execPath
+    exec:    false,  // defaults to: process.execPath
+    opts:    false   // optional node options not covered by plugin
   };
 }
 

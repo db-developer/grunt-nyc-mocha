@@ -38,6 +38,7 @@ What changes with 3.0.0:
 ## content ##
 
 - Usage
+  - [Requirements (see 'requirements' below)](#requirements)
   - [Getting started guide (see 'getting started' below)](#getting-started)
   - [Reference of all available options](docs/options.md)
   - [Sourcemap support](docs/sourcemapsupport.md)
@@ -53,8 +54,22 @@ What changes with 3.0.0:
 
 [Changelog](CHANGELOG.md)
 
-## getting started ##
+## requirements ##
 
+- Node.js \>= 24
+- Grunt \>= 1.3.0
+- [mocha](https://www.npmjs.com/package/mocha) \>= 7.0.0
+- [nyc](https://www.npmjs.com/package/nyc) \>= 14.0.0
+
+Grunt, mocha and nyc are peer dependencies: your project chooses their
+versions, and npm installs them if they are missing. The lower bounds above
+are the oldest versions this plugin was tested with. Newer versions, also new
+major versions, are allowed but not tested; you use them at your own risk. If
+a newer version offers an option that this plugin does not know, pass it with
+<code>nyc.opts</code>, <code>mocha.opts</code> or, for node, <code>node.opts</code>
+(see [options](docs/options.md)): their content is passed on unchanged.
+
+## getting started ##
 This guide assumes, that you are familiar with the use of [npm](https://npmjs.com "Homepage of npm") and [grunt](https://gruntjs.com "Homepage of grunt").  
 The plugin can be installed by the following command:
 
@@ -87,8 +102,8 @@ options will be merged into tasklevel options, overwriting them.
 module.exports = function( grunt ) {
   grunt.initConfig({
     // among many others ...
-    nyc_mocha:{
-      options: { /*tasklevel options go here*/ }
+    nyc_mocha: {
+      options: { /* tasklevel options go here */ },
       target:  {
         src: "./src/test/**/*.spec.js", // test suites to run...
         options: { /* targetlevel options go here */ }
@@ -96,7 +111,7 @@ module.exports = function( grunt ) {
     }
   });
 
-  grunt.loadNpmTasks( "nyc_mocha" );
+  grunt.loadNpmTasks( "grunt-nyc-mocha" );
 
   grunt.registerTask( "default", [ "nyc_mocha:target" ]);
 }
@@ -112,7 +127,9 @@ Now you can split Gruntfile.js in multiple configuration files:
 
 ```javascript
 // extract from (a much cleaner) Gruntfile.js
-const configPath = ...? // this is where your config files reside
+const path       = require( "node:path" );
+
+const configPath = path.join( process.cwd(), ".config", "grunt" ); // this is where your config files reside
 const data       = { /* some properties, that can be passed on */ };
 
 module.exports = function( grunt ) {
@@ -153,7 +170,8 @@ module.exports = function ( grunt, options ) {
 
 Its public interface is:
 
-- the grunt multitask `nyc_mocha` and its [options](docs/options.md)
+- the grunt multitask `nyc_mocha`, its [options](docs/options.md) and the
+  environment variable `DRYRUN` (see [Dry run](docs/options.md#dry-run))
 - the script `grunt-nyc-mocha/scripts/sourcemapsupport`
 - the supported versions of Node.js (`engines` in `package.json`)
 
@@ -161,10 +179,14 @@ All other modules (`lib/`) are internal, even though the
 [API documentation](docs/api.index.md) describes them.
 
 - **Major:** removing or renaming an option, changing the meaning or the
-  default of an option, removing the script, dropping support for a
-  Node.js version or requiring a newer major version of mocha or nyc
+  default of an option, making the task fail where it succeeded before, or
+  the other way round, except for a shared environment variable (see Minor),
+  removing the script, dropping support for a Node.js version or raising
+  the lowest supported version of mocha, nyc or grunt
 - **Minor:** new options or features that keep existing configurations
-  working
+  working; reading an environment variable that all db-developer Grunt
+  plugins share, such as `DRYRUN`, although an environment that already sets
+  it for another purpose has to change it
 - **Patch:** bug fixes that restore documented behavior, documentation,
   internal and build changes, updates of `devDependencies`
 

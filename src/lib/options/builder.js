@@ -46,8 +46,8 @@ module.exports.nodeOptionsToArgs = function nodeOptionsToArgs( grunt, options ) 
        options.node.exec = process.execPath;
   }
 
-  if ( options.node.options ) {
-       utils.forEachOption( grunt, options.node.options, STRINGS.OPTIONS_NODE_OPTIONS, function( option ) {
+  if ( options.node.opts ) {
+       utils.forEachOption( grunt, options.node.opts, STRINGS.OPTIONS_NODE_OPTS, function( option ) {
          args.push( option );
        });
   }
@@ -157,18 +157,25 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
        if ( options.nyc.coverage.perfile ) {
             args.push( STRINGS.OPTIONS_PER_FILE, STRINGS.TRUE );
        }
-       if ( options.nyc.coverage.branches ) {
+       if ( typeof options.nyc.coverage.branches === "number" ) {
             args.push( STRINGS.OPTIONS_BRANCHES, options.nyc.coverage.branches );
        }
-       if ( options.nyc.coverage.functions ) {
+       if ( typeof options.nyc.coverage.functions === "number" ) {
             args.push( STRINGS.OPTIONS_FUNCTIONS, options.nyc.coverage.functions );
        }
-       if ( options.nyc.coverage.lines ) {
+       if ( typeof options.nyc.coverage.lines === "number" ) {
             args.push( STRINGS.OPTIONS_LINES, options.nyc.coverage.lines );
        }
-       if ( options.nyc.coverage.statements ) {
+       if ( typeof options.nyc.coverage.statements === "number" ) {
             args.push( STRINGS.OPTIONS_STATEMENTS, options.nyc.coverage.statements );
        }
+  }
+
+  /*
+   *  NYC:  Set if nyc should instrument all files --all
+   */
+  if ( options.nyc.all === true ) {
+       args.push( STRINGS.OPTIONS_ALL );
   }
 
   /*
@@ -226,10 +233,6 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
  *  parameters; additional validation of the parameter content may be performed
  *  here in some cases.
  *
- *  @todo   Currently emits "--option true" for Booleans for historical reasons.
- *          This should be removed in the future once all usages are verified
- *          to work with plain "--option" or "--option=true|false".
- *
  *  @param   {grunt}    grunt    - The active Grunt instance, used for optional logging.
  *  @param   {object}   options  - An object containing Mocha CLI options to convert.
  *  @returns {string[]} A flat array of CLI arguments suitable for spawning Mocha.
@@ -246,13 +249,14 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
   args.push( options.mocha.exec );
 
   /*
-   *  mocha:  bailout on first test failure --bail, -b
+   *  mocha:  bailout on first test failure --bail, -b, --no-bail
+   *          Note: mocha 12 reads the value in "--bail false" as a test file (#117)
    */
   if ( options.mocha.bail === true ) {
-       args.push( STRINGS.OPTIONS_BAILOUT, STRINGS.TRUE );
+       args.push( STRINGS.OPTIONS_BAILOUT );
   }
   else if ( options.mocha.bail === false ) {
-       args.push( STRINGS.OPTIONS_BAILOUT, STRINGS.FALSE );
+       args.push( STRINGS.OPTIONS_NO_BAILOUT );
   }
 
   /*
@@ -265,7 +269,7 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
   /*
    *  mocha:  test timeout threshold (in milliseconds) --timeout
    */
-  if ( options.mocha.timeout ) {
+  if ( typeof options.mocha.timeout === "number" ) {
        args.push( STRINGS.OPTIONS_TIMEOUT, options.mocha.timeout );
   }
 

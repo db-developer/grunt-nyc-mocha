@@ -78,12 +78,6 @@
 >  here in some cases.
 
 **Returns**: <code>Array.&lt;string&gt;</code> - A flat array of CLI arguments suitable for spawning Mocha.  
-**Todo**
-
-- [ ] Currently emits "--option true" for Booleans for historical reasons.
-         This should be removed in the future once all usages are verified
-         to work with plain "--option" or "--option=true|false".
-
 
 | Param | Type | Description |
 | --- | --- | --- |

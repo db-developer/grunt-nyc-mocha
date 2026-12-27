@@ -18,6 +18,51 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
+## [3.0.0] - \<date\>
+
+### Added
+
+- The environment variable `DRYRUN` switches on a dry run: with `DRYRUN=true`,
+  the task prints the command line and runs **no tests**, unless the option
+  `dryrun` is `false`. If your environment already sets `DRYRUN` for another
+  tool, see `docs/options.md`, section "Dry run" (#77)
+- The option `quiet` is documented: it suppresses the output of nyc and
+  mocha (#95)
+
+### Changed
+
+- **Breaking:** An invalid option value makes the task fail, with a message
+  that names the option, the valid values and the value. Before, many of them
+  were ignored or converted: `mocha: { color: "false" }` switched colors on.
+  Numbers have to be numbers, so `timeout: "2000"` fails as well. `false`
+  still means "not set" (#50, #111)
+- **Breaking:** `0` is passed on as `mocha.timeout` and as a threshold in
+  `nyc.coverage`; before, nyc and mocha used their own default (#111)
+- **Breaking:** The plugin requires mocha 7.0.0, nyc 14.0.0 and grunt 1.3.0 or
+  later. The ranges of these peer dependencies are open upwards: newer
+  versions, also new major versions, are allowed without a release of this
+  plugin (#70)
+- The README, section "versioning", classifies reading an environment variable
+  that all db-developer Grunt plugins share as minor, and making the task fail
+  where it succeeded before as major (#86)
+
+### Deprecated
+
+- The option `node.options`: use `node.opts` instead. It still works; the task
+  logs that it is deprecated (#93)
+
+### Fixed
+
+- **Breaking:** The documented option `node.opts` is passed to node; before, it
+  had no effect (#93)
+- **Breaking:** The option `nyc.all` is passed to nyc; before, it had no
+  effect. With `nyc.all: true`, files that no test loads count as well, and
+  the coverage can drop below your thresholds (#92)
+- `mocha.bail: false` no longer stops after the first failed test with
+  mocha 12, and `mocha.bail: true` no longer causes a warning (#117)
+- The first usage example in the README runs: it loads `grunt-nyc-mocha` and
+  has no syntax error (#94)
+
 ## [2.1.0] - 2026-12-27
 
 This release announces the breaking changes of 3.0.0 and does not change the

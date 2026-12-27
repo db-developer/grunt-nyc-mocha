@@ -52,7 +52,19 @@ const OPTIONS = {
    *  @memberof module:grunt-nyc-mocha/options/strings
    *  @default
    */
+  OPTIONS_ALL:                   "--all",
+  /**
+   *  @constant {string}  
+   *  @memberof module:grunt-nyc-mocha/options/strings
+   *  @default
+   */
   OPTIONS_BAILOUT:               "--bail",
+  /**
+   *  @constant {string}  
+   *  @memberof module:grunt-nyc-mocha/options/strings
+   *  @default
+   */
+  OPTIONS_NO_BAILOUT:            "--no-bail",
   /**
    *  @constant {string}  
    *  @memberof module:grunt-nyc-mocha/options/strings
@@ -130,7 +142,7 @@ const OPTIONS = {
    *  @memberof module:grunt-nyc-mocha/options/strings
    *  @default
    */
-  OPTIONS_NODE_OPTIONS:          "options.node.options",
+  OPTIONS_NODE_OPTS:             "options.node.opts",
   /**
    *  @constant {string}  
    *  @memberof module:grunt-nyc-mocha/options/strings

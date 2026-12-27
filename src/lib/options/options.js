@@ -19,8 +19,69 @@
  */
 "use strict";
 
+const nodeutil = require( "node:util"  );
+
 const utils    = require( "../utils"   );
 const defaults = require( "./defaults" );
+
+/**
+ *  The known options of the task and the kinds of their values (#111), see
+ *  `KINDS` of `grunt-nyc-mocha/utils`. The sections `mocha`, `node`, `nyc`,
+ *  `nyc.coverage` and `nyc.sourcemap` are objects with their own entry.
+ *  @ignore
+ */
+const _SCHEMAS = {
+  task:      { cwd:        "string",
+               quiet:      "boolean" },
+  mocha:     { bail:       "boolean",
+               color:      "boolean",
+               exec:       "string",
+               exit:       "boolean",
+               opts:       "strings",
+               recursive:  "boolean",
+               timeout:    "milliseconds",
+               ui:         "string" },
+  node:      { exec:       "string",
+               options:    "strings",   // deprecated, see "opts" (#93)
+               opts:       "strings" },
+  nyc:       { all:        "boolean",
+               clean:      "boolean",
+               excludes:   "strings",
+               exec:       "string",
+               extensions: "strings",
+               includes:   "strings",
+               opts:       "strings",
+               requires:   "strings",
+               temp:       "string" },
+  coverage:  { branches:   "percent",
+               check:      "boolean",
+               dir:        "string",
+               functions:  "percent",
+               lines:      "percent",
+               perfile:    "boolean",
+               reporter:   "strings",
+               statements: "percent" },
+  sourcemap: { create:     "boolean",
+               use:        "boolean" }
+};
+
+/**
+ *  Values of the environment variable `DRYRUN` and their meaning (#77).
+ *  @ignore
+ */
+const _DRYRUN_ENV = { "true": true, "false": false };
+
+/**
+ *  The start of the message for an invalid value of `DRYRUN` (#77).
+ *  @ignore
+ */
+const _MSG_INVALID_DRYRUN_ENV = `Invalid value for environment variable 'DRYRUN': expected "true" or "false", got`;
+
+/**
+ *  The message for the deprecated option `node.options` (#93).
+ *  @ignore
+ */
+const _MSG_NODE_OPTIONS = "The option 'node.options' is deprecated and will be removed, use 'node.opts' instead.";
 
 /**
  *  Defines and returns the set of options that is passed to task 'nyc_mocha'.
@@ -34,35 +95,98 @@ module.exports.getOptions = function getOptions() {
   return {
     cwd:    process.cwd(), // working directory for nyc + mocha runs
     dryrun: false,         // dry run - do nothing just print cmd line
+    quiet:  false          // suppress the output of nyc + mocha
   };
 }
 
 /**
- *  Returns grunt task specific options for 'nyc_mocha'.
+ *  Determines whether the task runs as a dry run (#77). The first of
+ *  these that is set applies:
  *
- *  @param  {grunt.task}  task
+ *  1. the option `dryrun`: `true` or `false`; `null` and `undefined`
+ *     count as not set;
+ *  2. the environment variable `DRYRUN`: `"true"` or `"false"`; not set
+ *     or `""` counts as not set;
+ *  3. the default `false`.
  *
- *  @return {Object}  'nyc_mocha' options for grunt task
+ *  `DRYRUN` is read only if the option is not set.
+ *
+ *  @param   {boolean|null} [value]  The value of the option `dryrun`
+ *  @returns {boolean}               `true` for a dry run
+ *  @throws  {TypeError}             If `value` is neither `true`, `false`,
+ *                                   `null` nor `undefined`, or if the option
+ *                                   is not set and `DRYRUN` is neither
+ *                                   `"true"`, `"false"` nor `""`. Strings
+ *                                   are not accepted as option values.
  */
-module.exports.getTaskOptions = function getTaskOptions( task ) {
-  // get task options and clone them, to avoid side effects for other tasks.
-  const  taskopts      = structuredClone( task.options());
+module.exports.getDryrun = function getDryrun( value ) {
+  if ( ! utils.isUnset( value )) {
+    if ( ! utils.KINDS.boolean.test( value )) {
+         throw utils.invalid( "dryrun", utils.KINDS.boolean.expected, value );
+    }
+    return value;
+  }
+
+  const env = process.env.DRYRUN;
+  if (( env === undefined ) || ( env === "" )) { return module.exports.getOptions().dryrun; }
+  if ( ! Object.hasOwn( _DRYRUN_ENV, env )) {
+       throw new TypeError( `${ _MSG_INVALID_DRYRUN_ENV } ${ nodeutil.inspect( env )}` );
+  }
+  return _DRYRUN_ENV[ env ];
+}
+
+/**
+ *  Returns the effective options of the current target of 'nyc_mocha':
+ *  the defaults, overridden by the valid values of the task.
+ *
+ *  - The options are copied with `structuredClone` first, so neither the
+ *    configuration of the task nor the defaults are changed. A function
+ *    anywhere in the options makes the copy fail.
+ *  - Not set, `undefined` and `null` apply the default. `false` does so too,
+ *    except for an option that is switched on and off (`true`, `false`).
+ *  - Unknown keys are dropped.
+ *  - The deprecated option `node.options` is returned as `node.opts`, unless
+ *    that is set as well (#93).
+ *  - `dryrun` is resolved by `getDryrun()`: if the option is not set, the
+ *    environment variable `DRYRUN` decides (#77).
+ *
+ *  @param   {grunt.task} task
+ *  @param   {grunt}      [grunt] - Logs that `node.options` is deprecated;
+ *                                  without it, nothing is logged
+ *
+ *  @return  {Object}       'nyc_mocha' options for grunt task
+ *  @throws  {TypeError}    If an option has an invalid value, with the message
+ *                          `Invalid value for option '<path>': expected <valid values>, got <value>`,
+ *                          or if `task.options()` returns no plain object,
+ *                          or if `DRYRUN` has an invalid value (see `getDryrun`)
+ *  @throws  {DOMException} `DataCloneError`, if the options hold a function
+ */
+module.exports.getTaskOptions = function getTaskOptions( task, grunt ) {
+  const taskopts = structuredClone( task.options());
 
   if ( ! utils.isPlainObject( taskopts )) {
        throw new TypeError( "'task.options()' is expected to return a plain object." );
   }
 
-  // merge task options with default options, shallow merge of clone is fine
-  const  options       = Object.assign( module.exports.getOptions(), taskopts );
-         options.mocha = Object.assign( defaults.getMochaOptions(),  taskopts.mocha || {});
-         options.node  = Object.assign( defaults.getNodeOptions(),   taskopts.node  || {});
-         options.nyc   = Object.assign( defaults.getNYCOptions(),    taskopts.nyc   || {});
+  const mocha     = utils.object( taskopts.mocha, "mocha"         );
+  const node      = utils.object( taskopts.node,  "node"          );
+  const nyc       = utils.object( taskopts.nyc,   "nyc"           );
+  const coverage  = utils.object( nyc.coverage,   "nyc.coverage"  );
+  const sourcemap = utils.object( nyc.sourcemap,  "nyc.sourcemap" );
 
-  const  covopts       = taskopts?.nyc?.coverage ? taskopts.nyc.coverage  : {};
-         options.nyc.coverage  = Object.assign( defaults.getNYCCoverageOptions(),  covopts );
+  const options         = utils.take( taskopts, "", module.exports.getOptions(), _SCHEMAS.task );
+  options.dryrun        = module.exports.getDryrun( taskopts.dryrun );
+  options.mocha         = utils.take( mocha,     "mocha.",         defaults.getMochaOptions(),        _SCHEMAS.mocha     );
+  options.node          = utils.take( node,      "node.",          defaults.getNodeOptions(),         _SCHEMAS.node      );
+  options.nyc           = utils.take( nyc,       "nyc.",           defaults.getNYCOptions(),          _SCHEMAS.nyc       );
+  options.nyc.coverage  = utils.take( coverage,  "nyc.coverage.",  defaults.getNYCCoverageOptions(),  _SCHEMAS.coverage  );
+  options.nyc.sourcemap = utils.take( sourcemap, "nyc.sourcemap.", defaults.getNYCSourcemapOptions(), _SCHEMAS.sourcemap );
 
-  const  smopts        = taskopts?.nyc?.sourcemap ? taskopts.nyc.sourcemap : {};
-         options.nyc.sourcemap = Object.assign( defaults.getNYCSourcemapOptions(), smopts  );
+  if ( options.node.options ) {
+       grunt?.log.writeln( _MSG_NODE_OPTIONS );
+       options.node.opts = options.node.opts || options.node.options;
+  }
+  delete options.node.options;
 
-  return options
+  return options;
 }

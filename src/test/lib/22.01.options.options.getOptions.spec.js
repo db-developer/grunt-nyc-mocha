@@ -38,16 +38,17 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         const opts = options.getOptions();
         expect( opts ).to.have.key( "cwd"    );
         expect( opts ).to.have.key( "dryrun" );
+        expect( opts ).to.have.key( "quiet"  );
     });
 
     it( "should contain exactly the expected number of properties", () => {
         const opts = options.getOptions();
-        expect( Object.keys( opts ).length ).to.be( 2 );
+        expect( Object.keys( opts ).length ).to.be( 3 );
     });
 
     it( "should not contain unexpected properties", () => {
         const opts  = options.getOptions();
-        const expected = [ "cwd", "dryrun" ];
+        const expected = [ "cwd", "dryrun", "quiet" ];
         expect( Object.keys( opts ).sort()).to.eql( expected.sort());
     });
 

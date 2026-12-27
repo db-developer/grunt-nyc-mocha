@@ -61,9 +61,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value ).to.be.an( "object" );
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
-      it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.node.options = [ 'fun' ])", () => {
+      it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.node.opts = [ 'fun' ])", () => {
           const opts = options.getTaskOptions( env.task );
-                opts.node.options = [ "fun" ];
+                opts.node.opts = [ "fun" ];
           expect(() => { 
             const value = builder.toArgsImpl( env.grunt, env.task, opts )
             // console.log( value );
@@ -278,6 +278,37 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             expect( value.args.includes( "--statements" )).to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
+      [ "branches", "functions", "lines", "statements" ].forEach(( name ) => {
+        it( `should pass 0 for options.nyc.coverage.${ name } to nyc`, () => {
+            const opts                        = options.getTaskOptions( env.task );
+                  opts.nyc.coverage.check     = true;
+                  opts.nyc.coverage[ name ]   = 0;
+            const { args }                    = builder.toArgsImpl( env.grunt, env.task, opts );
+            expect( args[ args.indexOf( `--${ name }` ) + 1 ]).to.be( 0 );
+        });
+      });
+      it( "should pass 0 for options.mocha.timeout to mocha", () => {
+          const opts               = options.getTaskOptions( env.task );
+                opts.mocha.timeout = 0;
+          const { args }           = builder.toArgsImpl( env.grunt, env.task, opts );
+          expect( args[ args.indexOf( "--timeout" ) + 1 ]).to.be( 0 );
+      });
+      it( "should pass '--all' to nyc, before the path of mocha, if options.nyc.all is true", () => {
+          const opts         = options.getTaskOptions( env.task );
+                opts.nyc.all = true;
+          const { args }     = builder.toArgsImpl( env.grunt, env.task, opts );
+          expect( args.filter(( arg ) => arg === "--all" ).length ).to.be( 1 );
+          expect( args.indexOf( "--all" )).to.be.greaterThan( args.indexOf( opts.nyc.exec   ));
+          expect( args.indexOf( "--all" )).to.be.lessThan(    args.indexOf( opts.mocha.exec ));
+      });
+      [ false, undefined, null ].forEach(( all ) => {
+        it( `should not pass '--all' to nyc if options.nyc.all is ${ all }`, () => {
+            const opts         = options.getTaskOptions( env.task );
+                  opts.nyc.all = all;
+            const { args }     = builder.toArgsImpl( env.grunt, env.task, opts );
+            expect( args.includes( "--all" )).not.to.be.ok();
+        });
+      });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.nyc.clean = undefined)", () => {
           const clean          = undefined;
           const opts           = options.getTaskOptions( env.task );
@@ -429,7 +460,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
-            expect( value.args.includes( "--bail" )).to.be.ok();
+            expect( value.args.includes( "--no-bail" )).to.be.ok();
+            expect( value.args.includes( "--bail"    )).not.to.be.ok();
+            expect( value.args.includes( "false"     )).not.to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.bail = true)", () => {
@@ -440,7 +473,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
-            expect( value.args.includes( "--bail" )).to.be.ok();
+            expect( value.args.includes( "--bail"    )).to.be.ok();
+            expect( value.args.includes( "--no-bail" )).not.to.be.ok();
+            expect( value.args.includes( "true"      )).not.to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.exit = false)", () => {

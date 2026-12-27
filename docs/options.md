@@ -104,12 +104,23 @@ The task reads the raw data of nyc for this, in `nyc.temp` or in the default fol
 warning if thresholds or another folder are set elsewhere, i.e. in the configuration file of nyc or in
 `nyc.opts`.
 
+### ES modules
+
+nyc does not measure ES modules that are loaded with `import`. Without `nyc.all`, they are missing in the
+report, and the thresholds do not count them: a threshold of 100 % can be met although such a module is not
+covered. The task warns only if nyc measured no file at all. With `nyc.all: true`, they count as not covered,
+even if tests run them.
+
 ### Options of node
 
 | Option | Valid values | Default | Result |
 | --- | --- | --- | --- |
-| `node.exec` | a non-empty string | `process.execPath` | path of the Node.js binary |
+| `node.exec` | a non-empty string | `process.execPath` | path of the Node.js binary for nyc and the tests; see below if it is not set |
 | `node.opts` | an array of strings | none | [options of node](https://nodejs.org/api/cli.html), passed on unchanged; only for the process of nyc, not for the tests |
+
+If `node.exec` is not set, nyc runs with the Node.js that runs Grunt, and the tests run with the `node` found in
+`PATH`. They differ only if Grunt was started with another Node.js. If `node.exec` is set, `mocha.exec` must be the
+path of a script, not a command such as `"mocha"`. A test that starts `node` itself always gets the one in `PATH`.
 
 nyc starts the tests in another process, which does not get `node.opts`. Options of Node.js for the tests belong in
 `mocha.opts` or in the configuration file of mocha, e.g. `mocha: { opts: [ "--expose-gc" ]}`: mocha then runs the

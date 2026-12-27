@@ -21,9 +21,11 @@
  *  - a relative working directory: the test files, the coverage, the ignore
  *    patterns of mocha and a test file whose name starts with '-'
  *  - patterns in 'src' without a file, and a target without 'src'
- *  - a run that measures no file, with and without a check of the coverage
+ *  - a run that measures no file, with and without a check of the coverage, and
+ *    because the test imports an ES module
  *  - unknown options, also in the examples of the documentation
  *  - an option of Node.js in 'mocha.opts' reaches the tests
+ *  - the tests run with the Node.js of 'node.exec'
  *  - a failing test, a missing working directory, an invalid option and a
  *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests;
@@ -45,7 +47,9 @@
  *  - #166 docs: whether a dry run fails for patterns without a file is not defined
  *  - #168 fix: options of Node.js in mocha.opts have no effect with mocha 11 and earlier
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
+ *  - #170 fix: node.exec does not apply to the tests
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
+ *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -391,6 +395,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.status ).to.be( 0 );
     });
 
+    it( "Target 'esmodule' should warn and name the cause: nyc does not measure the imported ES module (#176)", () => {
+      const result = runGrunt( cwd, "esmodule" );
+      expect( result.output ).to.contain( "run with an ES module" );
+      expect( result.output ).to.contain( "Warning: nyc measured no file" );
+      expect( result.output ).to.contain( "nyc does not measure ES modules that are loaded with 'import'." );
+      expect( result.status ).to.be( 0 );
+    });
+
     it( "Target 'nocheck' should not warn, as it checks no threshold (#155)", () => {
       const result = runGrunt( cwd, "nocheck" );
       expect( result.output ).to.contain( TESTTITLE );
@@ -410,6 +422,16 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "nodeflag" );
       expect( result.output ).to.contain( "run with --expose-gc" );
       expect( result.output ).to.match( /Lines\s*: 100% \( 2\/2 \)/ ); // measured in the second process of mocha
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'nodeexec' should run the test with the Node.js of 'node.exec' (#170)", () => {
+      // a copy with a name of its own: neither PATH nor Grunt leads to it
+      const extension = path.extname( process.execPath );
+      fs.copyFileSync( process.execPath, path.join( cwd, "nodeexec", `mynode${ extension }` ));
+      const result = runGrunt( cwd, "nodeexec" );
+      expect( result.output ).to.contain( "run by mynode" );
+      expect( result.output ).to.match( /Lines\s*: 100% \( 2\/2 \)/ );
       expect( result.status ).to.be( 0 );
     });
 

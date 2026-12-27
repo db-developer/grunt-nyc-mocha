@@ -18,6 +18,7 @@
     * [.ERROR_MSG_MISSING_OPTIONS](#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_OPTIONS) : <code>string</code>
     * [.ERROR_MSG_MISSING_TASK_I](#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_I) : <code>string</code>
     * [.ERROR_MSG_MISSING_TASK_II](#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_II) : <code>string</code>
+    * [.OPTIONS_ALL](#module_grunt-nyc-mocha/options/strings.OPTIONS_ALL) : <code>string</code>
     * [.OPTIONS_BAILOUT](#module_grunt-nyc-mocha/options/strings.OPTIONS_BAILOUT) : <code>string</code>
     * [.OPTIONS_BRANCHES](#module_grunt-nyc-mocha/options/strings.OPTIONS_BRANCHES) : <code>string</code>
     * [.OPTIONS_CHECK_COVERAGE](#module_grunt-nyc-mocha/options/strings.OPTIONS_CHECK_COVERAGE) : <code>string</code>
@@ -76,6 +77,11 @@
 
 ### grunt-nyc-mocha/options/strings.ERROR\_MSG\_MISSING\_TASK\_II : <code>string</code>
 **Default**: <code>&quot;Function &#x27;toArgsImpl&#x27;: missing parameter &#x27;task&#x27;.&quot;</code>  
+
+<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_ALL"></a>
+
+### grunt-nyc-mocha/options/strings.OPTIONS\_ALL : <code>string</code>
+**Default**: <code>&quot;--all&quot;</code>  
 
 <br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_BAILOUT"></a>
 

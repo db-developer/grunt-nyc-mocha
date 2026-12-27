@@ -31,7 +31,8 @@ nyc configuration section.
 
   * _nyc.all_ {Boolean} [default see nyc --all, -a]  
 Whether or not to instrument all files of the project (not just the ones touched
-by your test suite)
+by your test suite). With <code>true</code>, files that no test loads count as not
+covered, also for the thresholds of _nyc.coverage.check_.
 
   * _nyc.clean_ {Boolean} [default see nyc --clean]  
 Clean .nyc_output folder before testing?

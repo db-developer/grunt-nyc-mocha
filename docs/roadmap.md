@@ -78,7 +78,8 @@ announced. One is announced for 4.0.0 so far:
 
 - **Patterns in `src` that match no file make the task fail.** Deprecated
   since 3.1.0. To prepare, correct the patterns that the warning names, or
-  leave `src` out if mocha is meant to choose the tests. A single pattern
+  leave `src` out if mocha is meant to choose the tests. A dry run fails as
+  well, because it shows what the real run would do. A single pattern
   without a file stays a warning, as long as another one matches (see
   [patterns without a file](options.md#patterns-without-a-file);
   [#148](https://github.com/db-developer/grunt-nyc-mocha/issues/148)).

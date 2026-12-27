@@ -64,8 +64,8 @@ If the patterns in `src` match no file, the task logs a warning that names them.
 and decides itself which tests run: those of its configuration file, else those in `./test`. A typing error in
 `src` can therefore run other tests, and the task still succeeds.
 
-This is **deprecated: from version 4.0.0 on, the task fails.** It does not apply to a target that names no
-patterns: leave `src` out if you want mocha to choose the tests.
+This is **deprecated: from version 4.0.0 on, the task fails, also in a [dry run](#dry-run).** It does not apply to a
+target that names no patterns: leave `src` out if you want mocha to choose the tests.
 
 If only some of the patterns match no file, the task logs a warning that names these patterns, and runs the tests
 of the others. Patterns that exclude files (`!…`) are not named. **This stays a warning, also from version 4.0.0 on:**
@@ -139,8 +139,11 @@ Every entry of a list is a string, also a number: write `[ "--retries", "2" ]`, 
 
 ## Dry run
 
-A dry run only prints the command line. **No test runs, and the task succeeds.** The first of these that
-is set applies:
+A dry run only prints the command line. **No test runs, and the task succeeds.** It logs the same warnings about
+`src` and unknown options as a real run. From version 4.0.0 on, a dry run fails if the patterns in `src` match no
+file, because it shows what the real run would do (see [Patterns without a file](#patterns-without-a-file)).
+
+The first of these that is set applies:
 
 1. the option `dryrun`,
 2. the environment variable `DRYRUN`,

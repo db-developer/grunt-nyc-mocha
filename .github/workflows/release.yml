@@ -1,10 +1,11 @@
 # Release workflow (npm library, built with Grunt).
-# Runs when a GitHub release is published. It fails when the version in
-# package.json does not match the release tag, or when this version is
-# already on npm. It then runs the tests (including check_outdated and
-# ESLint), the coverage run with its 100 % thresholds, the API
-# documentation and the build, packs build/ into dist/ and publishes
-# exactly this package to npm with the NPM_TOKEN secret.
+# Runs when a GitHub release is published. The job "build" fails when the
+# version in package.json does not match the release tag, or when this
+# version is already on npm. It then runs the tests (including
+# check_outdated and ESLint), the coverage run with its 100 % thresholds
+# and the build, and packs build/ into dist/. The job "publish" starts only
+# after "build" has succeeded. It installs no dependencies and publishes
+# exactly the packed file to npm.
 
 name: Release
 
@@ -12,19 +13,22 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
-          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
 
       - name: Install dependencies
         run: npm ci
@@ -48,20 +52,46 @@ jobs:
       - name: Run tests including coverage
         run: npx grunt coverage
 
-      - name: Generate API documentation
-        run: npx grunt docs
-
       - name: Build
         run: npx grunt build
 
       - name: Pack build/ into dist/
         run: npx grunt dist
 
+      - name: Upload the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: dist/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
+
+      - name: Download the package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: dist
+
       - name: Publish to npm
-        run: |
-          name=$(node -p "require('./package.json').name")
-          version=$(node -p "require('./package.json').version")
-          # "./" keeps npm from reading "dist/<file>" as a GitHub repository
-          npm publish "./dist/$name-$version.tgz"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # the file name follows from the repository and the release tag
+          # "./" keeps npm from reading "dist/<file>" as a GitHub repository
+          npm publish "./dist/${GITHUB_REPOSITORY#*/}-${TAG#v}.tgz"

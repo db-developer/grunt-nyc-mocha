@@ -13,6 +13,7 @@
  *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #135 test: check the exports of the index modules completely and correct a comment and a title
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -96,7 +97,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
               .catch(( error ) => { done( error ); });
     }
 
-    it( "should return a Promise, but not be an async function (#123)", () => {
+    it( "should not be an async function (#123)", () => {
         expect( nycmocha.spawn.constructor.name ).to.be( "Function" );
     });
     it( "should name the exit code of a failed run (#123)", ( done ) => {

@@ -11,6 +11,7 @@
  *  - initial implementation (before issues were tracked)
  *  - #56 docs: link doc comments by name path instead of page paths
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #135 test: check the exports of the index modules completely and correct a comment and a title
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -25,7 +26,7 @@
 const nycmocha = require( "./nycmocha" );
 
 /**
- *  Register a multitask for nyc_mocha.
+ *  Runs the task `nyc_mocha` for the current target.
  *
  *  @see Function [runTask]{@link module:grunt-nyc-mocha/tasks/nycmocha.runTask}
  *       published by module nycmocha for a detailed function description.

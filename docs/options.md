@@ -37,11 +37,24 @@ options: { mocha: { color: process.env.MY_COLORS !== "false" }}   // only "false
 
 | Option | Valid values | Default | Result |
 | --- | --- | --- | --- |
-| `cwd` | a non-empty string | `process.cwd()` | working directory of the process; relative paths below refer to it |
+| `cwd` | a non-empty string | `process.cwd()` | working directory of the process; a relative path refers to the directory of the Gruntfile. Relative paths below refer to `cwd`, but `src` does not: see [Working directory](#working-directory) |
 | `dryrun` | `true`, `false` | `DRYRUN`, else `false` | `true`: only print the command line, run no tests; see [Dry run](#dry-run) |
 | `quiet` | `true`, `false` | `false` | `true`: no output of nyc and mocha, not even of failed tests; the task still fails if they fail |
 | `node`, `nyc`, `mocha` | an object | `{ }` | the options below |
 | any option | any other value | – | the task fails |
+
+### Working directory
+
+`src` always refers to the directory of the Gruntfile, also if `cwd` is set. The paths in the other options,
+e.g. `nyc.includes` and `nyc.coverage.dir`, refer to `cwd`. A target that runs the tests of a sub-project in
+`packages/a` therefore names this folder twice:
+
+```javascript
+sub: {
+  src: "packages/a/test/**/*.spec.js",                // from the directory of the Gruntfile
+  options: { cwd: "packages/a", nyc: { includes: [ "src/**/*.js" ]}}   // measures packages/a/src/
+}
+```
 
 ### Options of node
 

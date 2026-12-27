@@ -16,6 +16,7 @@
  *  - #111 feat!: invalid option values make the task fail
  *  - #117 fix: mocha.bail false stops after the first failed test with mocha 12
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -89,11 +90,13 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
 
   /*
    *  NYC:  Set current working directory --cwd
+   *        Note: nyc already runs in this directory and would apply a relative
+   *        path a second time (#137)
    */
   if ( ! options.cwd ) {
        options.cwd = process.cwd();
   }
-  args.push( STRINGS.OPTIONS_CWD, options.cwd );
+  args.push( STRINGS.OPTIONS_CWD, nodepath.resolve( options.cwd ));
 
   /*
    *  NYC:  Set directory for temporary files --temp-dir
@@ -321,6 +324,9 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
  *  `nycOptionsToArgs`, and `mochaOptionsToArgs`, then appends the test files
  *  at the end, as required by Mocha.
  *
+ *  Grunt finds the test files relative to its own working directory. If
+ *  `options.cwd` is another directory, they are passed with absolute paths.
+ *
  *  @param   {grunt}      grunt   - The active Grunt instance, used for optional logging.
  *  @param   {grunt.task} task    - The current Grunt task object containing file info.
  *  @param   {object}     options - An object containing Node, NYC, and Mocha CLI options.
@@ -351,7 +357,9 @@ module.exports.toArgsImpl = function toArgsImpl( grunt, task, options ) {
    *  Testfiles must be appended at the end of the arguments array.
    *  That's why this is done here and not within 'mochaOptionsToArgs'
    */
-  retval.args = args.concat( task.filesSrc );
+  const incwd = nodepath.relative( process.cwd(), options.cwd ) === "";
+  const files = incwd ? task.filesSrc : task.filesSrc.map(( file ) => nodepath.resolve( file ));
+  retval.args = args.concat( files );
 
   return retval;
 }

@@ -17,6 +17,7 @@
  *  - the example of docs/options.md, read from the repository: it meets its own
  *    thresholds, also if a report already exists, and measures only the sources
  *  - coverage thresholds, with and without the option nyc.all
+ *  - a relative working directory: the test files and the coverage
  *  - a failing test, a missing working directory, an invalid option and a
  *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests
@@ -28,6 +29,7 @@
  *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #138 docs: the example in docs/options.md misses its own coverage thresholds
  *
  *  © 2019 - 2026, db-developer.
@@ -280,6 +282,20 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.status ).not.to.be( 0 );
       expect( result.output ).to.contain( "cwd: 'does-not-exist' does not exist" );
       expect( result.output ).to.contain( "Task \"nyc_mocha:nocwd\" failed" );
+    });
+
+    it( "Target 'subtests' should run the test that 'src' finds in the relative 'cwd' and measure its files (#137)", () => {
+      const result = runGrunt( cwd, "subtests" );
+      expect( result.output ).to.contain( "run in the sub-project" );
+      expect( result.output ).to.match( /Functions\s*: 50% \( 1\/2 \)/ );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'subcheck' should fail, because the relative 'cwd' misses the threshold (#137)", () => {
+      const result = runGrunt( cwd, "subcheck" );
+      expect( result.output ).to.contain( "run in the sub-project" );
+      expect( result.output ).to.contain( "ERROR: Coverage for functions (50%) does not meet global threshold (100%)" );
+      expect( result.status ).not.to.be( 0 );
     });
 
     it( "Target 'failing' with DRYRUN=true should succeed without running the test", () => {

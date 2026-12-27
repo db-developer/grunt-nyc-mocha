@@ -10,6 +10,7 @@
  *  - #123 fix: a failed run does not name its cause, and a failed start ends Grunt
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -27,6 +28,14 @@ const includes = [ "src/lib/**/*.js" ];
 const reporter = [ "text-summary" ];
 const check    = { check: true, lines: 100, reporter };
 
+// the sub-project, whose test covers one of two functions; its directory is
+// given relative to this one. 'subcheck' finds the test with an absolute
+// pattern, so that only the coverage depends on 'cwd'
+const subcwd   = "packages/a";
+const subtests = `${ subcwd }/test/*.spec.js`;
+const absolute = `${ __dirname.replaceAll( "\\", "/" ) }/${ subtests }`;
+const subcheck = { check: true, functions: 100, reporter };
+
 module.exports = function( grunt ) {
   grunt.initConfig({
     nyc_mocha: {
@@ -34,6 +43,8 @@ module.exports = function( grunt ) {
       untested: { src: "src/test/**/*.spec.js", options: { nyc: { includes, coverage: check, all: true }}},
       failing:  { src: "failing/*.spec.js",     options: { nyc: { includes, coverage: { reporter }}}},
       nocwd:    { src: "src/test/**/*.spec.js", options: { cwd: "does-not-exist" }},
+      subtests: { src: subtests,                options: { cwd: subcwd, nyc: { includes, coverage: { reporter }}}},
+      subcheck: { src: absolute,                options: { cwd: subcwd, nyc: { includes, coverage: subcheck }}},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}
     }
   });

@@ -58,7 +58,7 @@ const ERROR_PEER_DEPENDENCY_NYC   = "NYC peer dependency missing.  Please \"npm 
  *  Error message used when a required callback parameter is missing
  *  or not of type `Function`.
  *
- *  The placeholder {@link TAG_NAME} is replaced with the logical name
+ *  The placeholder {@link module:grunt-nyc-mocha/utils~TAG_NAME} is replaced with the logical name
  *  of the option array for which the callback was expected.
  *
  *  @constant {string}

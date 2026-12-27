@@ -359,7 +359,7 @@ isPlainObject({})                  // true
 > Error message used when a required callback parameter is missing
 >  or not of type `Function`.
 > 
->  The placeholder [TAG_NAME](TAG_NAME) is replaced with the logical name
+>  The placeholder [TAG_NAME](#module_grunt-nyc-mocha/utils..TAG_NAME) is replaced with the logical name
 >  of the option array for which the callback was expected.
 
 

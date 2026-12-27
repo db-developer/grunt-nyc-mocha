@@ -96,6 +96,9 @@ Any target can extend, repeat or overwrite options previously defined by a task.
 For doing so, each target can specify its own "options" property. Targetlevel
 options will be merged into tasklevel options, overwriting them.
 
+Functions in the options are not supported: the task fails before it runs any
+test (see [option values](docs/options.md#option-values)).
+
 ### raw usage of <code>grunt-nyc-mocha</code> ###
 
 ```javascript

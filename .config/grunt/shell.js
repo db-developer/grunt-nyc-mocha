@@ -34,6 +34,12 @@ module.exports = function ( grunt, options ) {
           maxBuffer: 1024 * 1024
         }
       }
+    },
+
+    // tests of the packed plugin (see task "test_package"): without nyc, the
+    // plugin starts its own nyc runs there; dist/coverage/ stays untouched
+    [ options.STRINGS.PACKAGE ]: {
+      command: `npx mocha --colors --no-parallel "${ options.PKGTESTDIR }/**/*.spec.js"`
     }
 
   };

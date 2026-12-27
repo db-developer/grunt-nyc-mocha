@@ -1,0 +1,202 @@
+/**
+ *  src/test/package/90.01.package.spec.js: grunt-nyc-mocha
+ *
+ *  Test of the packed plugin: 'grunt test_package' packs build/ into dist/
+ *  and installs the tgz twice into an empty project below
+ *  src/test/tmp/package/: with the current ("current") and with the lowest
+ *  supported ("lowest") versions of the peer dependencies grunt, mocha and
+ *  nyc. This test runs the plugin there through Grunt. It does not run with
+ *  'grunt test'.
+ *
+ *  Covers:
+ *  - the installed plugin: its files, 'main' and the public script
+ *  - the peer dependencies: resolved inside the empty project, in the
+ *    version of the stage
+ *  - the README example, with its coverage report
+ *  - coverage thresholds, with and without the option nyc.all
+ *  - a failing test, an invalid option and a missing target, with their
+ *    messages
+ *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests
+ *
+ *//*
+ *  Issues:
+ *  - #74 ci: test the packed plugin with the current and the lowest peer dependencies (test_package)
+ *  - #76 build: the npm package contains docs/
+ *
+ *  © 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+"use strict";
+
+const fs                         = require( "node:fs"            );
+const path                       = require( "node:path"          );
+const { spawnSync }              = require( "node:child_process" );
+const expect                     = require( "expect.js"          );
+const { name, peerDependencies } = require( "../../../package.json" );
+
+/**
+ *  The directory of the empty projects, one per stage.
+ *
+ *  @type {string}
+ */
+const PACKAGEDIR  = path.resolve( __dirname, "../tmp/package" );
+
+/**
+ *  The files of the empty project: Gruntfile, run.js, modules and tests.
+ *
+ *  @type {string}
+ */
+const TEMPLATEDIR = path.resolve( __dirname, "../templates/package" );
+
+/**
+ *  The environment variables that are not passed on to the runs in the empty
+ *  project: DRYRUN, and those that change how Node.js, nyc and mocha run.
+ *
+ *  @type {RegExp}
+ */
+const ENV_REMOVED = /^(DRYRUN|NODE_OPTIONS|NODE_V8_COVERAGE|(NYC|MOCHA|SPAWN_WRAP)_.*)$/i;
+
+/**
+ *  The output of mocha for the passing test of the empty project.
+ *
+ *  @type {string}
+ */
+const TESTTITLE   = "run by the packed grunt-nyc-mocha";
+
+/**
+ *  Reads the version of a package below a node_modules directory. The
+ *  package.json is read as a file: not every package exports it.
+ *
+ *  @param  {string} modules the node_modules directory
+ *  @param  {string} peer    the name of the package
+ *  @returns {string} the version of the package
+ */
+function versionOf( modules, peer ) {
+  return JSON.parse( fs.readFileSync( path.join( modules, peer, "package.json" ), "utf8" )).version;
+}
+
+/**
+ *  The expected version of a peer dependency per stage, as the task
+ *  configuration call_npm installs it.
+ *
+ *  @type {Object<string, function(string): string>}
+ */
+const STAGES = {
+  current: ( peer ) => versionOf( path.resolve( __dirname, "../../../node_modules" ), peer ),
+  lowest:  ( peer ) => peerDependencies[ peer ].replace( /^>=/, "" )
+};
+
+/**
+ *  Runs a target of the task nyc_mocha in an empty project, without the
+ *  environment variables of ENV_REMOVED; the caller sets DRYRUN with
+ *  'dryrun'.
+ *
+ *  @param  {string} cwd      the directory of the empty project
+ *  @param  {string} target   the target of nyc_mocha
+ *  @param  {string} [dryrun] the value of DRYRUN for the run; not set if omitted
+ *  @returns {{status: number, output: string}} exit code and the output
+ */
+function runGrunt( cwd, target, dryrun ) {
+  const env = Object.fromEntries( Object.entries( process.env ).filter(([ key ]) => ! ENV_REMOVED.test( key )));
+  if ( dryrun !== undefined ) { env.DRYRUN = dryrun; }
+  const result = spawnSync( process.execPath, [ "run.js", `nyc_mocha:${ target }` ],
+                            { cwd, env, encoding: "utf8" });
+  return { status: result.status, output: `${ result.stdout }${ result.stderr }` };
+}
+
+for ( const [ stage, expected ] of Object.entries( STAGES )) {
+  describe( `90.01.package.spec.js - Testing the packed plugin with the ${ stage } versions (#74)`, function() {
+    this.timeout( 60000 );
+
+    const cwd    = path.join( PACKAGEDIR, stage );
+    const plugin = path.join( cwd, "node_modules", name );
+
+    before(() => { fs.cpSync( TEMPLATEDIR, cwd, { recursive: true }); });
+
+    it( "Plugin should be installed with 'tasks/tasks.js' and 'lib/index.js'", () => {
+      expect( fs.existsSync( path.join( plugin, "tasks", "tasks.js" ))).to.be( true );
+      expect( fs.existsSync( path.join( plugin, "lib",   "index.js" ))).to.be( true );
+    });
+
+    it( "Plugin should contain only the files of the package (#76)", () => {
+      const entries = fs.readdirSync( plugin ).filter(( entry ) => entry !== "node_modules" );
+      expect( entries.sort()).to.eql([ "AI.md", "CHANGELOG.md", "LICENSE", "README.md",
+                                       "lib", "package.json", "scripts", "tasks" ]);
+    });
+
+    it( "'main' and the script 'sourcemapsupport' should resolve to files of the plugin (#76)", () => {
+      const resolve = ( id ) => path.relative( plugin, require.resolve( id, { paths: [ cwd ]}));
+      expect( resolve( name )).to.be( path.join( "tasks", "tasks.js" ));
+      expect( resolve( `${ name }/scripts/sourcemapsupport` )).to.be( path.join( "scripts", "sourcemapsupport.js" ));
+      expect( require( path.join( plugin, "tasks", "tasks.js" ))).to.be.a( "function" );
+    });
+
+    for ( const peer of Object.keys( peerDependencies )) {
+      it( `'${ peer }' should resolve inside the empty project, in version ${ expected( peer ) }`, () => {
+        const file = require.resolve( peer, { paths: [ plugin ]});
+        expect( file.startsWith( path.join( cwd, "node_modules", peer ) + path.sep )).to.be( true );
+        expect( versionOf( path.join( cwd, "node_modules" ), peer )).to.be( expected( peer ));
+      });
+    }
+
+    it( "Target 'target' (README example) should run the test and write the report to 'dist/coverage/'", () => {
+      const result = runGrunt( cwd, "target" );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.status ).to.be( 0 );
+      const report = fs.readFileSync( path.join( cwd, "dist", "coverage", "index.html" ), "utf8" );
+      expect( report.includes( "covered.js" )).to.be( true );
+    });
+
+    it( "Target 'covered' should meet the thresholds: without 'nyc.all' the untested file does not count", () => {
+      const result = runGrunt( cwd, "covered" );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.status ).to.be( 0 );
+    });
+
+    // the targets that must fail check the message as well: a task can also
+    // fail for a reason that nobody expected
+    it( "Target 'untested' with 'nyc.all' should fail, because the untested file misses the threshold", () => {
+      const result = runGrunt( cwd, "untested" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( TESTTITLE );
+      expect( result.output ).to.contain( "ERROR: Coverage for lines (50%) does not meet global threshold (100%)" );
+    });
+
+    it( "Target 'failing' should fail with the failed test", () => {
+      const result = runGrunt( cwd, "failing" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "failed on purpose" );
+    });
+
+    it( "Target 'failing' with DRYRUN=true should succeed without running the test", () => {
+      const result = runGrunt( cwd, "failing", "true" );
+      expect( result.status ).to.be( 0 );
+      expect( result.output ).to.contain( "Will execute (stdio: 'inherit')" );
+      expect( result.output ).not.to.contain( "failed on purpose" );
+    });
+
+    it( "Target 'covered' with DRYRUN=\"\" should run the test", () => {
+      const result = runGrunt( cwd, "covered", "" );
+      expect( result.status ).to.be( 0 );
+      expect( result.output ).to.contain( TESTTITLE );
+    });
+
+    it( "Target 'invalid' should fail with the message for the option value", () => {
+      const result = runGrunt( cwd, "invalid" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "Invalid value for option 'mocha.color': expected true or false, got 'false'" );
+      expect( result.output ).not.to.contain( TESTTITLE );
+    });
+
+    it( "Target 'missing' should fail with the message of Grunt", () => {
+      const result = runGrunt( cwd, "missing" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "Required config property \"nyc_mocha.missing\" missing" );
+    });
+  });
+}

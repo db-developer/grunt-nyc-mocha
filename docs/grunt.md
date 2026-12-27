@@ -28,8 +28,8 @@ Grunt tasks of the same name.
 | `docs` | `eslint`, `clean:docs`, `jsdoc2md` | API documentation of `src/lib/` in `docs/api.md/`, with the index `docs/api.index.md` |
 | `build` | `eslint`, `clean:build`, `mkdir`, `copy:build`, `jsonfile`, `rollup_build` (runs `call_rollup`) | Package root `build/`: bundled entry module, `tasks/`, `scripts/`, `AI.md`, `CHANGELOG.md`, `LICENSE`, `README.md` and a `package.json` without `scripts` and `devDependencies` |
 | `dist` | `clean:dist`, `call_npm:pack` | `dist/grunt-nyc-mocha-<version>.tgz`; run `build` first |
-| `test_package` | `dist`, installation of the `.tgz` in an empty project, tests in `src/test/package/` | Tests the packed plugin with the current and with the lowest supported versions of `grunt`, `mocha` and `nyc` (see [Testing](#testing)); run `build` first |
-| `all` | `test`, `docs`, `build`, `dist` | Everything above except `test_package`; also the default task (`npx grunt`) |
+| `test_package` | `dist`, `clean:package`, `call_npm:current`, `call_npm:lowest`, `shell:package` | Packs `build/` and tests the packed plugin with the current and with the lowest supported versions of `grunt`, `mocha` and `nyc` (see [Testing](#testing)); run `build` first |
+| `all` | `test`, `docs`, `build`, `test_package` | Everything above; also the default task (`npx grunt`) |
 
 ## Testing
 
@@ -84,7 +84,15 @@ empty project and runs the tests in `src/test/package/` there:
   project installs (`package-lock.json`);
 - `lowest`: with the lowest versions that `peerDependencies` allows.
 
-`test_package` runs in the CI and before a release.
+The tests check the files of the installed plugin, and that `grunt`, `mocha`
+and `nyc` resolve in the expected versions. Then they run the plugin through
+Grunt, with real runs of nyc and mocha: the example of the README, coverage
+thresholds with and without `nyc.all`, a failing test, `DRYRUN`, an invalid
+option value and a target that does not exist. mocha runs these tests through
+`shell:package`, without coverage. The task needs network access.
+
+The CI and the release workflow run `test_package` after the build; a release
+publishes exactly the tested `.tgz`.
 
 ## API documentation
 

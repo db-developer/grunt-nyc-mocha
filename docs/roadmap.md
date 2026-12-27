@@ -107,4 +107,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#roadmap) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-16 09:33 -->
+<!-- template version: 2026-12-27 15:24 -->

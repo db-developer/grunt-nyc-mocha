@@ -22,7 +22,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
 
   describe( "Testing exports of module 'lib/options/strings'", () => {
     describe( "Testing number of exports and exported types", () => {
-      const EXPECTED_STRING_CONSTANTS = 42;
+      const EXPECTED_STRING_CONSTANTS = 43;
       const entries = Object.entries( strings );
 
       it( "All exports should be of type {sting}", () => {
@@ -84,6 +84,13 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect( strings.OPTIONS_BAILOUT ).to.be.a(   "string"  );
           const expected = "--bail";
           expect( strings.OPTIONS_BAILOUT === expected ).to.be.ok();
+      });
+      it( "Constant 'OPTIONS_NO_BAILOUT' should exist", () => {
+          expect( strings.OPTIONS_NO_BAILOUT ).not.to.be( undefined );
+          expect( strings.OPTIONS_NO_BAILOUT ).not.to.be( null      );
+          expect( strings.OPTIONS_NO_BAILOUT ).to.be.a(   "string"  );
+          const expected = "--no-bail";
+          expect( strings.OPTIONS_NO_BAILOUT === expected ).to.be.ok();
       });
       it( "Constant 'OPTIONS_BRANCHES' should exist", () => {
           expect( strings.OPTIONS_BRANCHES ).not.to.be( undefined );

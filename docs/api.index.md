@@ -35,6 +35,7 @@
     * [.ERROR_MSG_MISSING_TASK_II](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_II) : <code>string</code>
     * [.OPTIONS_ALL](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_ALL) : <code>string</code>
     * [.OPTIONS_BAILOUT](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_BAILOUT) : <code>string</code>
+    * [.OPTIONS_NO_BAILOUT](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_NO_BAILOUT) : <code>string</code>
     * [.OPTIONS_BRANCHES](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_BRANCHES) : <code>string</code>
     * [.OPTIONS_CHECK_COVERAGE](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_CHECK_COVERAGE) : <code>string</code>
     * [.OPTIONS_CLEAN](api.md/options/strings.md#module_grunt-nyc-mocha/options/strings.OPTIONS_CLEAN) : <code>string</code>

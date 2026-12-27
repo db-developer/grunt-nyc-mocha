@@ -233,10 +233,6 @@ module.exports.nycOptionsToArgs = function nycOptionsToArgs(grunt, options) {
  *  parameters; additional validation of the parameter content may be performed
  *  here in some cases.
  *
- *  @todo   Currently emits "--option true" for Booleans for historical reasons.
- *          This should be removed in the future once all usages are verified
- *          to work with plain "--option" or "--option=true|false".
- *
  *  @param   {grunt}    grunt    - The active Grunt instance, used for optional logging.
  *  @param   {object}   options  - An object containing Mocha CLI options to convert.
  *  @returns {string[]} A flat array of CLI arguments suitable for spawning Mocha.
@@ -253,13 +249,14 @@ module.exports.mochaOptionsToArgs = function mochaOptionsToArgs( grunt, options 
   args.push( options.mocha.exec );
 
   /*
-   *  mocha:  bailout on first test failure --bail, -b
+   *  mocha:  bailout on first test failure --bail, -b, --no-bail
+   *          Note: mocha 12 reads the value in "--bail false" as a test file (#117)
    */
   if ( options.mocha.bail === true ) {
-       args.push( STRINGS.OPTIONS_BAILOUT, STRINGS.TRUE );
+       args.push( STRINGS.OPTIONS_BAILOUT );
   }
   else if ( options.mocha.bail === false ) {
-       args.push( STRINGS.OPTIONS_BAILOUT, STRINGS.FALSE );
+       args.push( STRINGS.OPTIONS_NO_BAILOUT );
   }
 
   /*

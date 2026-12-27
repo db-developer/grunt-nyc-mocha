@@ -20,6 +20,7 @@
     * [.ERROR_MSG_MISSING_TASK_II](#module_grunt-nyc-mocha/options/strings.ERROR_MSG_MISSING_TASK_II) : <code>string</code>
     * [.OPTIONS_ALL](#module_grunt-nyc-mocha/options/strings.OPTIONS_ALL) : <code>string</code>
     * [.OPTIONS_BAILOUT](#module_grunt-nyc-mocha/options/strings.OPTIONS_BAILOUT) : <code>string</code>
+    * [.OPTIONS_NO_BAILOUT](#module_grunt-nyc-mocha/options/strings.OPTIONS_NO_BAILOUT) : <code>string</code>
     * [.OPTIONS_BRANCHES](#module_grunt-nyc-mocha/options/strings.OPTIONS_BRANCHES) : <code>string</code>
     * [.OPTIONS_CHECK_COVERAGE](#module_grunt-nyc-mocha/options/strings.OPTIONS_CHECK_COVERAGE) : <code>string</code>
     * [.OPTIONS_CLEAN](#module_grunt-nyc-mocha/options/strings.OPTIONS_CLEAN) : <code>string</code>
@@ -87,6 +88,11 @@
 
 ### grunt-nyc-mocha/options/strings.OPTIONS\_BAILOUT : <code>string</code>
 **Default**: <code>&quot;--bail&quot;</code>  
+
+<br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_NO_BAILOUT"></a>
+
+### grunt-nyc-mocha/options/strings.OPTIONS\_NO\_BAILOUT : <code>string</code>
+**Default**: <code>&quot;--no-bail&quot;</code>  
 
 <br><a name="module_grunt-nyc-mocha/options/strings.OPTIONS_BRANCHES"></a>
 

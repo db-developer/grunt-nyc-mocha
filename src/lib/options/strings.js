@@ -64,6 +64,12 @@ const OPTIONS = {
    *  @memberof module:grunt-nyc-mocha/options/strings
    *  @default
    */
+  OPTIONS_NO_BAILOUT:            "--no-bail",
+  /**
+   *  @constant {string}  
+   *  @memberof module:grunt-nyc-mocha/options/strings
+   *  @default
+   */
   OPTIONS_BRANCHES:              "--branches",
   /**
    *  @constant {string}  

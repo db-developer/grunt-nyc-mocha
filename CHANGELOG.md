@@ -58,6 +58,8 @@ All notable changes to this project will be documented in this file.
 - **Breaking:** The option `nyc.all` is passed to nyc; before, it had no
   effect. With `nyc.all: true`, files that no test loads count as well, and
   the coverage can drop below your thresholds (#92)
+- `mocha.bail: false` no longer stops after the first failed test with
+  mocha 12, and `mocha.bail: true` no longer causes a warning (#117)
 - The first usage example in the README runs: it loads `grunt-nyc-mocha` and
   has no syntax error (#94)
 

@@ -460,7 +460,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
-            expect( value.args.includes( "--bail" )).to.be.ok();
+            expect( value.args.includes( "--no-bail" )).to.be.ok();
+            expect( value.args.includes( "--bail"    )).not.to.be.ok();
+            expect( value.args.includes( "false"     )).not.to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.bail = true)", () => {
@@ -471,7 +473,9 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
             const value = builder.toArgsImpl( env.grunt, env.task, opts );
             // console.log( value.args );
             expect( value ).to.be.an( "object" );
-            expect( value.args.includes( "--bail" )).to.be.ok();
+            expect( value.args.includes( "--bail"    )).to.be.ok();
+            expect( value.args.includes( "--no-bail" )).not.to.be.ok();
+            expect( value.args.includes( "true"      )).not.to.be.ok();
           }).not.to.throwException(/* ( error ) => { console.log( error )} */);
       });
       it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve (options.mocha.exit = false)", () => {

@@ -41,6 +41,9 @@ This file records every change that affects users of the package, including chan
   e.g. because of a typing error in `nyc.includes`. nyc counts every threshold
   as met then, and the task still succeeds. See `docs/options.md`, section
   "Runs that measure no file" (#155)
+- A warning that names the options the task does not know, e.g. `nyc.include`
+  instead of `nyc.includes`. Before, it ignored them without a message. The run
+  itself does not change (#147)
 
 ### Changed
 

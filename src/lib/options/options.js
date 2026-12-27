@@ -16,6 +16,7 @@
  *  - #95 docs: the option quiet is not documented
  *  - #111 feat!: invalid option values make the task fail
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #147 feat: options that the task does not know are ignored without a message
  *  - #154 docs: the version that removes the option node.options is not named
  *
  *  © 2019 - 2026, db-developer.
@@ -75,6 +76,16 @@ const _SCHEMAS = {
 };
 
 /**
+ *  The options that `_SCHEMAS` does not list, because `getTaskOptions` reads them
+ *  itself: the sections and `dryrun` (#147).
+ *  @ignore
+ */
+const _OTHERS = {
+  task: [ "dryrun", "mocha", "node", "nyc" ],
+  nyc:  [ "coverage", "sourcemap" ]
+};
+
+/**
  *  Values of the environment variable `DRYRUN` and their meaning (#77).
  *  @ignore
  */
@@ -91,6 +102,13 @@ const _MSG_INVALID_DRYRUN_ENV = `Invalid value for environment variable 'DRYRUN'
  *  @ignore
  */
 const _MSG_NODE_OPTIONS = "The option 'node.options' is deprecated and will be removed in version 5.0.0, use 'node.opts' instead.";
+
+/**
+ *  The start and the end of the message for unknown options (#147).
+ *  @ignore
+ */
+const _MSG_UNKNOWN_OPTIONS = "Warning: the task ignores options that it does not know:";
+const _MSG_CHECK_OPTIONS   = "Check their spelling and their section.";
 
 /**
  *  Defines and returns the set of options that is passed to task 'nyc_mocha'.
@@ -142,6 +160,35 @@ module.exports.getDryrun = function getDryrun( value ) {
 }
 
 /**
+ *  Returns the options that the task does not know, e.g. because of a typing
+ *  error (#147). An option that is not set (`undefined`, `null`) is left out.
+ *
+ *  @param   {Object|false} [taskopts] The options of a target
+ *  @returns {string[]}     The paths of the unknown options, e.g. `nyc.include`
+ *  @throws  {TypeError}    If `taskopts` or a section, e.g. `nyc`, is set and
+ *                          neither a plain object nor `false`
+ */
+module.exports.getUnknownOptions = function getUnknownOptions( taskopts ) {
+  const task  = utils.object( taskopts, "options" );
+  const nyc   = utils.object( task.nyc, "nyc"     );
+  const names = ( section, prefix, schema, others = [ ]) => {
+    const known = [ ...Object.keys( schema ), ...others ];
+    return Object.entries( utils.object( section, prefix.slice( 0, -1 )))
+                 .filter(([ key, value ]) => ! known.includes( key ) && ! utils.isUnset( value ))
+                 .map((   [ key ]        ) => `${ prefix }${ key }` );
+  };
+
+  return [
+    ...names( task,          "",               _SCHEMAS.task, _OTHERS.task ),
+    ...names( task.mocha,    "mocha.",         _SCHEMAS.mocha              ),
+    ...names( task.node,     "node.",          _SCHEMAS.node               ),
+    ...names( nyc,           "nyc.",           _SCHEMAS.nyc,  _OTHERS.nyc  ),
+    ...names( nyc.coverage,  "nyc.coverage.",  _SCHEMAS.coverage           ),
+    ...names( nyc.sourcemap, "nyc.sourcemap.", _SCHEMAS.sourcemap          )
+  ];
+}
+
+/**
  *  Returns the effective options of the current target of 'nyc_mocha':
  *  the defaults, overridden by the valid values of the task.
  *
@@ -150,14 +197,16 @@ module.exports.getDryrun = function getDryrun( value ) {
  *    anywhere in the options makes the copy fail.
  *  - Not set, `undefined` and `null` apply the default. `false` does so too,
  *    except for an option that is switched on and off (`true`, `false`).
- *  - Unknown keys are dropped.
+ *  - Unknown options are dropped; one message names all of them (#147), see
+ *    `getUnknownOptions()`.
  *  - The deprecated option `node.options` is returned as `node.opts`, unless
  *    that is set as well (#93).
  *  - `dryrun` is resolved by `getDryrun()`: if the option is not set, the
  *    environment variable `DRYRUN` decides (#77).
  *
  *  @param   {grunt.task} task
- *  @param   {grunt}      [grunt] - Logs that `node.options` is deprecated;
+ *  @param   {grunt}      [grunt] - Logs unknown options and that `node.options`
+ *                                  is deprecated;
  *                                  without it, nothing is logged
  *
  *  @return  {Object}       'nyc_mocha' options for grunt task
@@ -193,6 +242,11 @@ module.exports.getTaskOptions = function getTaskOptions( task, grunt ) {
        options.node.opts = options.node.opts || options.node.options;
   }
   delete options.node.options;
+
+  const unknown = module.exports.getUnknownOptions( taskopts ).map(( name ) => `'${ name }'` );
+  if ( unknown.length > 0 ) {
+       grunt?.log.writeln( `${ _MSG_UNKNOWN_OPTIONS } ${ unknown.join( ", " )}. ${ _MSG_CHECK_OPTIONS }` );
+  }
 
   return options;
 }

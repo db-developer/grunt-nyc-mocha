@@ -20,6 +20,7 @@
  *  - a relative working directory: the test files and the coverage
  *  - patterns in 'src' without a file, and a target without 'src'
  *  - a run that measures no file, with and without a check of the coverage
+ *  - unknown options, also in the examples of the documentation
  *  - a failing test, a missing working directory, an invalid option and a
  *    missing target, with their messages
  *  - the environment variable DRYRUN: "true" runs no test, "" runs the tests
@@ -34,6 +35,7 @@
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #138 docs: the example in docs/options.md misses its own coverage thresholds
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #147 feat: options that the task does not know are ignored without a message
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *
@@ -95,6 +97,13 @@ const ENV_REMOVED = /^(DRYRUN|NODE_OPTIONS|NODE_V8_COVERAGE|(NYC|MOCHA|SPAWN_WRA
  *  @type {string}
  */
 const TESTTITLE   = "run by the packed grunt-nyc-mocha";
+
+/**
+ *  The start of the warning for unknown options (#147).
+ *
+ *  @type {string}
+ */
+const UNKNOWN     = "Warning: the task ignores options that it does not know:";
 
 /**
  *  Reads the version of a package below a node_modules directory. The
@@ -203,6 +212,7 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const readme = fs.readFileSync( path.join( plugin, "README.md" ), "utf8" );
       fs.writeFileSync( path.join( cwd, "Gruntfile.raw.js" ), exampleOf( readme, "// extract from Gruntfile.js" ));
       const result = run( cwd, [ "--gruntfile", "Gruntfile.raw.js" ]);
+      expect( result.output ).not.to.contain( UNKNOWN );
       expect( result.output ).to.contain( TESTTITLE );
       expect( result.status ).to.be( 0 );
     });
@@ -216,6 +226,7 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       fs.writeFileSync( path.join( cwd, "Gruntfile.config.js" ), exampleOf( readme, "// extract from (a much cleaner) Gruntfile.js" ));
       fs.writeFileSync( path.join( config, "nyc_mocha.js" ),     exampleOf( readme, "// extract from nyc_mocha.js" ));
       const result = run( cwd, [ "--gruntfile", "Gruntfile.config.js" ]);
+      expect( result.output ).not.to.contain( UNKNOWN );
       expect( result.output ).to.contain( TESTTITLE );
       expect( result.status ).to.be( 0 );
       const report = fs.readFileSync( path.join( cwd, "dist", "coverage", "index.html" ), "utf8" );
@@ -245,6 +256,7 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
         it( `Target 'test' should meet its thresholds and measure only the sources in the ${ time } run`, () => {
           expect( fs.existsSync( report )).to.be( time === "second" );
           const result = runGrunt( project, "test" );
+          expect( result.output ).not.to.contain( UNKNOWN );
           expect( result.output ).to.contain( TESTTITLE );
           expect( result.output ).not.to.contain( "does not meet global threshold" );
           expect( result.status ).to.be( 0 );
@@ -255,6 +267,7 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
 
       it( "Target 'quick' should run the test", () => {
         const result = runGrunt( project, "quick" );
+        expect( result.output ).not.to.contain( UNKNOWN );
         expect( result.output ).to.contain( TESTTITLE );
         expect( result.status ).to.be( 0 );
       });
@@ -337,6 +350,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       const result = runGrunt( cwd, "nocheck" );
       expect( result.output ).to.contain( TESTTITLE );
       expect( result.output ).not.to.contain( "measured no file" );
+      expect( result.status ).to.be( 0 );
+    });
+
+    it( "Target 'unknown' should name its unknown options once and run the test (#147)", () => {
+      const result = runGrunt( cwd, "unknown" );
+      expect( result.output.split( UNKNOWN )).to.have.length( 2 );
+      expect( result.output ).to.contain( `${ UNKNOWN } 'nyc.include', 'nyc.coverage.line'. Check their spelling and their section.` );
+      expect( result.output ).to.contain( TESTTITLE );
       expect( result.status ).to.be( 0 );
     });
 

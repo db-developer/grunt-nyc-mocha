@@ -11,6 +11,7 @@
 * [grunt-nyc-mocha/options/options](#module_grunt-nyc-mocha/options/options)
     * [.getOptions()](#module_grunt-nyc-mocha/options/options.getOptions) ⇒ <code>Object</code>
     * [.getDryrun([value])](#module_grunt-nyc-mocha/options/options.getDryrun) ⇒ <code>boolean</code>
+    * [.getUnknownOptions([taskopts])](#module_grunt-nyc-mocha/options/options.getUnknownOptions) ⇒ <code>Array.&lt;string&gt;</code>
     * [.getTaskOptions(task, [grunt])](#module_grunt-nyc-mocha/options/options.getTaskOptions) ⇒ <code>Object</code>
 
 
@@ -50,6 +51,24 @@
 | [value] | <code>boolean</code>, <code>null</code> | The value of the option `dryrun` |
 
 
+<br><a name="module_grunt-nyc-mocha/options/options.getUnknownOptions"></a>
+
+### grunt-nyc-mocha/options/options.getUnknownOptions([taskopts]) ⇒ <code>Array.&lt;string&gt;</code>
+> Returns the options that the task does not know, e.g. because of a typing
+>  error (#147). An option that is not set (`undefined`, `null`) is left out.
+
+**Returns**: <code>Array.&lt;string&gt;</code> - The paths of the unknown options, e.g. `nyc.include`  
+**Throws**:
+
+- <code>TypeError</code> If `taskopts` or a section, e.g. `nyc`, is set and
+                         neither a plain object nor `false`
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [taskopts] | <code>Object</code>, <code>false</code> | The options of a target |
+
+
 <br><a name="module_grunt-nyc-mocha/options/options.getTaskOptions"></a>
 
 ### grunt-nyc-mocha/options/options.getTaskOptions(task, [grunt]) ⇒ <code>Object</code>
@@ -61,7 +80,8 @@
 >    anywhere in the options makes the copy fail.
 >  - Not set, `undefined` and `null` apply the default. `false` does so too,
 >    except for an option that is switched on and off (`true`, `false`).
->  - Unknown keys are dropped.
+>  - Unknown options are dropped; one message names all of them (#147), see
+>    `getUnknownOptions()`.
 >  - The deprecated option `node.options` is returned as `node.opts`, unless
 >    that is set as well (#93).
 >  - `dryrun` is resolved by `getDryrun()`: if the option is not set, the
@@ -80,7 +100,7 @@
 | Param | Type | Description |
 | --- | --- | --- |
 | task | <code>grunt.task</code> |  |
-| [grunt] | <code>grunt</code> | Logs that `node.options` is deprecated;                                  without it, nothing is logged |
+| [grunt] | <code>grunt</code> | Logs unknown options and that `node.options`                                  is deprecated;                                  without it, nothing is logged |
 
 
 <!-- markdownlint-disable-file -->

@@ -12,6 +12,7 @@
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #147 feat: options that the task does not know are ignored without a message
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *
@@ -56,6 +57,7 @@ module.exports = function( grunt ) {
       nosrc:    {                               options: { nyc: { coverage: { reporter }}}},
       nofile:   { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: check }}},
       nocheck:  { src: "src/test/**/*.spec.js", options: { nyc: { includes: mistyped, coverage: { reporter }}}},
+      unknown:  { src: "src/test/**/*.spec.js", options: { nyc: { include: includes, coverage: { reporter, line: 100 }}}},
       invalid:  { src: "src/test/**/*.spec.js", options: { mocha: { color: "false" }}}
     }
   });

@@ -30,6 +30,14 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [3.1.1] - \<date\>
+
+### Fixed
+
+- With `--stack`, a failed task prints the stack trace of its error. The
+  message of the error is now part of Grunt's warning, instead of a line of
+  its own in front of `Task "..." failed` (#201)
+
 ## [3.1.0] - 2026-12-28
 
 ### Added

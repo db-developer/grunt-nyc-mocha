@@ -14,6 +14,7 @@
  *  - #1 1.3.0 marks nyc_mocha tasks complete before the spawned test process finishes
  *  - #80 test: use explicit Promise chains instead of async tests
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #201 fix: --stack does not show the stack trace of the error
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -154,7 +155,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           })
           .catch(( error ) => { done( error ); });
     });
-    it( "should log the error and call 'done( false )' if 'run' rejects", ( done ) => {
+    it( "should call 'done( error )' without logging the error if 'run' rejects", ( done ) => {
         const grunt    = gruntstub();
         const deferred = deferredrun();
         const t        = taskstub();
@@ -163,11 +164,28 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         deferred.reject( error );
         t.finished
           .then(( args ) => {
-            expect( args         ).to.eql( [ false ] );
-            expect( grunt.errors ).to.eql( [ error ] );
+            expect( args.length  ).to.be( 1     );
+            expect( args[ 0 ]    ).to.be( error );
+            expect( grunt.errors ).to.eql( [ ] );
             done();
           })
           .catch(( error ) => { done( error ); });
+    });
+    [ undefined, null, false, "", "some reason" ].forEach(( reason ) => {
+      it( `should wrap the reason in an Error if 'run' rejects with ${ JSON.stringify( reason )}`, ( done ) => {
+          const deferred = deferredrun();
+          const t        = taskstub();
+          index.createTaskFunction( gruntstub(), deferred.run ).call( t.task );
+          deferred.reject( reason );
+          t.finished
+            .then(( args ) => {
+              expect( args.length       ).to.be( 1 );
+              expect( args[ 0 ]         ).to.be.an( Error );
+              expect( args[ 0 ].message ).to.be( String( reason ));
+              done();
+            })
+            .catch(( error ) => { done( error ); });
+      });
     });
   });
 
@@ -184,7 +202,8 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         // the task stub has no options, so the real 'tasks.runTask' rejects
         t.finished
           .then(( args ) => {
-            expect( args ).to.eql( [ false ] );
+            expect( args.length ).to.be( 1 );
+            expect( args[ 0 ]   ).to.be.an( Error );
             done();
           })
           .catch(( error ) => { done( error ); });

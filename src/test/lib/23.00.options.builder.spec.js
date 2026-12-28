@@ -26,6 +26,7 @@
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
  *  - #170 fix: node.exec does not apply to the tests
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
+ *  - #202 test: comparisons do not show the values if they fail
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -66,7 +67,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect(() => { builder.toArgsImpl()}).to.throwException(( error ) => {
             // console.log( error );
             expect( error ).to.be.an( Error );
-            expect( error.message === errmsg ).to.be.ok();
+            expect( error.message ).to.be( errmsg );
           });
       });
 
@@ -75,7 +76,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect(() => { builder.toArgsImpl( env.grunt )}).to.throwException(( error ) => {
             // console.log( error );
             expect( error ).to.be.an( Error );
-            expect( error.message === errmsg ).to.be.ok();
+            expect( error.message ).to.be( errmsg );
           });
       });
 
@@ -84,7 +85,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect(() => { builder.toArgsImpl( env.grunt, env.task )}).to.throwException(( error ) => {
             // console.log( error );
             expect( error ).to.be.an( Error );
-            expect( error.message === errmsg ).to.be.ok();
+            expect( error.message ).to.be( errmsg );
           });
       });
     });

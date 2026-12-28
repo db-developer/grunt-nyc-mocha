@@ -12,6 +12,7 @@
  *  - #5 Lint the whole code base with separate ESLint config sections
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #202 test: comparisons do not show the values if they fail
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -41,14 +42,14 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
         expect( constants.TASKNAME ).not.to.be( null      );
         expect( constants.TASKNAME ).to.be.a(   "string"  );
         const expected = "nyc_mocha";
-        expect( constants.TASKNAME === expected ).to.be.ok();
+        expect( constants.TASKNAME ).to.be( expected );
     });
     it( "Constant 'TASKDESCRIPTION' should exist", () => {
         expect( constants.TASKDESCRIPTION ).not.to.be( undefined );
         expect( constants.TASKDESCRIPTION ).not.to.be( null      );
         expect( constants.TASKDESCRIPTION ).to.be.a(   "string"  );
         const expected = "Generate coverage reports with nyc from mocha testruns";
-        expect( constants.TASKDESCRIPTION === expected ).to.be.ok();
+        expect( constants.TASKDESCRIPTION ).to.be( expected );
     });
   });
 });

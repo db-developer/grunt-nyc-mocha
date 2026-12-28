@@ -17,6 +17,7 @@
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #135 test: check the exports of the index modules completely and correct a comment and a title
+ *  - #202 test: comparisons do not show the values if they fail
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -58,7 +59,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect(() => { options.toArgs()}).to.throwException(( error ) => { 
             // console.log( error );
             expect( error ).to.be.an( Error );
-            expect( error.message === errmsg ).to.be.ok();
+            expect( error.message ).to.be( errmsg );
           });
       });
 
@@ -67,7 +68,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect(() => { options.toArgs( env.grunt )}).to.throwException(( error ) => { 
             // console.log( error );
             expect( error ).to.be.an( Error );
-            expect( error.message === errmsg ).to.be.ok();
+            expect( error.message ).to.be( errmsg );
           });
       });
 
@@ -76,7 +77,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
           expect(() => { options.toArgs( undefined, env.task )}).to.throwException(( error ) => { 
             // console.log( error );
             expect( error ).to.be.an( Error );
-            expect( error.message === errmsg ).to.be.ok();
+            expect( error.message ).to.be( errmsg );
           });
       });
       

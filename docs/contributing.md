@@ -35,6 +35,9 @@ wish to make in an
 [issue](https://github.com/db-developer/grunt-nyc-mocha/issues)
 before making a change.
 
+Issues with an assignee are reserved; do not open a pull request for
+them.
+
 ## Pull request process
 
 1. Open an issue that describes the change, or comment on an existing
@@ -61,4 +64,4 @@ typo? Please file an issue on
 
 [\[TOP\]](#contributing-guidelines) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-26 18:47 -->
+<!-- template version: 2026-12-28 09:44 -->

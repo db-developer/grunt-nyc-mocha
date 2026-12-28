@@ -11,6 +11,7 @@
  *  - initial implementation (before issues were tracked)
  *  - #1 1.3.0 marks nyc_mocha tasks complete before the spawned test process finishes
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #201 fix: --stack does not show the stack trace of the error
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -38,7 +39,10 @@ const MSG_GRUNT_EXPECTED = "createTaskFunction: missing parameter 'grunt'";
  *  Grunt ignores a Promise returned by a task function. The created
  *  function therefore marks itself as asynchronous with `this.async()`
  *  and finishes the task only after `run` has settled: with `done()` if
- *  it resolves, with `done( false )` after logging the error if it rejects.
+ *  it resolves, with `done( error )` if it rejects. Grunt then reports the
+ *  message of the error and, with `--stack`, its stack trace (#201). A value
+ *  that is no Error is wrapped in one, because Grunt would take e.g.
+ *  `done( undefined )` for a success.
  *
  *  @function module:grunt-nyc-mocha.createTaskFunction
  *  @param    {grunt}    grunt - The Grunt instance passed to `run`.
@@ -54,7 +58,7 @@ module.exports.createTaskFunction = function createTaskFunction( grunt, run ) {
     const task = this;
     const done = task.async();
     runner( grunt, task ).then((       ) => { done(); },
-                               ( error ) => { grunt.log.error( error ); done( false ); });
+                               ( error ) => { done( error instanceof Error ? error : new Error( String( error ))); });
   };
 }
 

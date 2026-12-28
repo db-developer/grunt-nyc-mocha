@@ -96,6 +96,10 @@ options will be merged into tasklevel options, overwriting them.
 Functions in the options are not supported: the task fails before it runs any
 test (see [option values](docs/options.md#option-values)).
 
+If the task fails, Grunt shows the message of the error. To see where the
+error occurred, run the task with the Grunt option `--stack`: it prints the
+stack trace of the error.
+
 ### raw usage of <code>grunt-nyc-mocha</code> ###
 
 ```javascript

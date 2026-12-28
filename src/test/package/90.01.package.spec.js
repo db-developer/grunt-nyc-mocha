@@ -50,6 +50,7 @@
  *  - #170 fix: node.exec does not apply to the tests
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *  - #176 docs: that nyc does not measure imported ES modules is not documented
+ *  - #201 fix: --stack does not show the stack trace of the error
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -325,8 +326,8 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
     it( "Target 'nocwd' should fail with the message for the missing working directory (#123)", () => {
       const result = runGrunt( cwd, "nocwd" );
       expect( result.status ).not.to.be( 0 );
-      expect( result.output ).to.contain( "cwd: 'does-not-exist' does not exist" );
-      expect( result.output ).to.contain( "Task \"nyc_mocha:nocwd\" failed" );
+      expect( result.output ).to.contain( "Warning: cwd: 'does-not-exist' does not exist" );
+      expect( result.output ).to.contain( "Use --force to continue." ); // a failed task, no fatal error of Grunt
     });
 
     it( "Target 'subtests' should run the test that 'src' finds in the relative 'cwd' and measure its files (#137)", () => {

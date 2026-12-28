@@ -15,6 +15,7 @@
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #139 test: some tests check the presence of an option, but not its value
+ *  - #202 test: comparisons do not show the values if they fail
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -56,7 +57,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                      ( error ) => {
                                        // console.log( error );
                                        expect( error ).to.be.an( Error );
-                                       expect( error.message === errmsg ).to.be.ok();
+                                       expect( error.message ).to.be( errmsg );
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
@@ -70,7 +71,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                      ( error ) => {
                                        // console.log( error );
                                        expect( error ).to.be.an( Error );
-                                       expect( error.message === errmsg ).to.be.ok();
+                                       expect( error.message ).to.be( errmsg );
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
@@ -85,7 +86,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                      ( error ) => {
                                        // console.log( error );
                                        expect( error ).to.be.an( Error );
-                                       expect( error.message === errmsg ).to.be.ok();
+                                       expect( error.message ).to.be( errmsg );
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
@@ -100,7 +101,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                      ( error ) => {
                                        // console.log( error );
                                        expect( error ).to.be.an( Error );
-                                       expect( error.message === errmsg ).to.be.ok();
+                                       expect( error.message ).to.be( errmsg );
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });
@@ -116,7 +117,7 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                      ( error ) => {
                                        // console.log( error );
                                        expect( error ).to.be.an( Error );
-                                       expect( error.message === errmsg ).to.be.ok();
+                                       expect( error.message ).to.be( errmsg );
                                        done();
                                 })
                                .catch(( error ) => { done( error ); });

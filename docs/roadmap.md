@@ -46,6 +46,10 @@ planned: they follow when a bug is fixed.
 | 4.0.0 | major | Fail for patterns without a file | announced |
 | 5.0.0 | major | Remove `node.options` | announced |
 
+<!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
+
+<!-- volatile end -->
+
 ### 4.0.0: fail for patterns without a file
 
 A major release contains only breaking changes that an earlier release has
@@ -99,4 +103,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#roadmap) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-27 15:24 -->
+<!-- template version: 2026-12-28 08:38 -->

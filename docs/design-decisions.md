@@ -167,21 +167,20 @@ these libraries can take a function.
 
 **Decision:** The plugins have no helpers that check, convert or reject a
 value that the normal flow already decides (see
-[One developer, many projects](#one-developer-many-projects)). Every
-plugin copies its options first with `structuredClone( task.options() )`,
-then checks the options it knows and drops the others. A function
-anywhere in the options, also under a key the task does not know, makes
-`structuredClone` throw a `DataCloneError`, and the task fails before it
-does any work.
+[One developer, many projects](#one-developer-many-projects)). How a
+plugin copies its options, and what then happens to a function or to an
+option it does not know, differs between the plugins; each describes it in
+its [addendum](#addendum-decisions-of-this-project).
 
 **Reason:** Less code means less to test. Every helper needs its own
 tests for every kind of value, and a second check of the same thing can
 disagree with the first.
 
-**Consequences:** The behavior follows Node.js: the message does not name
-the option, and if Node.js changes this behavior, the plugins change with
-it. Values that only the documentation defines (a required option, `true`
-or `false` for a switch) are still checked, because no flow decides them.
+**Consequences:** The behavior follows Node.js: a message of Node.js does
+not name the option, and if Node.js changes its behavior, the plugins
+change with it. Values that only the documentation defines (a required
+option, `true` or `false` for a switch) are still checked, because no flow
+decides them.
 
 ### Grunt packages: a plugin does not run itself in its own build
 
@@ -263,6 +262,27 @@ interface that is not public works, but it is not recommended.
 
 <!-- addendum begin -->
 
+### The options are copied with `structuredClone`
+
+**Context:** Tasks can run in parallel, and they share one configuration.
+The Grunt plugins of db-developer protect the options of a task with a copy,
+but not all in the same way.
+
+**Decision:** The task copies its options with `structuredClone` before it
+checks them. A function in these options may and should make the task fail.
+
+**Reason:** The task works on a complete copy that tasks running in parallel
+cannot change. Earlier versions used `Object.assign`, which leaves nested
+objects shared; a code review led to `structuredClone`. Support for
+functions was never intended: a JSON configuration file cannot hold a
+function, and a function cannot be passed on as a command line parameter.
+
+**Consequences:** `structuredClone` throws a `DataCloneError` for a
+function, also under a key the task does not know, and the task fails before
+it does any work. Other values under such a key are ignored with a warning
+(see
+[Unknown options are ignored with a warning](#unknown-options-are-ignored-with-a-warning)).
+
 ### `false` counts as "not set" for options that are not a switch
 
 **Context:** The Grunt plugins share their rules for option values:
@@ -312,4 +332,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#design-decisions) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-23 22:20 -->
+<!-- template version: 2026-12-29 05:21 -->

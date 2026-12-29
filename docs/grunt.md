@@ -92,7 +92,9 @@ directory, `DRYRUN`, an invalid option value and a target that does not exist. m
 `shell:package`, without coverage. The task needs network access.
 
 The CI and the release workflow run `test_package` after the build; a release
-publishes exactly the tested `.tgz`.
+publishes exactly the tested `.tgz`. The CI skips all tests if a change cannot
+affect them (see
+[design decisions](design-decisions.md#the-ci-skips-the-tests-if-a-change-cannot-affect-them)).
 
 ## API documentation
 

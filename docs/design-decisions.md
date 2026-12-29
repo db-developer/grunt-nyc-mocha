@@ -323,6 +323,34 @@ breaking a configuration that works.
 entries of `node.opts`, `nyc.opts` and `mocha.opts` are not checked: they are
 passed on unchanged, and Node.js, nyc and mocha decide about them.
 
+### The CI skips the tests if a change cannot affect them
+
+**Context:** `master` requires the check `test (24.x)` for every pull
+request. A full run installs all dependencies, tests and builds, also for a
+typo in `docs/`, and it runs again after the merge.
+
+**Decision:** The job always runs, and its first step decides whether the
+tests are needed. It skips them only if every changed file is Markdown that
+no test reads (`docs/**/*.md` except `docs/options.md`, and `*.md` in the
+root folder except `README.md`), or if nothing but the version changed in
+`package.json` and `package-lock.json`. In every other case, and in doubt,
+all tests run.
+
+**Reason:** Such a change cannot make a test fail, so a full run proves
+nothing new. A filter by path in the trigger of the workflow is no
+alternative: the workflow would not start, and the pull request would wait
+for the required check forever.
+
+**Consequences:** A successful run can end after a few seconds; its log says
+`skip the tests: true`. `README.md` and `docs/options.md` always lead to a
+full run. `src/test/package/90.01.package.spec.js` reads the JavaScript
+examples of the README and the complete example of `docs/options.md`, and
+runs them. `src/test/lib/22.06.options.options.getUnknownOptions.spec.js`
+checks that the task knows every option in `docs/options.md`. A new test that
+reads another Markdown file needs an exception for this file in the step. An
+outdated dependency is noticed only by the next full run. The release
+workflow always runs all tests before it publishes.
+
 <!-- addendum end -->
 
 ## Feedback

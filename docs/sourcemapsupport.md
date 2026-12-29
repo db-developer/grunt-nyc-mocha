@@ -30,7 +30,7 @@ Options of node for the tests belong in `mocha.opts`, see
 [options of node](options.md#options-of-node).
 
 ```javascript
-// extract of nyc_mocha.js for package load-grunt-config
+// extract of nyc_mocha.js for package load-grunt-config-files
 
 module.exports = function ( grunt, options ) {
   return {
@@ -56,7 +56,7 @@ If you want/need to give it a try, you may pass the flag to mocha by using the
 plugins `mocha.opts` property as shown below.  
 
 ```javascript
-// extract of nyc_mocha.js for package load-grunt-config
+// extract of nyc_mocha.js for package load-grunt-config-files
 
 module.exports = function ( grunt, options ) {
   return {
@@ -93,7 +93,7 @@ need to pass any sourcemap specific settings to grunt-nyc-mocha.
 In case you want to switch it off, you can do like so:  
 
 ```javascript
-// extract of nyc_mocha.js for package load-grunt-config
+// extract of nyc_mocha.js for package load-grunt-config-files
 
 module.exports = function ( grunt, options ) {
   return {
@@ -134,7 +134,7 @@ with such script, and enables full blown sourcemap support by adding it to
 "nyc.requires" option like below.
 
 ```javascript
-// extract of nyc_mocha.js for package load-grunt-config
+// extract of nyc_mocha.js for package load-grunt-config-files
 
 module.exports = function ( grunt, options ) {
   return {

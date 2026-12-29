@@ -123,10 +123,10 @@ module.exports = function( grunt ) {
 }
 ```
 
-### using <code>grunt-nyc-mocha</code> with <code>load-grunt-config</code> and <code>load-grunt-tasks</code> ###
+### using <code>grunt-nyc-mocha</code> with <code>load-grunt-config-files</code> and <code>load-grunt-tasks</code> ###
 
 Install the following packages:  
-<code>npm install load-grunt-config --save-dev</code>  
+<code>npm install load-grunt-config-files --save-dev</code>  
 <code>npm install load-grunt-tasks  --save-dev</code>
 
 Now you can split Gruntfile.js in multiple configuration files:
@@ -139,8 +139,8 @@ const configPath = path.join( process.cwd(), ".config", "grunt" ); // this is wh
 const data       = { /* some properties, that can be passed on */ };
 
 module.exports = function( grunt ) {
-  require( "load-grunt-config" )( grunt, { configPath, data });
-  require( "load-grunt-tasks"  )( grunt );
+  require( "load-grunt-config-files" )( grunt, { configPath, data });
+  require( "load-grunt-tasks"        )( grunt );
 
   grunt.registerTask( "default", [ "nyc_mocha:target" ]);
 }

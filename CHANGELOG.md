@@ -30,6 +30,14 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [3.1.2] - \<date\>
+
+### Changed
+
+- The examples in the README, in `docs/options.md` and in
+  `docs/sourcemapsupport.md` use `load-grunt-config-files` instead of
+  `load-grunt-config`, which is no longer maintained (#218)
+
 ## [3.1.1] - 2026-12-28
 
 ### Fixed

@@ -91,6 +91,12 @@ thresholds with and without `nyc.all`, a failing test, a missing working
 directory, `DRYRUN`, an invalid option value and a target that does not exist. mocha runs these tests through
 `shell:package`, without coverage. The task needs network access.
 
+The examples are read from the README of the installed package, so there are
+no copies of them. `src/test/lib/00.03.readme.examples.js` lists them, and
+`src/test/lib/00.04.readme.spec.js`, a part of `npx grunt test`, fails if the
+README contains a code block that is neither in this list nor an exception
+with a reason.
+
 The CI and the release workflow run `test_package` after the build; a release
 publishes exactly the tested `.tgz`. The CI skips all tests if a change cannot
 affect them (see

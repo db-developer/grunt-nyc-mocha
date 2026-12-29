@@ -49,7 +49,7 @@ jobs:
             [ -z "$(git diff --name-only --no-renames --diff-filter=D HEAD^1 HEAD)" ] || skip=false
             while IFS= read -r file; do
               case "$file" in
-                README.md) skip=false ;; # a test runs its examples
+                README.md) skip=false ;; # tests run its examples and check that none is left out
                 docs/options.md) skip=false ;; # tests read its options and run its example
                 docs/*.md) ;;
                 package.json | package-lock.json)

@@ -345,9 +345,11 @@ for the required check forever.
 `skip the tests: true`. `README.md` and `docs/options.md` always lead to a
 full run. `src/test/package/90.01.package.spec.js` reads the JavaScript
 examples of the README and the complete example of `docs/options.md`, and
-runs them. `src/test/lib/22.06.options.options.getUnknownOptions.spec.js`
-checks that the task knows every option in `docs/options.md`. A new test that
-reads another Markdown file needs an exception for this file in the step. An
+runs them. `src/test/lib/00.04.readme.spec.js` checks that no code block of
+the README is left out.
+`src/test/lib/22.06.options.options.getUnknownOptions.spec.js` checks that
+the task knows every option in `docs/options.md`. A new test that reads
+another Markdown file needs an exception for this file in the step. An
 outdated dependency is noticed only by the next full run. The release
 workflow always runs all tests before it publishes.
 

@@ -223,7 +223,7 @@ DRYRUN= grunt nyc_mocha
 
 ## Example
 
-A configuration for the package `load-grunt-config`:
+A configuration for the package `load-grunt-config-files`:
 
 ```javascript
 // .config/grunt/nyc_mocha.js

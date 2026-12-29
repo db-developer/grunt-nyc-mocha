@@ -9,6 +9,7 @@
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #214 test: check that every code example of the README is run by a test
  *  - #218 chore: load the Grunt configuration with load-grunt-config-files
+ *  - #220 chore: load the Grunt plugins with load-grunt-plugin-tasks
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -35,8 +36,8 @@ const README_RUNS = [
     gruntfile: "Gruntfile.raw.js",
     examples:  { "Gruntfile.raw.js": "// extract from Gruntfile.js" }
   },{
-    // load-grunt-config-files and load-grunt-tasks are not installed in the
-    // empty project; Node.js finds those of this repository above it
+    // load-grunt-config-files and load-grunt-plugin-tasks are not installed in
+    // the empty project; Node.js finds those of this repository above it
     title:     "README example with 'load-grunt-config-files' should run the test and write the report to 'dist/coverage/' (#125)",
     gruntfile: "Gruntfile.config.js",
     examples:  { "Gruntfile.config.js":        "// extract from (a much cleaner) Gruntfile.js",

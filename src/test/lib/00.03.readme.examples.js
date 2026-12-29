@@ -45,16 +45,17 @@ const README_RUNS = [
 ];
 
 /**
- *  Returns the fenced code blocks of a Markdown text, with LF as line endings.
+ *  Returns the fenced code blocks of a Markdown text, and the lines that consist
+ *  of one <code> element (language "<code>"), with LF as line endings.
  *
  *  @param  {string} markdown the content of a Markdown file
  *  @returns {Array<{language: string, code: string, line: number}>} the blocks,
- *           each with the line of its opening fence
+ *           each with the line where it starts
  */
 function getBlocks( markdown ) {
   const text = markdown.replaceAll( "\r\n", "\n" );
-  return [ ...text.matchAll( /^[ \t]*(`{3,}|~{3,})[ \t]*([^\s`]*)[^\n`]*\n([\s\S]*?)^[ \t]*\1[`~]*[ \t]*$/gm )]
-         .map(( match ) => ({ language: match[ 2 ], code: match[ 3 ],
+  return [ ...text.matchAll( /^[ \t]*(`{3,}|~{3,})[ \t]*([^\s`]*)[^\n`]*\n([\s\S]*?)^[ \t]*\1[`~]*[ \t]*$|^[ \t]*<code>((?:(?!<\/?code>).)*)<\/code>[ \t]*$/gm )]
+         .map(( match ) => ({ language: match[ 2 ] ?? "<code>", code: match[ 3 ] ?? match[ 4 ],
                               line:     text.slice( 0, match.index ).split( "\n" ).length }));
 }
 

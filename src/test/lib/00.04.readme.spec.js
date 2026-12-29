@@ -16,6 +16,7 @@
  *  - #214 test: check that every code example of the README is run by a test
  *  - #216 test: check the commands in code elements of the README
  *  - #218 chore: load the Grunt configuration with load-grunt-config-files
+ *  - #220 chore: load the Grunt plugins with load-grunt-plugin-tasks
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -44,7 +45,7 @@ const EXAMPLES   = README_RUNS.flatMap(( run ) => Object.values( run.examples ))
 const EXCEPTIONS = [
   { language: "<code>", code: "npm install grunt-nyc-mocha --save-dev",         reason: "installation" },
   { language: "<code>", code: "npm install load-grunt-config-files --save-dev", reason: "installation" },
-  { language: "<code>", code: "npm install load-grunt-tasks  --save-dev",       reason: "installation" }
+  { language: "<code>", code: "npm install load-grunt-plugin-tasks --save-dev", reason: "installation" }
 ];
 
 /** Tells whether an exception stands for a block. */

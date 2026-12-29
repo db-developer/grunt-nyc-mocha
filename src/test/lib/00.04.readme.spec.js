@@ -14,6 +14,7 @@
  *//*
  *  Issues:
  *  - #214 test: check that every code example of the README is run by a test
+ *  - #216 test: check the commands in code elements of the README
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -37,9 +38,13 @@ const EXAMPLES   = README_RUNS.flatMap(( run ) => Object.values( run.examples ))
 
 /**
  *  The blocks that no test runs, as { language, code, reason }; each entry has
- *  to match exactly one block. At the moment, every block is run.
+ *  to match exactly one block.
  */
-const EXCEPTIONS = [ ];
+const EXCEPTIONS = [
+  { language: "<code>", code: "npm install grunt-nyc-mocha --save-dev",   reason: "installation" },
+  { language: "<code>", code: "npm install load-grunt-config --save-dev", reason: "installation" },
+  { language: "<code>", code: "npm install load-grunt-tasks  --save-dev", reason: "installation" }
+];
 
 /** Tells whether an exception stands for a block. */
 function isException( exception, block ) {
@@ -64,7 +69,7 @@ describe( "00.04.readme.spec.js", () => {
   describe( "Testing the code blocks of the README (#214)", () => {
     it( "should find blocks, and every line with a fence belongs to a block", () => {
         expect( getBlocks( README )).not.to.be.empty();
-        expect( README.match( /^.*(```|~~~).*$/gm )).to.have.length( 2 * getBlocks( README ).length );
+        expect( README.match( /^.*(```|~~~).*$/gm )).to.have.length( 2 * getBlocks( README ).filter(({ language }) => language !== "<code>" ).length );
     });
     it( "should find every block among the examples that are run, or among the exceptions", () => {
         expect( findProblems( README, EXAMPLES, EXCEPTIONS )).to.eql([ ]);
@@ -106,11 +111,16 @@ describe( "00.04.readme.spec.js", () => {
       [ "without a language",                   "text\n\n```\nunknown\n```\n",                    "README.md:3 ()"           ],
       [ "with a space before the language",     "``` javascript\nunknown\n```\n",                 "README.md:1 (javascript)" ],
       [ "in a list, with CRLF as line endings", "- item\r\n\r\n  ```js\r\n  unknown\r\n  ```\r\n", "README.md:3 (js)"         ],
-      [ "with tildes as fence",                 "~~~js\nunknown\n~~~\n",                          "README.md:1 (js)"         ]
+      [ "with tildes as fence",                 "~~~js\nunknown\n~~~\n",                          "README.md:1 (js)"         ],
+      [ "as a line with a code element",        "text\r\n\r\n<code>unknown</code>  \r\n",         "README.md:3 (<code>)"     ]
     ].forEach(([ title, markdown, place ]) => {
       it( `should report an unknown block ${ title }`, () => {
           expect( findProblems( markdown, [ ], [ ])).to.eql([ `${ place } is not run by a test` ]);
       });
+    });
+    it( "should ignore code elements within a text, and those in a code block (#216)", () => {
+        expect( getBlocks( "a <code>b</code>\n<code>c</code>, <code>d</code>\n" )).to.eql([ ]);
+        expect( getBlocks( "```html\n<code>e</code>\n```\n" )).to.eql([{ language: "html", code: "<code>e</code>\n", line: 1 }]);
     });
     it( "should accept an exception that matches exactly one block", () => {
         expect( findProblems( block, [ ], [ exception ])).to.eql([ ]);

@@ -51,6 +51,7 @@
  *  - #171 fix: with nyc.all, nyc reads options of mocha as its own
  *  - #176 docs: that nyc does not measure imported ES modules is not documented
  *  - #201 fix: --stack does not show the stack trace of the error
+ *  - #214 test: check that every code example of the README is run by a test
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -67,6 +68,7 @@ const path                       = require( "node:path"          );
 const { spawnSync }              = require( "node:child_process" );
 const expect                     = require( "expect.js"          );
 const { name, peerDependencies } = require( "../../../package.json" );
+const { README_RUNS, exampleOf } = require( "../lib/00.03.readme.examples" );
 
 /**
  *  The directory of the empty projects, one per stage.
@@ -170,22 +172,6 @@ function run( cwd, args, dryrun ) {
   return { status: result.status, output: `${ result.stdout }${ result.stderr }` };
 }
 
-/**
- *  Returns the JavaScript example of a Markdown text whose first line starts
- *  with a comment.
- *
- *  @param  {string} readme  the content of the README or another Markdown file
- *  @param  {string} comment the start of the first line of the example
- *  @returns {string} the code of the example
- */
-function exampleOf( readme, comment ) {
-  const found = readme.replaceAll( "\r\n", "\n" ).split( "```javascript\n" ).slice( 1 )
-                      .map((    part ) => part.split( "\n```" )[ 0 ])
-                      .filter(( code ) => code.startsWith( comment ));
-  expect( found ).to.have.length( 1 );
-  return found[ 0 ];
-}
-
 for ( const [ stage, expected ] of Object.entries( STAGES )) {
   describe( `90.01.package.spec.js - Testing the packed plugin with the ${ stage } versions (#74)`, function() {
     this.timeout( 60000 );
@@ -221,30 +207,23 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       });
     }
 
-    it( "README example of the raw usage should run the test as printed (#125)", () => {
-      const readme = fs.readFileSync( path.join( plugin, "README.md" ), "utf8" );
-      fs.writeFileSync( path.join( cwd, "Gruntfile.raw.js" ), exampleOf( readme, "// extract from Gruntfile.js" ));
-      const result = run( cwd, [ "--gruntfile", "Gruntfile.raw.js" ]);
-      expect( result.output ).not.to.contain( UNKNOWN );
-      expect( result.output ).to.contain( TESTTITLE );
-      expect( result.status ).to.be( 0 );
-    });
-
-    // load-grunt-config and load-grunt-tasks are not installed in the empty
-    // project; Node.js finds those of this repository above it
-    it( "README example with 'load-grunt-config' should run the test and write the report to 'dist/coverage/' (#125)", () => {
-      const readme = fs.readFileSync( path.join( plugin, "README.md" ), "utf8" );
-      const config = path.join( cwd, ".config", "grunt" );
-      fs.mkdirSync( config, { recursive: true });
-      fs.writeFileSync( path.join( cwd, "Gruntfile.config.js" ), exampleOf( readme, "// extract from (a much cleaner) Gruntfile.js" ));
-      fs.writeFileSync( path.join( config, "nyc_mocha.js" ),     exampleOf( readme, "// extract from nyc_mocha.js" ));
-      const result = run( cwd, [ "--gruntfile", "Gruntfile.config.js" ]);
-      expect( result.output ).not.to.contain( UNKNOWN );
-      expect( result.output ).to.contain( TESTTITLE );
-      expect( result.status ).to.be( 0 );
-      const report = fs.readFileSync( path.join( cwd, "dist", "coverage", "index.html" ), "utf8" );
-      expect( report.includes( "covered.js" )).to.be( true );
-    });
+    for ( const { title, gruntfile, examples, report } of README_RUNS ) {
+      it( title, () => {
+        const readme = fs.readFileSync( path.join( plugin, "README.md" ), "utf8" );
+        for ( const [ file, comment ] of Object.entries( examples )) {
+          fs.mkdirSync( path.dirname( path.join( cwd, file )), { recursive: true });
+          fs.writeFileSync( path.join( cwd, file ), exampleOf( readme, comment ));
+        }
+        const result = run( cwd, [ "--gruntfile", gruntfile ]);
+        expect( result.output ).not.to.contain( UNKNOWN );
+        expect( result.output ).to.contain( TESTTITLE );
+        expect( result.status ).to.be( 0 );
+        if ( report ) {
+          const page = fs.readFileSync( path.join( cwd, report, "index.html" ), "utf8" );
+          expect( page.includes( "covered.js" )).to.be( true );
+        }
+      });
+    }
 
     describe( "Example of docs/options.md (#138)", () => {
       const project = path.join( cwd, "options" );

@@ -44,7 +44,7 @@ planned: they follow when a bug is fixed.
 
 | Version | Kind | Topic | State |
 | --- | --- | --- | --- |
-| 4.0.0 | major | Fail for patterns without a file | announced |
+| 4.0.0 | major | Fail for patterns without a file | implemented, not released |
 | 5.0.0 | major | Remove `node.options` | announced |
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->

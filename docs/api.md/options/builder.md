@@ -126,15 +126,16 @@
 >  the ignore patterns of mocha refer to it as well (#169). Absolute paths stay
 >  absolute.
 > 
->  If the patterns of the target match no file, mocha gets no test file and
->  decides itself which tests run. This is deprecated and logged (#140). If
->  only some of the patterns match no file, these are logged as well (#153).
+>  A target that names patterns must find a test file: otherwise mocha would
+>  decide itself which tests run (#148). If only some of the patterns match no
+>  file, these are logged (#153). Without a pattern, the choice is left to mocha.
 
 **Returns**: <code>Object</code> - An object with a flat array of CLI arguments
                                               and the original options object.  
 **Throws**:
 
-- <code>Error</code> Throws if `grunt`, `task`, or `options` are missing.
+- <code>Error</code> Throws if `grunt`, `task`, or `options` are missing, and if
+                  the target names patterns that all match no file.
 
 
 | Param | Type | Description |

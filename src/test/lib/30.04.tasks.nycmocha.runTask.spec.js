@@ -13,6 +13,7 @@
  *  - #59 test: drop the pre-Node-16 error message and comment out console output in the tests
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #148 feat!: make the task fail if the patterns in src match no file
  *  - #202 test: comparisons do not show the values if they fail
  *
  *  © 2019 - 2026, db-developer.
@@ -87,6 +88,23 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                 })
                                .catch(( error ) => { done( error ); });
                      }).not.to.throwException(/* ( error ) => { console.log( error )} */);
+    });
+    [ true, false ].forEach(( dryrun ) => {
+      it( `should reject before 'execute' if the patterns match no file, with 'dryrun: ${ dryrun }' (#148)`, async () => {
+          const fn   = nycmocha.execute;
+          const task = { data: { src: "nomatch/*.js" }, filesSrc: [ ], options: () => ({ dryrun }) };
+          let   executed = false;
+          let   error;
+          nycmocha.execute = async () => { executed = true; };
+
+          try     { await nycmocha.runTask( env.grunt, task ); }
+          catch   ( cause ) { error = cause; }
+          finally { nycmocha.execute = fn; }
+
+          expect( error ).to.be.an( Error );
+          expect( error.message ).to.be( "no file matches 'nomatch/*.js' in 'src'." );
+          expect( executed ).to.be( false );
+      });
     });
   });
 });

@@ -11,6 +11,15 @@ grunt task for running tests and coverage, based on nyc and mocha.
 
 [\[BOTTOM\]](#versioning) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
+## ⚠️ switching to version 4.0.0 ##
+
+Version 4.0.0 contains one breaking change. If you come from version 2 or
+earlier, read [switching to version 3.0.0](#️-switching-to-version-300) as well.
+
+| What changed | What to do |
+| --- | --- |
+| **The task fails if the patterns in `src` match no file**, also in a dry run. Since version 3.1.0, it logged a warning, and mocha decided which tests run | Correct the patterns that the error message names, or leave `src` out if mocha is meant to choose the tests. See [patterns without a file](docs/options.md#patterns-without-a-file) |
+
 ## ⚠️ switching to version 3.0.0 ##
 
 Version 3.0.0 contains breaking changes. **Try it in a branch before you
@@ -207,9 +216,6 @@ Issues for a breaking change carry the label `breaking`.
 Deprecated at the moment:
 
 - the option `node.options`: use `node.opts`. Version 5.0.0 removes it
-- patterns in `src` that match no file: the task logs a warning, and mocha
-  decides which tests run. From version 4.0.0 on, the task fails, also in a
-  dry run (see [patterns without a file](docs/options.md#patterns-without-a-file))
 
 [\[TOP\]](#grunt-nyc-mocha) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 

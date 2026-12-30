@@ -18,6 +18,7 @@
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #137 fix: with cwd, nyc measures no files or mocha finds no test files
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #148 feat!: make the task fail if the patterns in src match no file
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #169 fix: with cwd, the ignore patterns of mocha have no effect
  *  - #170 fix: node.exec does not apply to the tests
@@ -36,14 +37,6 @@
 const nodepath = require( "node:path" );
 const STRINGS  = require( "./strings" );
 const utils    = require( "../utils"  );
-
-/**
- *  The end of the message for patterns that match no file (#140).
- *
- *  @ignore
- */
-const _MSG_NO_TEST_FILES = "so mocha decides which tests run. "
-                         + "This is deprecated: from version 4.0.0 on, the task fails.";
 
 /**
  *  The end of the message for patterns that match no file, while others match (#153).
@@ -441,16 +434,17 @@ module.exports.getUnmatchedPatterns = function getUnmatchedPatterns( grunt, task
  *  the ignore patterns of mocha refer to it as well (#169). Absolute paths stay
  *  absolute.
  *
- *  If the patterns of the target match no file, mocha gets no test file and
- *  decides itself which tests run. This is deprecated and logged (#140). If
- *  only some of the patterns match no file, these are logged as well (#153).
+ *  A target that names patterns must find a test file: otherwise mocha would
+ *  decide itself which tests run (#148). If only some of the patterns match no
+ *  file, these are logged (#153). Without a pattern, the choice is left to mocha.
  *
  *  @param   {grunt}      grunt   - The active Grunt instance, used for optional logging.
  *  @param   {grunt.task} task    - The current Grunt task object containing file info.
  *  @param   {object}     options - An object containing Node, NYC, and Mocha CLI options.
  *  @returns {{ args: string[], opts: object }}  An object with a flat array of CLI arguments
  *                                               and the original options object.
- *  @throws  {Error} Throws if `grunt`, `task`, or `options` are missing.
+ *  @throws  {Error} Throws if `grunt`, `task`, or `options` are missing, and if
+ *                   the target names patterns that all match no file.
  */
 module.exports.toArgsImpl = function toArgsImpl( grunt, task, options ) {
   if ( ! grunt ) {
@@ -475,7 +469,7 @@ module.exports.toArgsImpl = function toArgsImpl( grunt, task, options ) {
   const patterns = module.exports.getPatterns( task );
   if ( task.filesSrc.length === 0 ) {
        if ( patterns.length > 0 ) {
-            grunt.log.writeln( `Warning: no file matches ${ _quote( patterns )} in 'src', ${ _MSG_NO_TEST_FILES }` );
+            throw new Error( `no file matches ${ _quote( patterns )} in 'src'.` ); // Grunt puts "Warning: " in front
        }
   }
   else if ( patterns.length > 1 ) { // a single pattern has matched the files

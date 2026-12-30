@@ -11,6 +11,7 @@
  *//*
  *  Issues:
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #148 feat!: make the task fail if the patterns in src match no file
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *
  *  © 2019 - 2026, db-developer.
@@ -119,11 +120,18 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
       return { lines, args };
     };
 
-    it( "should name all patterns and announce that the task is going to fail", () => {
-        const { lines, args } = run({ data: { src: [ "a/*.js", "b/*.js" ]}, filesSrc: [ ]});
-        expect( lines ).to.eql([ "Warning: no file matches 'a/*.js', 'b/*.js' in 'src', so mocha decides which tests run. "
-                               + "This is deprecated: from version 4.0.0 on, the task fails." ]);
-        expect( args.at( -1 )).to.be( "mocha.js" );
+    [
+      [ "one pattern",              { src: "a/*.js" },                "'a/*.js'"            ],
+      [ "several patterns",         { src: [ "a/*.js", "b/*.js" ]},   "'a/*.js', 'b/*.js'"  ],
+      [ "only a negated pattern",   { src: "!a/*.js" },               "'!a/*.js'"           ],
+      [ "'files' as an object",     { files: { x: [ "a/*.js" ]}},     "'a/*.js'"            ]
+    ].forEach(([ title, data, names ]) => {
+      it( `should throw and name every pattern if none matches a file: ${ title } (#148)`, () => {
+          expect(() => { run({ data, filesSrc: [ ]}); }).to.throwException(( error ) => {
+            expect( error ).to.be.an( Error );
+            expect( error.message ).to.be( `no file matches ${ names } in 'src'.` );
+          });
+      });
     });
 
     it( "should log nothing if a file matches", () => {
@@ -143,8 +151,10 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
     });
 
     [{ options: { }}, { src: [ ]}, undefined, null ].forEach(( data ) => {
-      it( `should log nothing without a pattern: ${ JSON.stringify( data )}`, () => {
-          expect( run({ data, filesSrc: [ ]}).lines ).to.eql([ ]);
+      it( `should log nothing and pass on no file without a pattern: ${ JSON.stringify( data )}`, () => {
+          const { lines, args } = run({ data, filesSrc: [ ]});
+          expect( lines ).to.eql([ ]);
+          expect( args.at( -1 )).to.be( "mocha.js" );
       });
     });
   });

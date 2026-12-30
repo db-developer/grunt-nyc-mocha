@@ -30,10 +30,14 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
-## [3.1.2] - \<date\>
+## [4.0.0] - \<date\>
 
 ### Changed
 
+- **Breaking:** The task fails if the patterns in `src` match no file, also in
+  a dry run. The message names the patterns. Before, the task logged a warning,
+  and mocha decided which tests run. A target without `src` is not affected
+  (#148)
 - The examples in the README, in `docs/options.md` and in
   `docs/sourcemapsupport.md` use `load-grunt-config-files` instead of
   `load-grunt-config`, which is no longer maintained (#218)

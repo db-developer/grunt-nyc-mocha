@@ -24,8 +24,9 @@ were measured: a mistake in the configuration should be visible.
 - Every known option is validated before the process starts, and unknown
   options are named in a warning. Other options of node, nyc and mocha are
   passed on with `node.opts`, `nyc.opts` and `mocha.opts`.
-- Patterns in `src` that match no file and runs that measure no file cause a
-  warning; the task itself still succeeds.
+- The task fails if the patterns in `src` match no file. If only some of them
+  match no file, or if a run measures no file, it logs a warning and still
+  succeeds.
 - With `cwd`, the tests of a sub-project run and are measured in its own
   directory.
 - `dryrun` and the environment variable `DRYRUN` only print the command
@@ -48,6 +49,8 @@ planned: they follow when a bug is fixed.
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
+📦 implemented, waiting for the release
+
 <!-- volatile end -->
 
 ### 4.0.0: fail for patterns without a file
@@ -55,7 +58,7 @@ planned: they follow when a bug is fixed.
 A major release contains only breaking changes that an earlier release has
 announced. One is announced for 4.0.0 so far:
 
-- **Patterns in `src` that match no file make the task fail.** Deprecated
+- 📦 **Patterns in `src` that match no file make the task fail.** Deprecated
   since 3.1.0. To prepare, correct the patterns that the warning names, or
   leave `src` out if mocha is meant to choose the tests. A dry run fails as
   well, because it shows what the real run would do. A single pattern

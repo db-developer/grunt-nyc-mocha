@@ -1,6 +1,6 @@
 # Frameworks
 
-[\[BOTTOM\]](#feedback) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[BOTTOM\]](#feedback) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 This page lists the frameworks and tools that `grunt-nyc-mocha` uses.
 Grunt (`>=1.3.0`), mocha (`>=7.0.0`) and nyc (`>=14.0.0`) are peer
@@ -81,6 +81,6 @@ Do you feel this page is missing essential information? Found a typo?
 Please file an issue on
 [GitHub](https://github.com/db-developer/grunt-nyc-mocha/issues).
 
-[\[TOP\]](#frameworks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[TOP\]](#frameworks) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 <!-- template version: 2026-12-23 16:10 -->

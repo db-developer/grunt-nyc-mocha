@@ -44,9 +44,11 @@ planned: they follow when a bug is fixed.
 | Version | Kind | Topic | State |
 | --- | --- | --- | --- |
 | 4.0.0 | major | Fail for patterns without a file | announced |
-| 5.0.0 | major | Remove `node.options` | announced |
+| 5.0.0 | major | Remove `node.options` | implemented, not released |
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
+
+✔️ implemented, not released yet
 
 <!-- volatile end -->
 
@@ -65,7 +67,7 @@ announced. One is announced for 4.0.0 so far:
 
 ### 5.0.0: remove `node.options`
 
-- **The option `node.options` is removed.** Deprecated since 3.0.0. To
+- ✔️ **The option `node.options` is removed.** Deprecated since 3.0.0. To
   prepare, rename it to `node.opts`; the values stay the same. After the
   removal it is an unknown option: it has no effect, and the task names it
   in a warning

@@ -11,6 +11,7 @@
  *//*
  *  Issues:
  *  - #147 feat: options that the task does not know are ignored without a message
+ *  - #149 feat!: remove the deprecated option node.options
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -101,8 +102,8 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
     it( "should return '__proto__' as an own key", () => {
         expect( options.getUnknownOptions( JSON.parse( '{ "__proto__": 1 }' ))).to.eql([ "__proto__" ]);
     });
-    it( "should not return the deprecated option 'node.options', which has a message of its own", () => {
-        expect( options.getUnknownOptions({ node: { options: [ "--a" ]}})).to.eql([ ]);
+    it( "should return the removed option 'node.options' as an unknown option (#149)", () => {
+        expect( options.getUnknownOptions({ node: { options: [ "--a" ]}})).to.eql([ "node.options" ]);
     });
     [ true, 1, "text", [ ]].forEach(( value ) => {
       it( `should throw the error for the value of 'nyc' if it is ${ JSON.stringify( value )}`, () => {
@@ -146,12 +147,11 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
                                            nyc: { all: true, coverage: { lines: 1 }, sourcemap: { use: true }}}), grunt );
         expect( grunt.lines ).to.eql([ ]);
     });
-    it( "should name 'node.options' only in the message that it is deprecated", () => {
+    it( "should name 'node.options' in the warning for unknown options (#149)", () => {
         const grunt = gruntstub();
         options.getTaskOptions( taskstub({ node: { options: [ "--a" ], option: [ "--b" ]}}), grunt );
-        expect( grunt.lines ).to.have.length( 2 );
-        expect( grunt.lines.filter(( line ) => line.includes( "'node.options'" ))).to.have.length( 1 );
-        expect( grunt.lines.filter(( line ) => line.includes( "'node.option'"  ))).to.have.length( 1 );
+        expect( grunt.lines ).to.eql([ "Warning: the task ignores options that it does not know: 'node.options', 'node.option'. "
+                                     + "Check their spelling and their section." ]);
     });
     it( "should log nothing if the value of a known option is invalid", () => {
         const grunt = gruntstub();

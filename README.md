@@ -206,7 +206,6 @@ Issues for a breaking change carry the label `breaking`.
 
 Deprecated at the moment:
 
-- the option `node.options`: use `node.opts`. Version 5.0.0 removes it
 - patterns in `src` that match no file: the task logs a warning, and mocha
   decides which tests run. From version 4.0.0 on, the task fails, also in a
   dry run (see [patterns without a file](docs/options.md#patterns-without-a-file))

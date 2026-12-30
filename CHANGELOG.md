@@ -20,7 +20,8 @@ This file records every change that affects users of the package, including chan
 
 ### Removed
 
-- No removals yet
+- **Breaking:** The option `node.options`; use `node.opts` instead.
+  Configurations that still use the old name lose its effect (#149)
 
 ### Fixed
 

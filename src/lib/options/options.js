@@ -17,6 +17,7 @@
  *  - #111 feat!: invalid option values make the task fail
  *  - #126 docs: unify the file headers and remove outdated comments
  *  - #147 feat: options that the task does not know are ignored without a message
+ *  - #149 feat!: remove the deprecated option node.options
  *  - #154 docs: the version that removes the option node.options is not named
  *
  *  © 2019 - 2026, db-developer.
@@ -52,7 +53,6 @@ const _SCHEMAS = {
                timeout:    "milliseconds",
                ui:         "string" },
   node:      { exec:       "string",
-               options:    "strings",   // deprecated, see "opts" (#93)
                opts:       "strings" },
   nyc:       { all:        "boolean",
                clean:      "boolean",
@@ -96,12 +96,6 @@ const _DRYRUN_ENV = { "true": true, "false": false };
  *  @ignore
  */
 const _MSG_INVALID_DRYRUN_ENV = `Invalid value for environment variable 'DRYRUN': expected "true" or "false", got`;
-
-/**
- *  The message for the deprecated option `node.options` (#93).
- *  @ignore
- */
-const _MSG_NODE_OPTIONS = "The option 'node.options' is deprecated and will be removed in version 5.0.0, use 'node.opts' instead.";
 
 /**
  *  The start and the end of the message for unknown options (#147).
@@ -199,15 +193,12 @@ module.exports.getUnknownOptions = function getUnknownOptions( taskopts ) {
  *    except for an option that is switched on and off (`true`, `false`).
  *  - Unknown options are dropped; one message names all of them (#147), see
  *    `getUnknownOptions()`.
- *  - The deprecated option `node.options` is returned as `node.opts`, unless
- *    that is set as well (#93).
  *  - `dryrun` is resolved by `getDryrun()`: if the option is not set, the
  *    environment variable `DRYRUN` decides (#77).
  *
  *  @param   {grunt.task} task
- *  @param   {grunt}      [grunt] - Logs unknown options and that `node.options`
- *                                  is deprecated;
- *                                  without it, nothing is logged
+ *  @param   {grunt}      [grunt] - Logs unknown options; without it, nothing is
+ *                                  logged
  *
  *  @return  {Object}       'nyc_mocha' options for grunt task
  *  @throws  {TypeError}    If an option has an invalid value, with the message
@@ -236,12 +227,6 @@ module.exports.getTaskOptions = function getTaskOptions( task, grunt ) {
   options.nyc           = utils.take( nyc,       "nyc.",           defaults.getNYCOptions(),          _SCHEMAS.nyc       );
   options.nyc.coverage  = utils.take( coverage,  "nyc.coverage.",  defaults.getNYCCoverageOptions(),  _SCHEMAS.coverage  );
   options.nyc.sourcemap = utils.take( sourcemap, "nyc.sourcemap.", defaults.getNYCSourcemapOptions(), _SCHEMAS.sourcemap );
-
-  if ( options.node.options ) {
-       grunt?.log.writeln( _MSG_NODE_OPTIONS );
-       options.node.opts = options.node.opts || options.node.options;
-  }
-  delete options.node.options;
 
   const unknown = module.exports.getUnknownOptions( taskopts ).map(( name ) => `'${ name }'` );
   if ( unknown.length > 0 ) {

@@ -82,8 +82,6 @@
 >    except for an option that is switched on and off (`true`, `false`).
 >  - Unknown options are dropped; one message names all of them (#147), see
 >    `getUnknownOptions()`.
->  - The deprecated option `node.options` is returned as `node.opts`, unless
->    that is set as well (#93).
 >  - `dryrun` is resolved by `getDryrun()`: if the option is not set, the
 >    environment variable `DRYRUN` decides (#77).
 
@@ -100,7 +98,7 @@
 | Param | Type | Description |
 | --- | --- | --- |
 | task | <code>grunt.task</code> |  |
-| [grunt] | <code>grunt</code> | Logs unknown options and that `node.options`                                  is deprecated;                                  without it, nothing is logged |
+| [grunt] | <code>grunt</code> | Logs unknown options; without it, nothing is                                  logged |
 
 
 <!-- markdownlint-disable-file -->

@@ -14,6 +14,7 @@
  *  - #111 feat!: invalid option values make the task fail
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #149 feat!: remove the deprecated option node.options
  *
  *  © 2019 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -139,12 +140,6 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
       });
       it( `section '${ name }' should drop unknown keys`, () => {
           expect( resolve( nest( `${ name }.unknown`, 1 ))).to.eql( resolve({ }));
-      });
-    });
-
-    [ true, "", "--a", 0, 1, [ 1 ], { }].forEach(( value ) => {
-      it( `the deprecated option 'node.options' should make the task fail if it is ${ inspect( value )}`, () => {
-          fails( "node.options", "an array of strings or false", value );
       });
     });
 

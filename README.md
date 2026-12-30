@@ -9,7 +9,7 @@ grunt task for running tests and coverage, based on nyc and mocha.
 ![Build & Test](https://github.com/db-developer/grunt-nyc-mocha/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/grunt-nyc-mocha/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/grunt-nyc-mocha)
 
-[\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[BOTTOM\]](#versioning) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
 ## ⚠️ switching to version 3.0.0 ##
 
@@ -211,6 +211,6 @@ Deprecated at the moment:
   decides which tests run. From version 4.0.0 on, the task fails, also in a
   dry run (see [patterns without a file](docs/options.md#patterns-without-a-file))
 
-[\[TOP\]](#grunt-nyc-mocha) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[TOP\]](#grunt-nyc-mocha) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
 <!-- markdownlint-configure-file { "MD033": { "allowed_elements": [ "code" ] } } -->

@@ -39,6 +39,8 @@ This file records every change that affects users of the package, including chan
   `load-grunt-config`, which is no longer maintained (#218)
 - The example in the README loads the plugins with `load-grunt-plugin-tasks`
   instead of `load-grunt-tasks` (#220)
+- `README.md`, `AI.md` and `CHANGELOG.md` no longer link to `AGENTS.md`, which
+  is no longer part of the repository
 
 ## [3.1.1] - 2026-12-28
 

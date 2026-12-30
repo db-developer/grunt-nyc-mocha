@@ -24,7 +24,7 @@ your thresholds.
 | **`0` is passed on** as `mocha.timeout` and as a threshold. Before, mocha and nyc used their own default | Remove the option if you want the default |
 | **`nyc.all` takes effect.** With `nyc.all: true`, files that no test loads count as not covered | Add tests, exclude the files with `nyc.excludes`, adjust the thresholds, or remove the option |
 | **`node.opts` takes effect.** Before, only the undocumented `node.options` worked | Check `node.opts` if you have set it. Rename `node.options` to `node.opts`: the old name still works, but is deprecated and will be removed in version 5.0.0 |
-| **The environment variable `DRYRUN` is read.** With `DRYRUN=true`, the task succeeds and runs **no tests** | If you set `DRYRUN` for another tool, see [Dry run](docs/options.md#dry-run) |
+| **The environment variable `DRYRUN` is read.** With `DRYRUN=true`, the task checks `src` and runs **no tests** | If you set `DRYRUN` for another tool, see [Dry run](docs/options.md#dry-run) |
 | **`mocha.bail: false` works with mocha 12.** Before, it stopped after the first failed test | Nothing |
 | **Minimum versions:** mocha 7.0.0, nyc 14.0.0 and grunt 1.3.0 | Update older versions |
 | **The npm package no longer contains `docs/`** | Read the documentation on GitHub |
@@ -95,6 +95,11 @@ options will be merged into tasklevel options, overwriting them.
 
 Functions in the options are not supported: the task fails before it runs any
 test (see [option values](docs/options.md#option-values)).
+
+If you give `src` one or more patterns and **none match a file**, the task
+fails and names the patterns, also in a dry run. If only some match, the
+task warns about the others. Leave `src` out to let mocha choose the tests (see
+[patterns without a file](docs/options.md#patterns-without-a-file)).
 
 If the task fails, Grunt shows the message of the error. To see where the
 error occurred, run the task with the Grunt option `--stack`: it prints the
@@ -207,9 +212,6 @@ Issues for a breaking change carry the label `breaking`.
 Deprecated at the moment:
 
 - the option `node.options`: use `node.opts`. Version 5.0.0 removes it
-- patterns in `src` that match no file: the task logs a warning, and mocha
-  decides which tests run. From version 4.0.0 on, the task fails, also in a
-  dry run (see [patterns without a file](docs/options.md#patterns-without-a-file))
 
 [\[TOP\]](#grunt-nyc-mocha) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 

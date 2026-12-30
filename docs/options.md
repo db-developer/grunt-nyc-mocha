@@ -65,16 +65,15 @@ patterns or patterns that start with `**/` match them.
 
 ### Patterns without a file
 
-If the patterns in `src` match no file, the task logs a warning that names them. mocha then gets no test file
-and decides itself which tests run: those of its configuration file, else those in `./test`. A typing error in
-`src` can therefore run other tests, and the task still succeeds.
+If a target names at least one pattern in `src` and the patterns together match no file, **the task fails**.
+The error names the patterns. The task starts neither nyc nor mocha. A [dry run](#dry-run) fails with the same
+message and prints no command line.
 
-This is **deprecated: from version 4.0.0 on, the task fails, also in a [dry run](#dry-run).** It does not apply to a
-target that names no patterns: leave `src` out if you want mocha to choose the tests.
+If some patterns match and others do not, the task logs a warning that names the patterns without a file,
+also in a dry run. In a real run, mocha runs the matching tests. The warning leaves out patterns that exclude
+files (`!…`).
 
-If only some of the patterns match no file, the task logs a warning that names these patterns, and runs the tests
-of the others. Patterns that exclude files (`!…`) are not named. **This stays a warning, also from version 4.0.0 on:**
-a single pattern without a file can be intended, e.g. for a test folder that does not exist yet.
+If the target names no patterns, mocha chooses the tests, e.g. those in `./test`.
 
 ### Many test files on Windows
 
@@ -89,7 +88,7 @@ many: { options: { mocha: { opts: [ "test/**/*.spec.js" ]}}}   // no src: mocha 
 ```
 
 Instead of `mocha.opts`, `spec` in the configuration file of mocha works as well. Without `src`, the task cannot
-warn of [patterns without a file](#patterns-without-a-file). The other way is to split the tests into several
+check for [patterns without a file](#patterns-without-a-file). The other way is to split the tests into several
 targets, each with its own `src`.
 
 ### Runs that measure no file
@@ -175,9 +174,9 @@ Every entry of a list is a string, also a number: write `[ "--retries", "2" ]`, 
 
 ## Dry run
 
-A dry run only prints the command line. **No test runs, and the task succeeds.** It logs the same warnings about
-`src` and unknown options as a real run. From version 4.0.0 on, a dry run fails if the patterns in `src` match no
-file, because it shows what the real run would do (see [Patterns without a file](#patterns-without-a-file)).
+A dry run checks the options and `src` as a real run does. If the checks pass, it prints the command line
+and runs **no tests**. If the patterns in `src` match no file, it fails before it prints the command line
+(see [Patterns without a file](#patterns-without-a-file)).
 
 The first of these that is set applies:
 

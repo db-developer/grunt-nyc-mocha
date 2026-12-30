@@ -11,6 +11,7 @@
  *//*
  *  Issues:
  *  - #140 feat: src without a matching file runs the default tests of mocha
+ *  - #148 feat!: make the task fail if the patterns in src match no file
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *
  *  © 2019 - 2026, db-developer.
@@ -112,37 +113,46 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
 
   describe( "Testing the messages of function 'toArgsImpl' for patterns without a file", () => {
     // returns the lines that are written to the log, and the arguments
-    const run = ( task ) => {
+    const run = ( task, dryrun = false ) => {
       const lines = [ ];
       const stub  = { file: grunt.file, log: { writeln: ( line ) => { lines.push( line ); }}, verbose: { ok: () => { }}};
-      const { args } = builder.toArgsImpl( stub, task, options.getTaskOptions({ options: () => ({ mocha: { exec: "mocha.js" }})}));
+      const { args } = builder.toArgsImpl( stub, task, options.getTaskOptions({ options: () => ({ dryrun, mocha: { exec: "mocha.js" }})}));
       return { lines, args };
     };
 
-    it( "should name all patterns and announce that the task is going to fail", () => {
-        const { lines, args } = run({ data: { src: [ "a/*.js", "b/*.js" ]}, filesSrc: [ ]});
-        expect( lines ).to.eql([ "Warning: no file matches 'a/*.js', 'b/*.js' in 'src', so mocha decides which tests run. "
-                               + "This is deprecated: from version 4.0.0 on, the task fails." ]);
-        expect( args.at( -1 )).to.be( "mocha.js" );
+    it( "should fail and name all patterns if none matches a file (#148)", () => {
+        const src = [ "a/*.js", "b/*.js" ];
+        expect(() => { run({ data: { src }, filesSrc: [ ]}); }).to.throwException(( error ) => {
+          expect( error.message ).to.be( "no file matches 'a/*.js', 'b/*.js' in 'src'." );
+        });
     });
 
     it( "should log nothing if a file matches", () => {
         expect( run({ data: { src: "a/*.js" }, filesSrc: [ "a/b.js" ]}).lines ).to.eql([ ]);
     });
 
-    it( "should name only the patterns without a file if others match, and pass on the files (#153)", () => {
-        const file = "src/lib/options/builder.js";
-        const { lines, args } = run({ data: { src: [ "a/*.js", file, "b/*.js", "!c/*.js" ]}, filesSrc: [ file ]});
-        expect( lines ).to.eql([ "Warning: no file matches 'a/*.js', 'b/*.js' in 'src'. The tests of the other patterns run." ]);
-        expect( args.at( -1 )).to.be( file );
-    });
+    for ( const dryrun of [ false, true ]) {
+      it( `should warn only about the missing patterns and pass on the files (dryrun: ${ dryrun }, #153)`, () => {
+          const file = "src/lib/options/builder.js";
+          const src  = [ "a/*.js", file, "b/*.js", "!c/*.js" ];
+          const { lines, args } = run({ data: { src }, filesSrc: [ file ]}, dryrun );
+          expect( lines ).to.eql([ "Warning: no file matches 'a/*.js', 'b/*.js' in 'src'. The tests of the other patterns run." ]);
+          expect( args.at( -1 )).to.be( file );
+      });
+
+      it( `should leave the choice to mocha without 'src' (dryrun: ${ dryrun }, #148)`, () => {
+          const { lines, args } = run({ data: { options: { }}, filesSrc: [ ]}, dryrun );
+          expect( lines ).to.eql([ ]);
+          expect( args.at( -1 )).to.be( "mocha.js" );
+      });
+    }
 
     it( "should log nothing if every one of several patterns matches (#153)", () => {
         const src = [ "src/lib/options/builder.js", "src/lib/*.js" ];
         expect( run({ data: { src }, filesSrc: grunt.file.expand( src )}).lines ).to.eql([ ]);
     });
 
-    [{ options: { }}, { src: [ ]}, undefined, null ].forEach(( data ) => {
+    [{ src: [ ]}, undefined, null ].forEach(( data ) => {
       it( `should log nothing without a pattern: ${ JSON.stringify( data )}`, () => {
           expect( run({ data, filesSrc: [ ]}).lines ).to.eql([ ]);
       });

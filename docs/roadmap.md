@@ -24,12 +24,16 @@ were measured: a mistake in the configuration should be visible.
 - Every known option is validated before the process starts, and unknown
   options are named in a warning. Other options of node, nyc and mocha are
   passed on with `node.opts`, `nyc.opts` and `mocha.opts`.
-- Patterns in `src` that match no file and runs that measure no file cause a
-  warning; the task itself still succeeds.
+- If a target names patterns in `src` and they match no file, the task fails
+  and names the patterns, also in a dry run. If only some match no file,
+  the task warns and uses the files of the others. Without patterns,
+  mocha chooses the tests (see [patterns without a file](options.md#patterns-without-a-file);
+  [#148](https://github.com/db-developer/grunt-nyc-mocha/issues/148)).
+- A run that measures no file still causes a warning if coverage is checked.
 - With `cwd`, the tests of a sub-project run and are measured in its own
   directory.
-- `dryrun` and the environment variable `DRYRUN` only print the command
-  line.
+- `dryrun` and the environment variable `DRYRUN` print the command line
+  only if the checks pass.
 - If a run fails, the task names the exit code or the signal; if it cannot
   start, the task names the cause.
 - The packed plugin is tested with the current and with the lowest
@@ -43,25 +47,14 @@ planned: they follow when a bug is fixed.
 
 | Version | Kind | Topic | State |
 | --- | --- | --- | --- |
-| 4.0.0 | major | Fail for patterns without a file | announced |
 | 5.0.0 | major | Remove `node.options` | announced |
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
 <!-- volatile end -->
 
-### 4.0.0: fail for patterns without a file
-
 A major release contains only breaking changes that an earlier release has
-announced. One is announced for 4.0.0 so far:
-
-- **Patterns in `src` that match no file make the task fail.** Deprecated
-  since 3.1.0. To prepare, correct the patterns that the warning names, or
-  leave `src` out if mocha is meant to choose the tests. A dry run fails as
-  well, because it shows what the real run would do. A single pattern
-  without a file stays a warning, as long as another one matches (see
-  [patterns without a file](options.md#patterns-without-a-file);
-  [#148](https://github.com/db-developer/grunt-nyc-mocha/issues/148)).
+announced.
 
 ### 5.0.0: remove `node.options`
 

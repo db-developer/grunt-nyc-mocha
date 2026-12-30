@@ -13,6 +13,7 @@
  *  - #59 test: drop the pre-Node-16 error message and comment out console output in the tests
  *  - #125 test: correct test titles, replace the async hooks and run the README examples
  *  - #126 docs: unify the file headers and remove outdated comments
+ *  - #148 feat!: make the task fail if the patterns in src match no file
  *  - #202 test: comparisons do not show the values if they fail
  *
  *  © 2019 - 2026, db-developer.
@@ -47,6 +48,25 @@ describe( `${ path.relative( process.cwd(), __filename )} - Testing module 'lib/
   });
 
   describe( "Testing function 'runTask' of module 'lib/tasks/nycmocha'", () => {
+    for ( const dryrun of [ false, true ]) {
+      it( `should reject without starting nyc or printing the command line if no file matches (dryrun: ${ dryrun }, #148)`, ( done ) => {
+          const calls = [ ];
+          const log   = { ok: ( line ) => { calls.push( line ); }};
+          const stub  = { log, verbose: log,
+                          util: { spawn: () => { calls.push( "spawn" ); throw new Error( "Unexpected spawn" ); }}};
+          const task  = { data: { src: "missing/*.js" }, filesSrc: [ ], options: () => ({ dryrun }) };
+          nycmocha.runTask( stub, task )
+                  .then(() => { done( new Error( "Should be rejected!" )); },
+                        ( error ) => {
+                          expect( error ).to.be.an( Error );
+                          expect( error.message ).to.be( "no file matches 'missing/*.js' in 'src'." );
+                          expect( calls ).to.eql([ ]);
+                          done();
+                  })
+                  .catch(( error ) => { done( error ); });
+      });
+    }
+
     it( "should be callable without parameters but get rejected", ( done ) => {
         const errmsg = "Function 'toArgs': missing parameter 'task'.";
         expect(() => { nycmocha.runTask()

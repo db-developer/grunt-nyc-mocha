@@ -42,6 +42,7 @@
  *  - #138 docs: the example in docs/options.md misses its own coverage thresholds
  *  - #140 feat: src without a matching file runs the default tests of mocha
  *  - #147 feat: options that the task does not know are ignored without a message
+ *  - #148 feat!: make the task fail if the patterns in src match no file
  *  - #153 feat: a single pattern in src that matches no file goes unnoticed
  *  - #155 feat: a run that measures no file meets every coverage threshold without a message
  *  - #166 docs: whether a dry run fails for patterns without a file is not defined
@@ -346,12 +347,15 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.status ).to.be( 0 );
     });
 
-    it( "Target 'nomatch' should name its pattern and run the default test of mocha (#140)", () => {
-      const result = runGrunt( cwd, "nomatch" );
-      expect( result.output ).to.contain( "Warning: no file matches 'nomatch/*.spec.js' in 'src'" );
-      expect( result.output ).to.contain( "run by the default of mocha" );
-      expect( result.status ).to.be( 0 );
-    });
+    for ( const dryrun of [ "false", "true" ]) {
+      it( `Target 'nomatch' with DRYRUN=${ dryrun } should fail before it starts mocha or prints the command line (#148)`, () => {
+        const result = runGrunt( cwd, "nomatch", dryrun );
+        expect( result.status ).not.to.be( 0 );
+        expect( result.output ).to.contain( "Warning: no file matches 'nomatch/*.spec.js' in 'src'." );
+        expect( result.output ).not.to.contain( "Will execute" );
+        expect( result.output ).not.to.contain( "run by the default of mocha" );
+      });
+    }
 
     it( "Target 'partly' should name the pattern without a file and run the tests of the other one (#153)", () => {
       const result = runGrunt( cwd, "partly" );
@@ -422,13 +426,12 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.output ).not.to.contain( "failed on purpose" );
     });
 
-    it( "Target 'nomatch' with DRYRUN=true should announce the failure, and succeed without running a test (#166)", () => {
-      const result = runGrunt( cwd, "nomatch", "true" );
+    it( "Target 'partly' with DRYRUN=true should warn and print the command line (#153, #166)", () => {
+      const result = runGrunt( cwd, "partly", "true" );
       expect( result.status ).to.be( 0 );
-      expect( result.output ).to.contain( "Warning: no file matches 'nomatch/*.spec.js' in 'src'" );
-      expect( result.output ).to.contain( "from version 4.0.0 on, the task fails" );
+      expect( result.output ).to.contain( "Warning: no file matches 'nomatch/*.spec.js' in 'src'. The tests of the other patterns run." );
       expect( result.output ).to.contain( "Will execute (stdio: 'inherit')" );
-      expect( result.output ).not.to.contain( "run by the default of mocha" );
+      expect( result.output ).not.to.contain( TESTTITLE );
     });
 
     it( "Target 'covered' with DRYRUN=\"\" should run the test", () => {

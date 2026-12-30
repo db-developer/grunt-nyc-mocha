@@ -30,6 +30,15 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [4.0.0] - \<date\>
+
+### Changed
+
+- **Breaking:** The task fails if the patterns in `src` match no file, also in
+  a dry run. The error names the patterns. Before, the task logged a warning
+  and let mocha choose the tests. Leave `src` out to let mocha choose them
+  (#148)
+
 ## [3.1.2] - \<date\>
 
 ### Changed

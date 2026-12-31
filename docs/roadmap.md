@@ -44,7 +44,7 @@ planned: they follow when a bug is fixed.
 
 | Version | Kind | Topic | State |
 | --- | --- | --- | --- |
-| 4.0.0 | major | Fail for patterns without a file | implemented, not released; planned for 2027-01-03 |
+| 4.0.0 | major | Fail for patterns without a file | implemented, not released |
 | 5.0.0 | major | Remove `node.options` | announced |
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
@@ -54,6 +54,8 @@ planned: they follow when a bug is fixed.
 <!-- volatile end -->
 
 ### 4.0.0: fail for patterns without a file
+
+Planned for 2027-01-03.
 
 A major release contains only breaking changes that an earlier release has
 announced. One is announced for 4.0.0 so far:

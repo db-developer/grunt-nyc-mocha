@@ -4,7 +4,7 @@
 
 Where `grunt-nyc-mocha` is meant to go: the goal of its further
 development, the current state, the planned releases, known limits and
-collected ideas. Nothing here is a promise. There are no dates, the
+collected ideas. Nothing here is a promise. A date is a plan, the
 content of a planned release can change, and an idea is not a decision.
 Work is tracked as issues in the repository; released changes are listed
 in [CHANGELOG.md](../CHANGELOG.md).
@@ -44,7 +44,7 @@ planned: they follow when a bug is fixed.
 
 | Version | Kind | Topic | State |
 | --- | --- | --- | --- |
-| 4.0.0 | major | Fail for patterns without a file | implemented, not released |
+| 4.0.0 | major | Fail for patterns without a file | implemented, not released; planned for 2027-01-03 |
 | 5.0.0 | major | Remove `node.options` | announced |
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
